@@ -9,12 +9,14 @@ import (
 	"strings"
 	"sync"
 	"time"
+	"unicode"
 
 	"github.com/pkg/errors"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"github.com/usememos/memos/core/access"
+	"github.com/usememos/memos/core/memopayload"
 	"github.com/usememos/memos/internal/ratelimit"
 	apipb "github.com/usememos/memos/proto/gen/api"
 	storepb "github.com/usememos/memos/proto/gen/store"
@@ -25,7 +27,7 @@ import (
 
 const (
 	maxConcurrentTranscriptions = 2
-	transcriptionTimeout        = 180 * time.Second
+	transcriptionTimeout        = 240 * time.Second
 )
 
 type attachmentTranscriptions struct {
@@ -171,10 +173,13 @@ func (s *APIService) TranscribeAttachment(ctx context.Context, req *apipb.Transc
 		return nil, err
 	}
 	a.Payload = ensureAttachmentPayload(a.Payload)
-	a.Payload.Transcription = &storepb.AttachmentTranscription{
-		Status: storepb.AttachmentTranscriptionStatus_PENDING, UpdatedTs: time.Now().Unix(),
-		Text: previous.GetText(), Model: previous.GetModel(),
+	if previous == nil {
+		previous = &storepb.AttachmentTranscription{}
 	}
+	previous.Status = storepb.AttachmentTranscriptionStatus_PENDING
+	previous.Error = ""
+	previous.UpdatedTs = time.Now().Unix()
+	a.Payload.Transcription = previous
 	if err := s.Store.UpdateAttachment(ctx, &store.UpdateAttachment{
 		ID:      a.ID,
 		Payload: a.Payload,
@@ -252,7 +257,7 @@ func (s *APIService) recognizeAttachment(ctx context.Context, id int32, current 
 		slog.Warn("failed to resolve transcription provider", "error", err)
 		return &storepb.AttachmentTranscription{Error: "transcription is not configured"}
 	}
-	text, err := s.transcribeAudioWithTimeout(ctx, provider, config, content, a.Filename, a.Type, transcriptionTimeout)
+	res, err := s.transcribeAudioWithTimeout(ctx, provider, config, content, a.Filename, a.Type, transcriptionTimeout)
 	if err != nil {
 		if errors.Is(err, audiollm.ErrUnsupportedAudio) {
 			return &storepb.AttachmentTranscription{Error: "audio format or size is not supported by the transcription provider"}
@@ -261,7 +266,11 @@ func (s *APIService) recognizeAttachment(ctx context.Context, id int32, current 
 		logAIFailure("transcribe", provider, config.Model, failure)
 		return &storepb.AttachmentTranscription{Error: aiFailureResponses[failure.Kind].message}
 	}
-	return &storepb.AttachmentTranscription{Status: storepb.AttachmentTranscriptionStatus_COMPLETED, Text: strings.TrimSpace(text), Model: config.Model}
+	return &storepb.AttachmentTranscription{
+		Status: storepb.AttachmentTranscriptionStatus_COMPLETED,
+		Text:   strings.TrimSpace(res.Text), Model: config.Model,
+		Summary: strings.TrimSpace(res.Summary), Provider: strings.TrimSpace(res.Provider),
+	}
 }
 
 func (s *APIService) readTranscriptionAudio(ctx context.Context, a *store.Attachment) ([]byte, error) {
@@ -301,20 +310,22 @@ func (s *APIService) finishTranscription(ctx context.Context, id int32, result *
 	if a == nil || a.Payload.GetTranscription().GetStatus() != storepb.AttachmentTranscriptionStatus_PENDING {
 		return nil
 	}
-	if result.Status != storepb.AttachmentTranscriptionStatus_COMPLETED {
-		result.Status = storepb.AttachmentTranscriptionStatus_FAILED
-		result.Text = a.Payload.Transcription.Text
-		result.Model = a.Payload.Transcription.Model
+	previous := a.Payload.Transcription
+	if result.Status == storepb.AttachmentTranscriptionStatus_COMPLETED {
+		result.SummaryAppliedMemoId = previous.SummaryAppliedMemoId
+	} else {
+		previous.Status = storepb.AttachmentTranscriptionStatus_FAILED
+		previous.Error = result.Error
+		result = previous
 	}
 	result.UpdatedTs = time.Now().Unix()
 	a.Payload.Transcription = result
 	if err := s.Store.UpdateAttachment(ctx, &store.UpdateAttachment{ID: id, Payload: a.Payload}); err != nil {
-		// Fall back once to a compact FAILED state so the attachment does not remain stuck in PENDING.
-		a.Payload.Transcription = &storepb.AttachmentTranscription{
-			Status:    storepb.AttachmentTranscriptionStatus_FAILED,
-			Error:     "failed to save transcription result",
-			UpdatedTs: time.Now().Unix(),
-		}
+		// Keep the last successful result if the new one could not be saved.
+		previous.Status = storepb.AttachmentTranscriptionStatus_FAILED
+		previous.Error = "failed to save transcription result"
+		previous.UpdatedTs = time.Now().Unix()
+		a.Payload.Transcription = previous
 		if fallbackErr := s.Store.UpdateAttachment(ctx, &store.UpdateAttachment{ID: id, Payload: a.Payload}); fallbackErr != nil {
 			slog.Warn("failed to record fallback transcription failure", "attachment_id", id, "error", fallbackErr)
 		} else if a.MemoID != nil {
@@ -323,7 +334,104 @@ func (s *APIService) finishTranscription(ctx context.Context, id int32, result *
 		return errors.Wrap(err, "update transcription")
 	}
 	if a.MemoID != nil {
+		if result.Status == storepb.AttachmentTranscriptionStatus_COMPLETED && result.Summary != "" && result.SummaryAppliedMemoId == 0 {
+			applied, err := s.tryApplyTranscriptionSummaryToMemo(ctx, id, *a.MemoID)
+			if err != nil {
+				slog.Warn("failed to apply transcription summary", "attachment_id", id, "error", err)
+			}
+			if applied {
+				return nil
+			}
+		}
 		s.SSEHub.publishMemoChanged()
 	}
 	return nil
+}
+
+func isMemoBodyEffectivelyEmpty(content string) bool {
+	for line := range strings.SplitSeq(content, "\n") {
+		for token := range strings.FieldsSeq(line) {
+			tag, ok := strings.CutPrefix(token, "#")
+			if !ok || tag == "" {
+				return false
+			}
+			for _, r := range tag {
+				if !(unicode.IsLetter(r) || unicode.IsDigit(r) || r == '_' || r == '-' || r == '/') {
+					return false
+				}
+			}
+		}
+	}
+	return true
+}
+
+// Binding may commit while a worker is saving a result for an unbound upload.
+// Wait for that save, then check the current status even if preparation saw PENDING.
+// The return value tells CreateMemo to refresh its pre-fill snapshot.
+func (s *APIService) applyBoundTranscriptionSummaries(ctx context.Context, memoID int32, attachments []*store.Attachment) bool {
+	refresh := false
+	for _, a := range attachments {
+		if !strings.HasPrefix(strings.ToLower(a.Type), "audio/") {
+			continue
+		}
+		release := s.attachmentReplaces.lock(a.UID)
+		applied, err := s.tryApplyTranscriptionSummaryToMemo(ctx, a.ID, memoID)
+		release()
+		if err != nil {
+			slog.Warn("failed to apply bound transcription summary", "attachment_id", a.ID, "error", err)
+		}
+		refresh = refresh || applied
+	}
+	return refresh
+}
+
+// Callers hold the attachment lock through the marker write. Take the memo
+// lock second so sibling recordings and user edits cannot race the body check.
+func (s *APIService) tryApplyTranscriptionSummaryToMemo(ctx context.Context, attachmentID, memoID int32) (bool, error) {
+	defer s.memoWrites.lock(memoID)()
+	a, err := s.Store.GetAttachment(ctx, &store.FindAttachment{ID: &attachmentID})
+	if err != nil {
+		return false, errors.Wrap(err, "reload summary attachment")
+	}
+	if a == nil || a.MemoID == nil || *a.MemoID != memoID {
+		return false, nil
+	}
+	tr := a.Payload.GetTranscription()
+	if tr.GetStatus() != storepb.AttachmentTranscriptionStatus_COMPLETED || strings.TrimSpace(tr.Summary) == "" {
+		return false, nil
+	}
+	if tr.SummaryAppliedMemoId != 0 {
+		return tr.SummaryAppliedMemoId == memoID, nil
+	}
+	memo, err := s.Store.GetMemo(ctx, &store.FindMemo{ID: &memoID})
+	if err != nil {
+		return false, errors.Wrap(err, "reload summary memo")
+	}
+	if memo == nil || !isMemoBodyEffectivelyEmpty(memo.Content) {
+		return false, nil
+	}
+	if strings.TrimSpace(memo.Content) == "" {
+		memo.Content = tr.Summary
+	} else {
+		memo.Content = strings.TrimRight(memo.Content, " \t\r\n") + "\n\n" + tr.Summary
+	}
+	if err := s.checkMemoContentQuota(ctx, memo.CreatorID, memo.Content); err != nil {
+		return false, err
+	}
+	if err := memopayload.RebuildMemoPayload(ctx, memo, s.MarkdownService); err != nil {
+		return false, errors.Wrap(err, "rebuild summary memo payload")
+	}
+	now := time.Now().Unix()
+	if err := s.Store.UpdateMemo(ctx, &store.UpdateMemo{
+		ID: memoID, Content: &memo.Content, Payload: memo.Payload, UpdatedTs: &now,
+		Policy: memoWritePolicy(memo.CreatorID, false),
+	}); err != nil {
+		return false, errors.Wrap(err, "save summary memo")
+	}
+	defer s.SSEHub.publishMemoChanged()
+	tr.SummaryAppliedMemoId = memoID
+	if err := s.Store.UpdateAttachment(ctx, &store.UpdateAttachment{ID: attachmentID, Payload: a.Payload}); err != nil {
+		return true, errors.Wrap(err, "mark transcription summary applied")
+	}
+	return true, nil
 }

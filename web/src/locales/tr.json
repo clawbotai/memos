@@ -1487,6 +1487,8 @@
     "transcribing": "Yazıya dökülüyor…",
     "transcribing-detail": "Yazıya dökülüyor…",
     "transcribe-failed": "Başarısız",
+    "insert-summary": "Özeti ekle",
+    "insert-transcript": "Dökümü ekle",
     "insert-to-memo": "Nota ekle",
     "inserted-to-memo": "Nota eklendi",
     "empty-transcript": "Konuşma algılanmadı",

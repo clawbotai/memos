@@ -1491,6 +1491,8 @@
     "transcribing": "Transkrypcja…",
     "transcribing-detail": "Transkrypcja…",
     "transcribe-failed": "Błąd",
+    "insert-summary": "Wstaw podsumowanie",
+    "insert-transcript": "Wstaw transkrypcję",
     "insert-to-memo": "Wstaw do notatki",
     "inserted-to-memo": "Wstawiono do notatki",
     "empty-transcript": "Nie wykryto mowy",

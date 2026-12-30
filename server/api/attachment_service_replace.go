@@ -25,29 +25,28 @@ import (
 // and other derived files are keyed by the attachment UID and are dropped with
 // the previous object.
 
-// attachmentReplaceLocks serializes replacements of one attachment within the
-// process, so each one deletes exactly the object the previous one left. Locks
-// are reference counted and dropped when no replacement of the UID is running.
-type attachmentReplaceLocks struct {
+// keyedLocks serializes work per attachment UID or memo ID. Entries are
+// dropped when the last holder or waiter releases the lock.
+type keyedLocks[K comparable] struct {
 	mu    sync.Mutex
-	locks map[string]*attachmentReplaceLock
+	locks map[K]*lockEntry
 }
 
-type attachmentReplaceLock struct {
+type lockEntry struct {
 	sync.Mutex
 	holders int
 }
 
-// lock blocks until no other replacement of uid runs, and returns its release.
-func (l *attachmentReplaceLocks) lock(uid string) func() {
+// lock blocks until the key is available, and returns its release.
+func (l *keyedLocks[K]) lock(key K) func() {
 	l.mu.Lock()
 	if l.locks == nil {
-		l.locks = map[string]*attachmentReplaceLock{}
+		l.locks = map[K]*lockEntry{}
 	}
-	entry := l.locks[uid]
+	entry := l.locks[key]
 	if entry == nil {
-		entry = &attachmentReplaceLock{}
-		l.locks[uid] = entry
+		entry = &lockEntry{}
+		l.locks[key] = entry
 	}
 	entry.holders++
 	l.mu.Unlock()
@@ -57,7 +56,7 @@ func (l *attachmentReplaceLocks) lock(uid string) func() {
 		entry.Unlock()
 		l.mu.Lock()
 		if entry.holders--; entry.holders == 0 {
-			delete(l.locks, uid)
+			delete(l.locks, key)
 		}
 		l.mu.Unlock()
 	}

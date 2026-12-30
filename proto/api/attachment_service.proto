@@ -151,6 +151,8 @@ message AttachmentTranscription {
   string error = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
   string model = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
   google.protobuf.Timestamp update_time = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string summary = 6 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string provider = 7 [(google.api.field_behavior) = OUTPUT_ONLY];
 }
 
 // Request message for AttachmentService.TranscribeAttachment.

@@ -1491,6 +1491,8 @@
     "transcribing": "Prepis…",
     "transcribing-detail": "Prepis…",
     "transcribe-failed": "Napaka",
+    "insert-summary": "Vstavi povzetek",
+    "insert-transcript": "Vstavi prepis",
     "insert-to-memo": "Vstavi v beležko",
     "inserted-to-memo": "Vstavljeno v beležko",
     "empty-transcript": "Ni zaznanega govora",

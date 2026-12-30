@@ -92,7 +92,8 @@ type APIService struct {
 
 	linkMetadataFetcher linkMetadataFetcher
 	attachmentUploads   attachmentUploads
-	attachmentReplaces  attachmentReplaceLocks
+	attachmentReplaces  keyedLocks[string]
+	memoWrites          keyedLocks[int32]
 	transcriptions      attachmentTranscriptions
 	memoImports         memoImports
 }

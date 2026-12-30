@@ -1487,6 +1487,8 @@
     "transcribing": "მიმდინარეობს ტრანსკრიფცია…",
     "transcribing-detail": "მიმდინარეობს ტრანსკრიფცია…",
     "transcribe-failed": "შეცდომა",
+    "insert-summary": "შეჯამების ჩასმა",
+    "insert-transcript": "ტრანსკრიპტის ჩასმა",
     "insert-to-memo": "ჩანაწერში ჩასმა",
     "inserted-to-memo": "ჩასმულია ჩანაწერში",
     "empty-transcript": "მეტყველება არ არის აღმოჩენილი",

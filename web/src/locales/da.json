@@ -1487,6 +1487,8 @@
     "transcribing": "Transskriberer…",
     "transcribing-detail": "Transskriberer…",
     "transcribe-failed": "Mislykkedes",
+    "insert-summary": "Indsæt resumé",
+    "insert-transcript": "Indsæt transskription",
     "insert-to-memo": "Indsæt i note",
     "inserted-to-memo": "Indsat i note",
     "empty-transcript": "Ingen tale registreret",

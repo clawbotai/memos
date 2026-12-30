@@ -1487,6 +1487,8 @@
     "transcribing": "Транскрибира се…",
     "transcribing-detail": "Транскрибира се…",
     "transcribe-failed": "Грешка",
+    "insert-summary": "Вмъкни резюме",
+    "insert-transcript": "Вмъкни транскрипция",
     "insert-to-memo": "Добави в бележката",
     "inserted-to-memo": "Добавено в бележката",
     "empty-transcript": "Не е открита реч",

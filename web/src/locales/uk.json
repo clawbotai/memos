@@ -1491,6 +1491,8 @@
     "transcribing": "Транскрибування…",
     "transcribing-detail": "Транскрибування…",
     "transcribe-failed": "Помилка",
+    "insert-summary": "Вставити підсумок",
+    "insert-transcript": "Вставити розшифровку",
     "insert-to-memo": "Вставити в нотатку",
     "inserted-to-memo": "Додано до нотатки",
     "empty-transcript": "Мовлення не виявлено",

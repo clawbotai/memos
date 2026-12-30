@@ -1487,6 +1487,8 @@
     "transcribing": "텍스트 변환 중…",
     "transcribing-detail": "텍스트 변환 중…",
     "transcribe-failed": "변환 실패",
+    "insert-summary": "요약 삽입",
+    "insert-transcript": "전사문 삽입",
     "insert-to-memo": "본문에 삽입",
     "inserted-to-memo": "본문에 삽입했습니다",
     "empty-transcript": "음성이 감지되지 않았습니다.",

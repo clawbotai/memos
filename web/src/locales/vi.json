@@ -1487,6 +1487,8 @@
     "transcribing": "Đang phiên âm…",
     "transcribing-detail": "Đang phiên âm…",
     "transcribe-failed": "Thất bại",
+    "insert-summary": "Chèn tóm tắt",
+    "insert-transcript": "Chèn bản chép lời",
     "insert-to-memo": "Chèn vào ghi chú",
     "inserted-to-memo": "Đã chèn vào ghi chú",
     "empty-transcript": "Không phát hiện thấy giọng nói",

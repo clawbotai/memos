@@ -1487,6 +1487,8 @@
     "transcribing": "กำลังถอดเสียง…",
     "transcribing-detail": "กำลังถอดเสียง…",
     "transcribe-failed": "ล้มเหลว",
+    "insert-summary": "แทรกสรุป",
+    "insert-transcript": "แทรกข้อความถอดเสียง",
     "insert-to-memo": "แทรกในบันทึก",
     "inserted-to-memo": "แทรกในบันทึกแล้ว",
     "empty-transcript": "ไม่พบเสียงพูด",

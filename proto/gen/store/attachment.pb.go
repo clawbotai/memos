@@ -676,14 +676,17 @@ func (x *VideoMetadata) GetDurationSeconds() float64 {
 }
 
 type AttachmentTranscription struct {
-	state         protoimpl.MessageState        `protogen:"open.v1"`
-	Status        AttachmentTranscriptionStatus `protobuf:"varint,1,opt,name=status,proto3,enum=memos.store.AttachmentTranscriptionStatus" json:"status,omitempty"`
-	Text          string                        `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
-	Error         string                        `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
-	Model         string                        `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
-	UpdatedTs     int64                         `protobuf:"varint,5,opt,name=updated_ts,json=updatedTs,proto3" json:"updated_ts,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state                protoimpl.MessageState        `protogen:"open.v1"`
+	Status               AttachmentTranscriptionStatus `protobuf:"varint,1,opt,name=status,proto3,enum=memos.store.AttachmentTranscriptionStatus" json:"status,omitempty"`
+	Text                 string                        `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	Error                string                        `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
+	Model                string                        `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	UpdatedTs            int64                         `protobuf:"varint,5,opt,name=updated_ts,json=updatedTs,proto3" json:"updated_ts,omitempty"`
+	Summary              string                        `protobuf:"bytes,6,opt,name=summary,proto3" json:"summary,omitempty"`
+	Provider             string                        `protobuf:"bytes,7,opt,name=provider,proto3" json:"provider,omitempty"`
+	SummaryAppliedMemoId int32                         `protobuf:"varint,8,opt,name=summary_applied_memo_id,json=summaryAppliedMemoId,proto3" json:"summary_applied_memo_id,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *AttachmentTranscription) Reset() {
@@ -747,6 +750,27 @@ func (x *AttachmentTranscription) GetModel() string {
 func (x *AttachmentTranscription) GetUpdatedTs() int64 {
 	if x != nil {
 		return x.UpdatedTs
+	}
+	return 0
+}
+
+func (x *AttachmentTranscription) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetSummaryAppliedMemoId() int32 {
+	if x != nil {
+		return x.SummaryAppliedMemoId
 	}
 	return 0
 }
@@ -958,14 +982,17 @@ const file_store_attachment_proto_rawDesc = "" +
 	"\x10_altitude_meters\"T\n" +
 	"\rVideoMetadata\x12.\n" +
 	"\x10duration_seconds\x18\x01 \x01(\x01H\x00R\x0fdurationSeconds\x88\x01\x01B\x13\n" +
-	"\x11_duration_seconds\"\xbc\x01\n" +
+	"\x11_duration_seconds\"\xa9\x02\n" +
 	"\x17AttachmentTranscription\x12B\n" +
 	"\x06status\x18\x01 \x01(\x0e2*.memos.store.AttachmentTranscriptionStatusR\x06status\x12\x12\n" +
 	"\x04text\x18\x02 \x01(\tR\x04text\x12\x14\n" +
 	"\x05error\x18\x03 \x01(\tR\x05error\x12\x14\n" +
 	"\x05model\x18\x04 \x01(\tR\x05model\x12\x1d\n" +
 	"\n" +
-	"updated_ts\x18\x05 \x01(\x03R\tupdatedTs\"\xaa\x03\n" +
+	"updated_ts\x18\x05 \x01(\x03R\tupdatedTs\x12\x18\n" +
+	"\asummary\x18\x06 \x01(\tR\asummary\x12\x1a\n" +
+	"\bprovider\x18\a \x01(\tR\bprovider\x125\n" +
+	"\x17summary_applied_memo_id\x18\b \x01(\x05R\x14summaryAppliedMemoId\"\xaa\x03\n" +
 	"\x11AttachmentPayload\x12F\n" +
 	"\ts3_object\x18\x01 \x01(\v2'.memos.store.AttachmentPayload.S3ObjectH\x00R\bs3Object\x12;\n" +
 	"\fmotion_media\x18\x02 \x01(\v2\x18.memos.store.MotionMediaR\vmotionMedia\x12A\n" +

@@ -5,6 +5,7 @@ package openai
 
 import (
 	"context"
+	"encoding/json"
 	"mime"
 	"strings"
 
@@ -65,12 +66,22 @@ func (t *Transcriber) Transcribe(ctx context.Context, req stt.Request) (*stt.Res
 	if err != nil {
 		return nil, errors.Wrap(err, "failed to send OpenAI transcription request")
 	}
+	// The SDK decodes text and language, but only exposes bridge fields in the raw response.
+	var extra struct {
+		Summary  string `json:"summary"`
+		Provider string `json:"provider"`
+	}
+	if err := json.Unmarshal([]byte(resp.RawJSON()), &extra); err != nil {
+		return nil, errors.Wrap(err, "decode transcription metadata")
+	}
 	language := resp.Language
 	if len(resp.Languages) == 1 {
 		language = resp.Languages[0].Code
 	}
 	return &stt.Response{
 		Text:     resp.Text,
+		Summary:  extra.Summary,
+		Provider: extra.Provider,
 		Language: language,
 	}, nil
 }

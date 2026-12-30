@@ -89,7 +89,7 @@ func (s *APIService) Transcribe(ctx context.Context, request *apipb.TranscribeRe
 		return nil, err
 	}
 
-	text, err := s.transcribeAudio(ctx, provider, persisted, content, filename, contentType)
+	res, err := s.transcribeAudioWithTimeout(ctx, provider, persisted, content, filename, contentType, 0)
 	if err != nil {
 		if _, ok := status.FromError(err); ok {
 			return nil, err
@@ -105,7 +105,7 @@ func (s *APIService) Transcribe(ctx context.Context, request *apipb.TranscribeRe
 		logAIFailure("transcribe", provider, persisted.GetModel(), failure)
 		return nil, newAIFailureError("failed to transcribe audio: ", provider, failure)
 	}
-	return &apipb.TranscribeResponse{Text: text}, nil
+	return &apipb.TranscribeResponse{Text: res.Text}, nil
 }
 
 func (s *APIService) transcriptionConfig(ctx context.Context) (ai.ProviderConfig, *storepb.TranscriptionConfig, error) {
@@ -128,20 +128,20 @@ func (s *APIService) transcriptionConfig(ctx context.Context) (ai.ProviderConfig
 	return provider, config, nil
 }
 
-func (s *APIService) transcribeAudio(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string) (string, error) {
-	return s.transcribeAudioWithTimeout(ctx, provider, persisted, content, filename, contentType, 0)
-}
-
-func (s *APIService) transcribeAudioWithTimeout(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string, timeout time.Duration) (string, error) {
+func (s *APIService) transcribeAudioWithTimeout(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string, timeout time.Duration) (*stt.Response, error) {
 	model := persisted.GetModel()
 	spec, _ := ai.LookupSpec(provider.Type)
 	switch spec.Protocol {
 	case ai.ProtocolOpenAI:
 		return s.transcribeViaSTT(ctx, provider, persisted, model, content, filename, contentType, timeout)
 	case ai.ProtocolGemini:
-		return s.transcribeViaAudioLLM(ctx, provider, persisted, model, content, contentType, timeout)
+		text, err := s.transcribeViaAudioLLM(ctx, provider, persisted, model, content, contentType, timeout)
+		if err != nil {
+			return nil, err
+		}
+		return &stt.Response{Text: text}, nil
 	default:
-		return "", status.Errorf(codes.FailedPrecondition, "provider type %q cannot transcribe", provider.Type)
+		return nil, status.Errorf(codes.FailedPrecondition, "provider type %q cannot transcribe", provider.Type)
 	}
 }
 
@@ -154,16 +154,16 @@ func (*APIService) transcribeViaSTT(
 	filename string,
 	contentType string,
 	timeout time.Duration,
-) (string, error) {
+) (*stt.Response, error) {
 	var opts []stt.TranscriberOption
 	if timeout > 0 {
 		opts = append(opts, stt.WithHTTPClient(ai.NewHTTPClient(timeout)))
 	}
 	transcriber, err := sttopenai.New(provider, stt.ApplyOptions(opts))
 	if err != nil {
-		return "", errors.Wrap(err, "failed to create STT transcriber")
+		return nil, errors.Wrap(err, "failed to create STT transcriber")
 	}
-	resp, err := transcriber.Transcribe(ctx, stt.Request{
+	return transcriber.Transcribe(ctx, stt.Request{
 		Audio:       bytes.NewReader(content),
 		Size:        int64(len(content)),
 		Filename:    filename,
@@ -172,10 +172,6 @@ func (*APIService) transcribeViaSTT(
 		Prompt:      persisted.GetPrompt(),
 		Language:    persisted.GetLanguage(),
 	})
-	if err != nil {
-		return "", err
-	}
-	return resp.Text, nil
 }
 
 func (*APIService) transcribeViaAudioLLM(

@@ -73,9 +73,20 @@ func (s *APIService) CreateMemo(ctx context.Context, request *apipb.CreateMemoRe
 	if err := s.createMemoWithMutation(ctx, user, prepared.memo, commentContextMemoID, prepared.attachments, prepared.requiredAttachmentIDs, prepared.referenceRelations); err != nil {
 		return nil, mapMemoCreateError(err, memoUID, createFailure)
 	}
+	authorMemo := prepared.memo
 	memo := prepared.memo
+	if s.applyBoundTranscriptionSummaries(ctx, memo.ID, prepared.attachments.normalized) {
+		memo, err = s.Store.GetMemo(ctx, &store.FindMemo{ID: &memo.ID})
+		if err != nil {
+			return nil, errors.Wrap(err, "reload memo after transcription summary")
+		}
+		if memo == nil {
+			return nil, status.Error(codes.NotFound, "memo no longer exists")
+		}
+	}
 	if parentMemo != nil {
 		memo.ParentUID = &parentMemo.UID
+		authorMemo.ParentUID = &parentMemo.UID
 	}
 
 	attachments, err := s.Store.ListAttachments(ctx, &store.FindAttachment{
@@ -105,7 +116,7 @@ func (s *APIService) CreateMemo(ctx context.Context, request *apipb.CreateMemoRe
 
 	s.SSEHub.publishMemoChanged()
 
-	s.dispatchMemoMentionNotificationsBestEffort(ctx, memo, parentMemo, "")
+	s.dispatchMemoMentionNotificationsBestEffort(ctx, authorMemo, parentMemo, "")
 
 	return memoMessage, nil
 }
@@ -502,8 +513,17 @@ func (s *APIService) UpdateMemo(ctx context.Context, request *apipb.UpdateMemoRe
 		if err := s.applyMemoMutation(ctx, memo, preparedAttachments, update, requiredAttachmentIDs, relations); err != nil {
 			return nil, err
 		}
-	} else if err = s.Store.UpdateMemo(ctx, update); err != nil {
-		return nil, mapMemoWriteError(err, "failed to update memo")
+	} else {
+		unlockMemo := s.memoWrites.lock(memo.ID)
+		err = s.Store.UpdateMemo(ctx, update)
+		unlockMemo()
+		if err != nil {
+			return nil, mapMemoWriteError(err, "failed to update memo")
+		}
+	}
+
+	if attachmentsUpdated && preparedAttachments != nil {
+		s.applyBoundTranscriptionSummaries(ctx, memo.ID, preparedAttachments.normalized)
 	}
 
 	memo, commentContext, memoMessage, err := s.buildUpdatedMemoState(ctx, memo.ID)

@@ -37,6 +37,8 @@ func convertAttachmentFromStore(attachment *store.Attachment) *apipb.Attachment 
 		attachmentMessage.Transcription = &apipb.AttachmentTranscription{
 			Status:     apipb.AttachmentTranscription_Status(tr.Status),
 			Text:       tr.Text,
+			Summary:    tr.Summary,
+			Provider:   tr.Provider,
 			Error:      tr.Error,
 			Model:      tr.Model,
 			UpdateTime: timestamppb.New(time.Unix(tr.UpdatedTs, 0)),

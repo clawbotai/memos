@@ -1491,6 +1491,8 @@
     "transcribing": "Расшифровка…",
     "transcribing-detail": "Расшифровка…",
     "transcribe-failed": "Ошибка",
+    "insert-summary": "Вставить сводку",
+    "insert-transcript": "Вставить расшифровку",
     "insert-to-memo": "Вставить в заметку",
     "inserted-to-memo": "Добавлено в заметку",
     "empty-transcript": "Речь не обнаружена",

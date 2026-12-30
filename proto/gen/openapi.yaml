@@ -3411,6 +3411,12 @@ components:
                     readOnly: true
                     type: string
                     format: date-time
+                summary:
+                    readOnly: true
+                    type: string
+                provider:
+                    readOnly: true
+                    type: string
             description: AttachmentTranscription retains the last successful text during a retry or after a failure.
         BatchDeleteAttachmentsRequest:
             required:

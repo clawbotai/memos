@@ -355,3 +355,187 @@ func TestTranscriptionTransportsAndShutdown(t *testing.T) {
 	svc.transcriptions.jobs.Wait()
 	require.Empty(t, started, "queued recording must not reach the provider")
 }
+
+func TestIsMemoBodyEffectivelyEmpty(t *testing.T) {
+	for _, tc := range []struct {
+		content string
+		empty   bool
+	}{
+		{"", true},
+		{" \t\n\r\n", true},
+		{"#通勤复盘", true},
+		{"#工作/复盘 #语音\n\n", true},
+		{"  #one\t#two\r\n\n #three ", true},
+		{"# 会议标题", false},
+		{"# Title", false},
+		{"## Title", false},
+		{"#", false},
+		{"#one#two", false},
+		{"#通勤复盘\n\n自己写的内容", false},
+		{"#工作 notes", false},
+	} {
+		require.Equal(t, tc.empty, isMemoBodyEffectivelyEmpty(tc.content), "content %q", tc.content)
+	}
+}
+
+func TestAttachmentTranscriptionSummary(t *testing.T) {
+	const summary = "会议纪要 #决议"
+	for _, tc := range []struct {
+		name, content, want string
+	}{
+		{"empty", "", summary},
+		{"whitespace", "  \n", summary},
+		{"tags", "#通勤复盘", "#通勤复盘\n\n" + summary},
+		{"nested", "#工作/复盘 #语音 \t\r\n", "#工作/复盘 #语音\n\n" + summary},
+		{"heading", "# 会议标题", "# 会议标题"},
+		{"tag_with_cjk_punctuation", "#工作，明天提交报告", "#工作，明天提交报告"},
+		{"body", "#通勤复盘\n\n自己写的内容", "#通勤复盘\n\n自己写的内容"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			svc, ctx := newUploadTestService(t)
+			configureAttachmentASR(t, svc, func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				if err := json.NewEncoder(w).Encode(map[string]string{"text": "原文", "summary": summary, "provider": "getnote"}); err != nil {
+					t.Error(err)
+				}
+			})
+			memo, err := svc.CreateMemo(ctx, &apipb.CreateMemoRequest{Memo: &apipb.Memo{Content: tc.content, Visibility: apipb.Visibility_PRIVATE}})
+			require.NoError(t, err)
+			_, err = svc.CreateAttachment(ctx, &apipb.CreateAttachmentRequest{Attachment: &apipb.Attachment{
+				Filename: "voice.wav", Type: "audio/wav", Content: []byte("RIFF"), Memo: &memo.Name,
+			}})
+			require.NoError(t, err)
+			svc.transcriptions.jobs.Wait()
+			saved, err := svc.GetMemo(ctx, &apipb.GetMemoRequest{Name: memo.Name})
+			require.NoError(t, err)
+			require.Equal(t, tc.want, saved.Content)
+			require.Len(t, saved.Attachments, 1)
+			tr := saved.Attachments[0].Transcription
+			require.Equal(t, apipb.AttachmentTranscription_COMPLETED, tr.GetStatus())
+			require.Equal(t, "原文", tr.Text)
+			require.Equal(t, summary, tr.Summary)
+			require.Equal(t, "getnote", tr.Provider)
+			if tc.want != tc.content {
+				require.Contains(t, saved.Tags, "决议")
+				require.Subset(t, saved.Tags, memo.Tags)
+			} else {
+				require.Equal(t, memo.Tags, saved.Tags)
+			}
+		})
+	}
+}
+
+func TestAttachmentTranscriptionSummaryBeforeBinding(t *testing.T) {
+	for _, bind := range []string{"CreateMemo", "SetMemoAttachments"} {
+		t.Run(bind, func(t *testing.T) {
+			svc, ctx := newUploadTestService(t)
+			var calls atomic.Int32
+			configureAttachmentASR(t, svc, func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				switch calls.Add(1) {
+				case 1:
+					_, _ = io.WriteString(w, `{"text":"原文","summary":"首次总结","provider":"getnote"}`)
+				case 2:
+					_, _ = io.WriteString(w, `{"text":"新原文","summary":"新总结","provider":"other"}`)
+				default:
+					http.Error(w, "failed", http.StatusBadRequest)
+				}
+			})
+			a, err := svc.CreateAttachment(ctx, &apipb.CreateAttachmentRequest{Attachment: &apipb.Attachment{
+				Filename: "voice.wav", Type: "audio/wav", Content: []byte("RIFF"),
+			}})
+			require.NoError(t, err)
+			svc.transcriptions.jobs.Wait()
+			input := &apipb.Memo{Content: "#通勤复盘", Visibility: apipb.Visibility_PRIVATE}
+			if bind == "CreateMemo" {
+				input.Attachments = []*apipb.Attachment{a}
+			}
+			memo, err := svc.CreateMemo(ctx, &apipb.CreateMemoRequest{Memo: input})
+			require.NoError(t, err)
+			set := &apipb.SetMemoAttachmentsRequest{Name: memo.Name, Attachments: []*apipb.Attachment{a}}
+			if bind == "SetMemoAttachments" {
+				_, err = svc.SetMemoAttachments(ctx, set)
+				require.NoError(t, err)
+				memo, err = svc.GetMemo(ctx, &apipb.GetMemoRequest{Name: memo.Name})
+				require.NoError(t, err)
+			}
+			require.Equal(t, "#通勤复盘\n\n首次总结", memo.Content)
+			require.Contains(t, memo.Tags, "通勤复盘")
+
+			// Deliberately restore a tag-only body. Only the marker can prevent reapplication now.
+			_, err = svc.UpdateMemo(ctx, &apipb.UpdateMemoRequest{
+				Memo:       &apipb.Memo{Name: memo.Name, Content: "#保留"},
+				UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"content"}},
+			})
+			require.NoError(t, err)
+			_, err = svc.SetMemoAttachments(ctx, set)
+			require.NoError(t, err)
+			uid, err := ExtractAttachmentUIDFromName(a.Name)
+			require.NoError(t, err)
+			for _, want := range []storepb.AttachmentTranscriptionStatus{storepb.AttachmentTranscriptionStatus_COMPLETED, storepb.AttachmentTranscriptionStatus_FAILED} {
+				_, err = svc.TranscribeAttachment(ctx, &apipb.TranscribeAttachmentRequest{Name: a.Name})
+				require.NoError(t, err)
+				svc.transcriptions.jobs.Wait()
+				saved, err := svc.Store.GetAttachment(ctx, &store.FindAttachment{UID: &uid})
+				require.NoError(t, err)
+				tr := saved.Payload.Transcription
+				require.Equal(t, want, tr.Status)
+				require.Equal(t, *saved.MemoID, tr.SummaryAppliedMemoId)
+				require.Equal(t, "新原文", tr.Text)
+				require.Equal(t, "新总结", tr.Summary)
+				require.Equal(t, "other", tr.Provider)
+				require.Equal(t, "whisper-1", tr.Model)
+				current, err := svc.GetMemo(ctx, &apipb.GetMemoRequest{Name: memo.Name})
+				require.NoError(t, err)
+				require.Equal(t, "#保留", current.Content)
+			}
+		})
+	}
+}
+
+func TestConcurrentAttachmentTranscriptionSummaries(t *testing.T) {
+	svc, ctx := newUploadTestService(t)
+	memo, err := svc.CreateMemo(ctx, &apipb.CreateMemoRequest{Memo: &apipb.Memo{Content: "#tag", Visibility: apipb.Visibility_PRIVATE}})
+	require.NoError(t, err)
+	start := make(chan struct{})
+	var jobs sync.WaitGroup
+	var ids []int32
+	for _, summary := range []string{"first", "second"} {
+		a, err := svc.CreateAttachment(ctx, &apipb.CreateAttachmentRequest{Attachment: &apipb.Attachment{
+			Filename: "voice.wav", Type: "audio/wav", Content: []byte("RIFF"), Memo: &memo.Name,
+		}})
+		require.NoError(t, err)
+		uid, err := ExtractAttachmentUIDFromName(a.Name)
+		require.NoError(t, err)
+		row, err := svc.Store.GetAttachment(ctx, &store.FindAttachment{UID: &uid})
+		require.NoError(t, err)
+		ids = append(ids, row.ID)
+		require.NoError(t, svc.Store.UpdateAttachment(ctx, &store.UpdateAttachment{ID: row.ID, Payload: &storepb.AttachmentPayload{
+			Transcription: &storepb.AttachmentTranscription{Status: storepb.AttachmentTranscriptionStatus_PENDING},
+		}}))
+		jobs.Go(func() {
+			<-start
+			if err := svc.finishTranscription(ctx, row.ID, &storepb.AttachmentTranscription{
+				Status: storepb.AttachmentTranscriptionStatus_COMPLETED, Text: "original", Summary: summary,
+			}); err != nil {
+				t.Error(err)
+			}
+		})
+	}
+	close(start)
+	jobs.Wait()
+	saved, err := svc.GetMemo(ctx, &apipb.GetMemoRequest{Name: memo.Name})
+	require.NoError(t, err)
+	applied := 0
+	for _, id := range ids {
+		a, err := svc.Store.GetAttachment(ctx, &store.FindAttachment{ID: &id})
+		require.NoError(t, err)
+		tr := a.Payload.Transcription
+		require.Equal(t, storepb.AttachmentTranscriptionStatus_COMPLETED, tr.Status)
+		if tr.SummaryAppliedMemoId != 0 {
+			require.Equal(t, "#tag\n\n"+tr.Summary, saved.Content)
+			applied++
+		}
+	}
+	require.Equal(t, 1, applied)
+}

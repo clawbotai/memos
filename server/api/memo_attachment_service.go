@@ -52,6 +52,7 @@ func (s *APIService) SetMemoAttachments(ctx context.Context, request *apipb.SetM
 	if err := s.applyMemoMutation(ctx, memo, prepared, &store.UpdateMemo{ID: memo.ID, UpdatedTs: &updatedTsSec}, requiredAttachmentIDs, nil); err != nil {
 		return nil, err
 	}
+	s.applyBoundTranscriptionSummaries(ctx, memo.ID, prepared.normalized)
 	_, _, memoMessage, err := s.buildUpdatedMemoState(ctx, memo.ID)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "failed to build updated memo state")
@@ -246,7 +247,12 @@ func (s *APIService) applyMemoMutation(
 	if referenceRelations != nil {
 		mutation.ReferenceRelations = *referenceRelations
 	}
-	if err := s.Store.ApplyMemoMutation(ctx, mutation); err != nil {
+	// Serialize the commit with automatic summary writes. The transaction
+	// checks ExpectedMemoContent if a summary landed during preparation.
+	release := s.memoWrites.lock(memo.ID)
+	err = s.Store.ApplyMemoMutation(ctx, mutation)
+	release()
+	if err != nil {
 		return mapMemoWriteError(err, "failed to apply memo mutation")
 	}
 	if err := s.cleanupDeletedAttachmentStorage(ctx, prepared.removed); err != nil {

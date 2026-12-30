@@ -1487,6 +1487,8 @@
     "transcribing": "Átírás…",
     "transcribing-detail": "Átírás…",
     "transcribe-failed": "Sikertelen",
+    "insert-summary": "Összefoglaló beszúrása",
+    "insert-transcript": "Átirat beszúrása",
     "insert-to-memo": "Beszúrás a jegyzetbe",
     "inserted-to-memo": "Beszúrva a jegyzetbe",
     "empty-transcript": "Nem észlelt beszédet",

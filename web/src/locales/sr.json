@@ -1489,6 +1489,8 @@
     "transcribing": "Транскрипција…",
     "transcribing-detail": "Транскрипција…",
     "transcribe-failed": "Грешка",
+    "insert-summary": "Уметни сажетак",
+    "insert-transcript": "Уметни транскрипт",
     "insert-to-memo": "Уметни у белешку",
     "inserted-to-memo": "Уметнуто у белешку",
     "empty-transcript": "Говор није откривен",

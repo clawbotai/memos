@@ -1487,6 +1487,8 @@
     "transcribing": "识别中…",
     "transcribing-detail": "正在识别语音内容…",
     "transcribe-failed": "识别失败",
+    "insert-summary": "插入总结",
+    "insert-transcript": "插入原文",
     "insert-to-memo": "插入正文",
     "inserted-to-memo": "已插入正文",
     "empty-transcript": "未检测到语音内容",

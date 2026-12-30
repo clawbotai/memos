@@ -1487,6 +1487,8 @@
     "transcribing": "転記中…",
     "transcribing-detail": "転記中…",
     "transcribe-failed": "認識失敗",
+    "insert-summary": "要約を挿入",
+    "insert-transcript": "文字起こしを挿入",
     "insert-to-memo": "本文に挿入",
     "inserted-to-memo": "本文に挿入しました",
     "empty-transcript": "音声が検出されませんでした",

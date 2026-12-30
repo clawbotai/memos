@@ -1487,6 +1487,8 @@
     "transcribing": "Transcribing…",
     "transcribing-detail": "Transcribing audio…",
     "transcribe-failed": "Failed",
+    "insert-summary": "Insert summary",
+    "insert-transcript": "Insert transcript",
     "insert-to-memo": "Insert into memo",
     "inserted-to-memo": "Inserted into memo",
     "empty-transcript": "No speech detected",

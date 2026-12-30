@@ -1,5 +1,5 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Button, buttonClasses, Spinner } from "@usememos/ui";
+import { Badge, Button, buttonClasses, Spinner } from "@usememos/ui";
 import copy from "copy-to-clipboard";
 import { ChevronDownIcon, ChevronUpIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -119,6 +119,10 @@ const AudioAttachmentItem = ({
   const [playbackRate, setPlaybackRate] = useState(1);
   const status = transcription?.status ?? Status.STATUS_UNSPECIFIED;
   const text = transcription?.text.trim() ?? "";
+  const summary = transcription?.summary.trim() ?? "";
+  const provider = transcription?.provider.trim();
+  const providerLabel = provider === "getnote" ? "Get笔记" : provider === "paraformer-v2" ? "Paraformer" : provider;
+  const canInsert = memo && canManageMemo && !pending;
   const completed = status === Status.COMPLETED;
   const failed = status === Status.FAILED;
   const eligible =
@@ -144,7 +148,7 @@ const AudioAttachmentItem = ({
     }
   };
 
-  const insert = async () => {
+  const insert = async (content: string) => {
     if (!memo || isInserting) return;
     setIsInserting(true);
     try {
@@ -157,7 +161,7 @@ const AudioAttachmentItem = ({
         }
         const original = latest.content.trimEnd();
         await updateMemo.mutateAsync({
-          update: { name: memo.name, content: original ? `${original}\n\n${text}` : text },
+          update: { name: memo.name, content: original ? `${original}\n\n${content}` : content },
           updateMask: ["content"],
         });
         toast.add({ type: "success", title: t("audio-transcription.inserted-to-memo") });
@@ -265,37 +269,49 @@ const AudioAttachmentItem = ({
             </>
           )}
           <div className="flex flex-wrap items-center gap-1">
+            {providerLabel && (
+              <Badge size="xs" tone="outline" className="max-w-full text-mu-text-secondary">
+                <span className="truncate">{providerLabel}</span>
+              </Badge>
+            )}
             {eligible && (
               <Button variant="ghost" size="xs" disabled={pending} onClick={() => transcribe.mutate()}>
                 {action}
               </Button>
             )}
-            {!pending && text && memo && canManageMemo && (
-              <Button variant="ghost" size="xs" disabled={isInserting} onClick={insert}>
-                {t("audio-transcription.insert-to-memo")}
+            {canInsert && summary && summary !== text && (
+              <Button variant="ghost" size="xs" disabled={isInserting} onClick={() => insert(summary)}>
+                {t("audio-transcription.insert-summary")}
               </Button>
             )}
-            {!pending && text && (
-              <Button variant="ghost" size="xs" onClick={copyText}>
-                {t("common.copy")}
+            {canInsert && (text || summary) && (
+              <Button variant="ghost" size="xs" disabled={isInserting} onClick={() => insert(text || summary)}>
+                {t(summary && summary !== text ? "audio-transcription.insert-transcript" : "audio-transcription.insert-to-memo")}
               </Button>
             )}
-            {sourceUrl && (
-              <a href={sourceUrl} download={filename} title={filename} className={buttonClasses({ variant: "ghost", size: "xs" })}>
-                {t("common.download")}
-              </a>
-            )}
-            <Button
-              variant="ghost"
-              size="xs"
-              className="ms-auto"
-              aria-label={t("audio-player.speed", { rate: playbackRate })}
-              onClick={() =>
-                setPlaybackRate((rate) => AUDIO_PLAYBACK_RATES[(AUDIO_PLAYBACK_RATES.indexOf(rate) + 1) % AUDIO_PLAYBACK_RATES.length])
-              }
-            >
-              {playbackRate}x
-            </Button>
+            <div className="flex flex-auto flex-wrap items-center gap-1">
+              {!pending && text && (
+                <Button variant="ghost" size="xs" onClick={copyText}>
+                  {t("common.copy")}
+                </Button>
+              )}
+              {sourceUrl && (
+                <a href={sourceUrl} download={filename} title={filename} className={buttonClasses({ variant: "ghost", size: "xs" })}>
+                  {t("common.download")}
+                </a>
+              )}
+              <Button
+                variant="ghost"
+                size="xs"
+                className="ms-auto"
+                aria-label={t("audio-player.speed", { rate: playbackRate })}
+                onClick={() =>
+                  setPlaybackRate((rate) => AUDIO_PLAYBACK_RATES[(AUDIO_PLAYBACK_RATES.indexOf(rate) + 1) % AUDIO_PLAYBACK_RATES.length])
+                }
+              >
+                {playbackRate}x
+              </Button>
+            </div>
           </div>
         </div>
       )}

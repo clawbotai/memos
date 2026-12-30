@@ -1488,6 +1488,8 @@
     "transcribing": "Transcription…",
     "transcribing-detail": "Transcription…",
     "transcribe-failed": "Échec",
+    "insert-summary": "Insérer le résumé",
+    "insert-transcript": "Insérer la transcription",
     "insert-to-memo": "Insérer dans la note",
     "inserted-to-memo": "Texte inséré dans la note",
     "empty-transcript": "Aucune parole détectée",

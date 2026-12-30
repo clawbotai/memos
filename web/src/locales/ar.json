@@ -1495,6 +1495,8 @@
     "transcribing": "جارٍ تحويل الصوت إلى نص…",
     "transcribing-detail": "جارٍ تحويل الصوت إلى نص…",
     "transcribe-failed": "فشل التفريغ",
+    "insert-summary": "إدراج الملخص",
+    "insert-transcript": "إدراج النص المفرّغ",
     "insert-to-memo": "إدراج في المذكرة",
     "inserted-to-memo": "تم الإدراج في المذكرة",
     "empty-transcript": "لم يتم رصد أي كلام",

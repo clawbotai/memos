@@ -17,13 +17,13 @@ vi.mock("@/lib/toast", () => ({ toast: { add: vi.fn() }, showErrorToast: vi.fn()
 
 beforeAll(() => i18n.changeLanguage("en"));
 
-const recording = (status?: Status, text = "", error = "") =>
+const recording = (status?: Status, text = "", error = "", summary = "", provider = "") =>
   create(AttachmentSchema, {
     name: "attachments/voice",
     filename: "voice.wav",
     type: "audio/wav",
     size: 10n,
-    transcription: status === undefined ? undefined : { status, text, error },
+    transcription: status === undefined ? undefined : { status, text, error, summary, provider },
   });
 
 const card = (attachment = recording(), content = "original", manage = true) => {
@@ -45,6 +45,49 @@ afterEach(() => {
 });
 
 describe("inline audio transcription", () => {
+  it("appends the selected summary or transcript and keeps the source collapsed initially", async () => {
+    await i18n.changeLanguage("zh-Hans");
+    try {
+      const { memo, refresh } = card(recording(Status.COMPLETED, "逐字稿", "", "会议总结", "getnote"));
+      expect(screen.queryByText("Get笔记")).toBeNull();
+      expect(screen.queryByText("插入总结")).toBeNull();
+      fireEvent.click(button("展开"));
+      expect(screen.getByText("Get笔记")).toBeInTheDocument();
+      expect(screen.getByText("逐字稿")).toBeInTheDocument();
+      expect(screen.queryByText("插入正文")).toBeNull();
+      let content = "最新正文";
+      for (const [label, value] of [
+        ["插入总结", "会议总结"],
+        ["插入原文", "逐字稿"],
+      ]) {
+        api.getMemo.mockResolvedValueOnce(create(MemoSchema, { ...memo, content }));
+        content += "\n\n" + value;
+        api.updateMemo.mockResolvedValueOnce(create(MemoSchema, { ...memo, content }));
+        fireEvent.click(button(label));
+        await waitFor(() => expect(button(label)).toBeEnabled());
+        expect(api.updateMemo.mock.lastCall?.[0].memo.content).toBe(content);
+      }
+      refresh(recording(Status.COMPLETED, "逐字稿", "", "  ", "paraformer-v2"));
+      expect(screen.getByText("Paraformer")).toBeInTheDocument();
+      expect(screen.queryByText("插入总结")).toBeNull();
+      expect(screen.queryByText("插入原文")).toBeNull();
+      expect(button("插入正文")).toBeInTheDocument();
+    } finally {
+      await act(() => i18n.changeLanguage("en"));
+    }
+  });
+
+  it("hides both insert actions while pending and displays an unknown provider verbatim", () => {
+    const { refresh } = card(recording(Status.PENDING, "words", "", "prior summary", "custom-asr"));
+    fireEvent.click(button("Transcribing…"));
+    expect(screen.queryByText("Insert summary")).toBeNull();
+    expect(screen.queryByText("Insert transcript")).toBeNull();
+    refresh(recording(Status.COMPLETED, "words", "", "summary", "custom-asr"));
+    expect(screen.getByText("custom-asr")).toBeInTheDocument();
+    expect(button("Insert summary")).toBeInTheDocument();
+    expect(button("Insert transcript")).toBeInTheDocument();
+  });
+
   it("starts collapsed, seeks, cycles playback speeds and copies or downloads without modifying the memo", async () => {
     const { audio } = card(recording(Status.COMPLETED, "spoken words"));
     expect(button("Expand")).toHaveAttribute("aria-expanded", "false");
@@ -241,11 +284,13 @@ describe("inline audio transcription", () => {
   });
 
   it("hides mutations for readers and offers no text actions for silent audio", () => {
-    const { refresh } = card(recording(Status.COMPLETED, "words"), "", false);
+    const { refresh } = card(recording(Status.COMPLETED, "words", "", "summary", "getnote"), "", false);
     fireEvent.click(button("Expand"));
     expect(button("Copy")).toBeInTheDocument();
     expect(screen.queryByText("Re-transcribe")).toBeNull();
     expect(screen.queryByText("Insert into memo")).toBeNull();
+    expect(screen.queryByText("Insert summary")).toBeNull();
+    expect(screen.queryByText("Insert transcript")).toBeNull();
     refresh(recording(Status.COMPLETED, "  "));
     expect(screen.getByText("No speech detected")).toBeInTheDocument();
     expect(screen.queryByText("Copy")).toBeNull();

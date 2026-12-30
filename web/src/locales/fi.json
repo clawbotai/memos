@@ -1487,6 +1487,8 @@
     "transcribing": "Litteroidaan…",
     "transcribing-detail": "Litteroidaan…",
     "transcribe-failed": "Epäonnistui",
+    "insert-summary": "Lisää yhteenveto",
+    "insert-transcript": "Lisää litterointi",
     "insert-to-memo": "Lisää muistiinpanoon",
     "inserted-to-memo": "Lisätty muistiinpanoon",
     "empty-transcript": "Puhetta ei havaittu",

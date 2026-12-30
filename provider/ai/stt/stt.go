@@ -28,6 +28,8 @@ type Request struct {
 // Response is the output of a transcription call.
 type Response struct {
 	Text     string
+	Summary  string    // optional summary from a compatible endpoint
+	Provider string    // upstream recognizer reported by a bridge
 	Language string    // empty if the provider did not identify a single language
 	Segments []Segment // empty unless provider returned timestamps
 }

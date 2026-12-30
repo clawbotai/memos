@@ -343,6 +343,8 @@ type AttachmentTranscription struct {
 	Error         string                         `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
 	Model         string                         `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
 	UpdateTime    *timestamppb.Timestamp         `protobuf:"bytes,5,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	Summary       string                         `protobuf:"bytes,6,opt,name=summary,proto3" json:"summary,omitempty"`
+	Provider      string                         `protobuf:"bytes,7,opt,name=provider,proto3" json:"provider,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -410,6 +412,20 @@ func (x *AttachmentTranscription) GetUpdateTime() *timestamppb.Timestamp {
 		return x.UpdateTime
 	}
 	return nil
+}
+
+func (x *AttachmentTranscription) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetProvider() string {
+	if x != nil {
+		return x.Provider
+	}
+	return ""
 }
 
 // Request message for AttachmentService.TranscribeAttachment.
@@ -1622,14 +1638,16 @@ const file_api_attachment_service_proto_rawDesc = "" +
 	"\rtranscription\x18\f \x01(\v2\".memos.api.AttachmentTranscriptionB\x03\xe0A\x03R\rtranscription:L\xeaAI\n" +
 	"\x14memos.api/Attachment\x12\x18attachments/{attachment}*\vattachments2\n" +
 	"attachmentB\a\n" +
-	"\x05_memo\"\xbc\x02\n" +
+	"\x05_memo\"\xfc\x02\n" +
 	"\x17AttachmentTranscription\x12F\n" +
 	"\x06status\x18\x01 \x01(\x0e2).memos.api.AttachmentTranscription.StatusB\x03\xe0A\x03R\x06status\x12\x17\n" +
 	"\x04text\x18\x02 \x01(\tB\x03\xe0A\x03R\x04text\x12\x19\n" +
 	"\x05error\x18\x03 \x01(\tB\x03\xe0A\x03R\x05error\x12\x19\n" +
 	"\x05model\x18\x04 \x01(\tB\x03\xe0A\x03R\x05model\x12@\n" +
 	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"updateTime\"H\n" +
+	"updateTime\x12\x1d\n" +
+	"\asummary\x18\x06 \x01(\tB\x03\xe0A\x03R\asummary\x12\x1f\n" +
+	"\bprovider\x18\a \x01(\tB\x03\xe0A\x03R\bprovider\"H\n" +
 	"\x06Status\x12\x16\n" +
 	"\x12STATUS_UNSPECIFIED\x10\x00\x12\v\n" +
 	"\aPENDING\x10\x01\x12\r\n" +

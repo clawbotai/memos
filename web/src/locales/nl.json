@@ -1487,6 +1487,8 @@
     "transcribing": "Transcriberen…",
     "transcribing-detail": "Transcriberen…",
     "transcribe-failed": "Mislukt",
+    "insert-summary": "Samenvatting invoegen",
+    "insert-transcript": "Transcript invoegen",
     "insert-to-memo": "In notitie invoegen",
     "inserted-to-memo": "In notitie ingevoegd",
     "empty-transcript": "Geen spraak gedetecteerd",

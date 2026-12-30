@@ -1488,6 +1488,8 @@
     "transcribing": "Transcripció…",
     "transcribing-detail": "Transcripció…",
     "transcribe-failed": "Error",
+    "insert-summary": "Insereix el resum",
+    "insert-transcript": "Insereix la transcripció",
     "insert-to-memo": "Insereix a la nota",
     "inserted-to-memo": "S'ha inserit a la nota",
     "empty-transcript": "No s'ha detectat cap parla",

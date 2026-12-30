@@ -64,7 +64,35 @@ func TestTranscribe(t *testing.T) {
 	})
 	require.NoError(t, err)
 	require.Equal(t, "hello world", response.Text)
+	require.Empty(t, response.Summary)
+	require.Empty(t, response.Provider)
 	require.Equal(t, "en", response.Language)
+}
+
+func TestTranscribeBridgeMetadata(t *testing.T) {
+	for _, tc := range []struct{ provider, summary string }{
+		{"getnote", "总结\n\n- 决议"},
+		{"paraformer-v2", ""},
+	} {
+		t.Run(tc.provider, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+				w.Header().Set("Content-Type", "application/json")
+				if err := json.NewEncoder(w).Encode(map[string]string{
+					"text": "原文", "summary": tc.summary, "provider": tc.provider, "source_note_id": "123",
+				}); err != nil {
+					t.Error(err)
+				}
+			}))
+			defer server.Close()
+			client, err := sttopenai.New(ai.ProviderConfig{Endpoint: server.URL, APIKey: "test-key"}, stt.ApplyOptions(nil))
+			require.NoError(t, err)
+			res, err := client.Transcribe(t.Context(), stt.Request{Model: "whisper-1", Audio: strings.NewReader("RIFF")})
+			require.NoError(t, err)
+			require.Equal(t, "原文", res.Text)
+			require.Equal(t, tc.summary, res.Summary)
+			require.Equal(t, tc.provider, res.Provider)
+		})
+	}
 }
 
 func TestGPTTranscribe(t *testing.T) {

@@ -1487,6 +1487,8 @@
     "transcribing": "ट्रांसक्राइब हो रहा है…",
     "transcribing-detail": "ट्रांसक्राइब हो रहा है…",
     "transcribe-failed": "विफल",
+    "insert-summary": "सारांश जोड़ें",
+    "insert-transcript": "प्रतिलिपि जोड़ें",
     "insert-to-memo": "नोट में जोड़ें",
     "inserted-to-memo": "नोट में जोड़ा गया",
     "empty-transcript": "कोई स्पीच नहीं मिली",

@@ -1487,6 +1487,8 @@
     "transcribing": "辨識中…",
     "transcribing-detail": "正在辨識語音內容…",
     "transcribe-failed": "辨識失敗",
+    "insert-summary": "插入總結",
+    "insert-transcript": "插入原文",
     "insert-to-memo": "插入正文",
     "inserted-to-memo": "已插入正文",
     "empty-transcript": "未偵測到語音內容",
