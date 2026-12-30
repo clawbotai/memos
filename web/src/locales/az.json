@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}} faylında keçid",
-    "back": "{{seconds}} saniyə geri",
-    "forward": "{{seconds}} saniyə irəli",
-    "speed": "Oynatma sürəti {{rate}}x"
+    "speed": "Oynatma sürəti {{rate}}x",
+    "play": "Səsləndir {{name}}",
+    "pause": "Dayandır {{name}}",
+    "play-error": "Audio oxudula bilmir"
+  },
+  "audio-transcription": {
+    "transcribe": "Mətnə çevir",
+    "retranscribe": "Yenidən mətnə çevir",
+    "transcribing": "Mətnə çevrilir…",
+    "transcribing-detail": "Mətnə çevrilir…",
+    "transcribe-failed": "Xəta",
+    "insert-to-memo": "Qeydə əlavə et",
+    "inserted-to-memo": "Qeydə əlavə edildi",
+    "empty-transcript": "Nitq aşkarlanmadı",
+    "not-transcribed": "Hələ mətnə çevrilməyib"
   }
 }

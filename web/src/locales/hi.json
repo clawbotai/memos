@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}} में आगे-पीछे जाएँ",
-    "back": "{{seconds}} सेकंड पीछे",
-    "forward": "{{seconds}} सेकंड आगे",
-    "speed": "प्लेबैक गति {{rate}}x"
+    "speed": "प्लेबैक गति {{rate}}x",
+    "play": "चलाएँ {{name}}",
+    "pause": "रोकें {{name}}",
+    "play-error": "ऑडियो नहीं चल सका"
+  },
+  "audio-transcription": {
+    "transcribe": "ट्रांसक्राइब करें",
+    "retranscribe": "फिर से ट्रांसक्राइब करें",
+    "transcribing": "ट्रांसक्राइब हो रहा है…",
+    "transcribing-detail": "ट्रांसक्राइब हो रहा है…",
+    "transcribe-failed": "विफल",
+    "insert-to-memo": "नोट में जोड़ें",
+    "inserted-to-memo": "नोट में जोड़ा गया",
+    "empty-transcript": "कोई स्पीच नहीं मिली",
+    "not-transcribed": "अभी ट्रांसक्राइब नहीं हुआ"
   }
 }

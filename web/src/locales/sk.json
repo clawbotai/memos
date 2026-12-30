@@ -1480,8 +1480,20 @@
   },
   "audio-player": {
     "seek": "Posun v {{name}}",
-    "back": "Späť o {{seconds}} sekúnd",
-    "forward": "Dopredu o {{seconds}} sekúnd",
-    "speed": "Rýchlosť prehrávania {{rate}}x"
+    "speed": "Rýchlosť prehrávania {{rate}}x",
+    "play": "Prehrať {{name}}",
+    "pause": "Pozastaviť {{name}}",
+    "play-error": "Zvuk sa nedá prehrať"
+  },
+  "audio-transcription": {
+    "transcribe": "Prepisovať",
+    "retranscribe": "Prepísať znova",
+    "transcribing": "Prepisuje sa…",
+    "transcribing-detail": "Prepisuje sa…",
+    "transcribe-failed": "Chyba",
+    "insert-to-memo": "Vložiť do poznámky",
+    "inserted-to-memo": "Vložené do poznámky",
+    "empty-transcript": "Nezistila sa žiadna reč",
+    "not-transcribed": "Zatiaľ bez prepisu"
   }
 }

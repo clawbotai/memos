@@ -1480,8 +1480,20 @@
   },
   "audio-player": {
     "seek": "Premikanje po {{name}}",
-    "back": "Nazaj za {{seconds}} sekund",
-    "forward": "Naprej za {{seconds}} sekund",
-    "speed": "Hitrost predvajanja {{rate}}x"
+    "speed": "Hitrost predvajanja {{rate}}x",
+    "play": "Predvajaj {{name}}",
+    "pause": "Začasno ustavi {{name}}",
+    "play-error": "Zvoka ni mogoče predvajati"
+  },
+  "audio-transcription": {
+    "transcribe": "Prepis",
+    "retranscribe": "Ponovno prepiši",
+    "transcribing": "Prepis…",
+    "transcribing-detail": "Prepis…",
+    "transcribe-failed": "Napaka",
+    "insert-to-memo": "Vstavi v beležko",
+    "inserted-to-memo": "Vstavljeno v beležko",
+    "empty-transcript": "Ni zaznanega govora",
+    "not-transcribed": "Še ni prepisa"
   }
 }

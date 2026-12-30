@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Seek {{name}}",
-    "back": "Back {{seconds}} seconds",
-    "forward": "Forward {{seconds}} seconds",
-    "speed": "Playback speed {{rate}}x"
+    "speed": "Playback speed {{rate}}x",
+    "play": "Play {{name}}",
+    "pause": "Pause {{name}}",
+    "play-error": "Cannot play audio"
+  },
+  "audio-transcription": {
+    "transcribe": "Transcribe",
+    "retranscribe": "Re-transcribe",
+    "transcribing": "Transcribing…",
+    "transcribing-detail": "Transcribing audio…",
+    "transcribe-failed": "Failed",
+    "insert-to-memo": "Insert into memo",
+    "inserted-to-memo": "Inserted into memo",
+    "empty-transcript": "No speech detected",
+    "not-transcribed": "Not transcribed yet"
   }
 }

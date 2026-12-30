@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Afspeelpositie van {{name}}",
-    "back": "{{seconds}} seconden terug",
-    "forward": "{{seconds}} seconden vooruit",
-    "speed": "Afspeelsnelheid {{rate}}x"
+    "speed": "Afspeelsnelheid {{rate}}x",
+    "play": "Afspelen {{name}}",
+    "pause": "Pauzeren {{name}}",
+    "play-error": "Audio kan niet worden afgespeeld"
+  },
+  "audio-transcription": {
+    "transcribe": "Transcriberen",
+    "retranscribe": "Opnieuw transcriberen",
+    "transcribing": "Transcriberen…",
+    "transcribing-detail": "Transcriberen…",
+    "transcribe-failed": "Mislukt",
+    "insert-to-memo": "In notitie invoegen",
+    "inserted-to-memo": "In notitie ingevoegd",
+    "empty-transcript": "Geen spraak gedetecteerd",
+    "not-transcribed": "Nog niet getranscribeerd"
   }
 }

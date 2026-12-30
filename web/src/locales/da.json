@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Spol i {{name}}",
-    "back": "{{seconds}} sekunder tilbage",
-    "forward": "{{seconds}} sekunder frem",
-    "speed": "Afspilningshastighed {{rate}}x"
+    "speed": "Afspilningshastighed {{rate}}x",
+    "play": "Afspil {{name}}",
+    "pause": "Sæt på pause {{name}}",
+    "play-error": "Lyden kan ikke afspilles"
+  },
+  "audio-transcription": {
+    "transcribe": "Transskriber",
+    "retranscribe": "Transskriber igen",
+    "transcribing": "Transskriberer…",
+    "transcribing-detail": "Transskriberer…",
+    "transcribe-failed": "Mislykkedes",
+    "insert-to-memo": "Indsæt i note",
+    "inserted-to-memo": "Indsat i note",
+    "empty-transcript": "Ingen tale registreret",
+    "not-transcribed": "Endnu ikke transskriberet"
   }
 }

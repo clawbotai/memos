@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Spola i {{name}}",
-    "back": "Bakåt {{seconds}} sekunder",
-    "forward": "Framåt {{seconds}} sekunder",
-    "speed": "Uppspelningshastighet {{rate}}x"
+    "speed": "Uppspelningshastighet {{rate}}x",
+    "play": "Spela upp {{name}}",
+    "pause": "Pausa {{name}}",
+    "play-error": "Det går inte att spela upp ljudet"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkribera",
+    "retranscribe": "Transkribera igen",
+    "transcribing": "Transkriberar…",
+    "transcribing-detail": "Transkriberar…",
+    "transcribe-failed": "Misslyckades",
+    "insert-to-memo": "Infoga i anteckning",
+    "inserted-to-memo": "Infogat i anteckningen",
+    "empty-transcript": "Inget tal upptäckt",
+    "not-transcribed": "Inte transkriberat ännu"
   }
 }

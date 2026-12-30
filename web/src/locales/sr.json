@@ -1478,8 +1478,20 @@
   },
   "audio-player": {
     "seek": "Премотавање {{name}}",
-    "back": "Назад {{seconds}} секунди",
-    "forward": "Напред {{seconds}} секунди",
-    "speed": "Брзина репродукције {{rate}}x"
+    "speed": "Брзина репродукције {{rate}}x",
+    "play": "Пусти {{name}}",
+    "pause": "Паузирај {{name}}",
+    "play-error": "Није могуће пустити звук"
+  },
+  "audio-transcription": {
+    "transcribe": "Транскрибовати",
+    "retranscribe": "Поново транскрибуј",
+    "transcribing": "Транскрипција…",
+    "transcribing-detail": "Транскрипција…",
+    "transcribe-failed": "Грешка",
+    "insert-to-memo": "Уметни у белешку",
+    "inserted-to-memo": "Уметнуто у белешку",
+    "empty-transcript": "Говор није откривен",
+    "not-transcribed": "Још нема транскрипта"
   }
 }

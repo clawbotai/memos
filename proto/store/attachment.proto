@@ -75,6 +75,21 @@ message VideoMetadata {
   optional double duration_seconds = 1;
 }
 
+enum AttachmentTranscriptionStatus {
+  ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED = 0;
+  PENDING = 1;
+  COMPLETED = 2;
+  FAILED = 3;
+}
+
+message AttachmentTranscription {
+  AttachmentTranscriptionStatus status = 1;
+  string text = 2;
+  string error = 3;
+  string model = 4;
+  int64 updated_ts = 5;
+}
+
 message AttachmentPayload {
   oneof payload {
     S3Object s3_object = 1;
@@ -82,6 +97,7 @@ message AttachmentPayload {
 
   MotionMedia motion_media = 2;
   MediaMetadata media_metadata = 3;
+  AttachmentTranscription transcription = 4;
 
   message S3Object {
     // Legacy attachments embedded their complete S3 configuration.

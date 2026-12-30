@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Siirry kohdassa {{name}}",
-    "back": "{{seconds}} sekuntia taaksepäin",
-    "forward": "{{seconds}} sekuntia eteenpäin",
-    "speed": "Toistonopeus {{rate}}x"
+    "speed": "Toistonopeus {{rate}}x",
+    "play": "Toista {{name}}",
+    "pause": "Keskeytä {{name}}",
+    "play-error": "Ääntä ei voi toistaa"
+  },
+  "audio-transcription": {
+    "transcribe": "Litteroi",
+    "retranscribe": "Litteroi uudelleen",
+    "transcribing": "Litteroidaan…",
+    "transcribing-detail": "Litteroidaan…",
+    "transcribe-failed": "Epäonnistui",
+    "insert-to-memo": "Lisää muistiinpanoon",
+    "inserted-to-memo": "Lisätty muistiinpanoon",
+    "empty-transcript": "Puhetta ei havaittu",
+    "not-transcribed": "Ei vielä litteroitu"
   }
 }

@@ -26,6 +26,15 @@ service AttachmentService {
     option (google.api.method_signature) = "name";
   }
 
+  // TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+  rpc TranscribeAttachment(TranscribeAttachmentRequest) returns (Attachment) {
+    option (google.api.http) = {
+      post: "/api/{name=attachments/*}:transcribe"
+      body: "*"
+    };
+    option (google.api.method_signature) = "name";
+  }
+
   // CreateAttachment creates an attachment from inline content.
   rpc CreateAttachment(CreateAttachmentRequest) returns (Attachment) {
     option (google.api.http) = {
@@ -123,6 +132,34 @@ message Attachment {
 
   // Output only. The creation time.
   google.protobuf.Timestamp create_time = 11 [(google.api.field_behavior) = OUTPUT_ONLY];
+
+  // Output only. Speech recognition result for this audio attachment.
+  AttachmentTranscription transcription = 12 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// AttachmentTranscription retains the last successful text during a retry or after a failure.
+message AttachmentTranscription {
+  enum Status {
+    STATUS_UNSPECIFIED = 0;
+    PENDING = 1;
+    COMPLETED = 2;
+    FAILED = 3;
+  }
+
+  Status status = 1 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string text = 2 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string error = 3 [(google.api.field_behavior) = OUTPUT_ONLY];
+  string model = 4 [(google.api.field_behavior) = OUTPUT_ONLY];
+  google.protobuf.Timestamp update_time = 5 [(google.api.field_behavior) = OUTPUT_ONLY];
+}
+
+// Request message for AttachmentService.TranscribeAttachment.
+message TranscribeAttachmentRequest {
+  // Required. Format: attachments/{attachment}
+  string name = 1 [
+    (google.api.field_behavior) = REQUIRED,
+    (google.api.resource_reference) = {type: "memos.api/Attachment"}
+  ];
 }
 
 // Request message for AttachmentService.ListAttachments.

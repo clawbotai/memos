@@ -139,7 +139,16 @@ export const EditSession: React.FC<EditSessionProps> = ({
     );
   }, [defaultCreateTime, memo, isInitialized, actions, dispatch]);
 
-  const insertTranscribedText = useCallback((text: string) => editorRef.current?.insertMarkdown(text), []);
+  const insertTranscribedText = useCallback(
+    (text: string) => {
+      const editor = editorRef.current;
+      if (!editor) return;
+      editor.insertMarkdown(text);
+      // Save can run before the editor emits its deferred change notification.
+      dispatch(actions.updateContent(editor.getMarkdown()));
+    },
+    [actions, dispatch],
+  );
 
   const { transcribeAttachment, transcribingAttachment } = useAttachmentTranscription(insertTranscribedText);
 
@@ -393,6 +402,7 @@ export const EditSession: React.FC<EditSessionProps> = ({
             uploadingLocalFileURLs={inlineImageUpload.uploadingLocalFileURLs}
             onInsertAttachments={inlineImageUpload.insertRemoteImages}
             onInsertLocalFiles={inlineImageUpload.insertLocalImages}
+            onTranscribeLocalAudio={canTranscribe ? transcribeAttachment : undefined}
             onTranscribeAttachment={canTranscribe ? transcribeAttachment : undefined}
             transcribingAttachment={transcribingAttachment}
             transcriptionDisabled={isSaving || audioRecorder.isBusy || isTranscribingAudio}

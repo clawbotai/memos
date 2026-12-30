@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}} 재생 위치",
-    "back": "{{seconds}}초 뒤로",
-    "forward": "{{seconds}}초 앞으로",
-    "speed": "재생 속도 {{rate}}x"
+    "speed": "재생 속도 {{rate}}x",
+    "play": "재생 {{name}}",
+    "pause": "일시 정지 {{name}}",
+    "play-error": "오디오를 재생할 수 없습니다"
+  },
+  "audio-transcription": {
+    "transcribe": "텍스트 변환",
+    "retranscribe": "다시 변환",
+    "transcribing": "텍스트 변환 중…",
+    "transcribing-detail": "텍스트 변환 중…",
+    "transcribe-failed": "변환 실패",
+    "insert-to-memo": "본문에 삽입",
+    "inserted-to-memo": "본문에 삽입했습니다",
+    "empty-transcript": "음성이 감지되지 않았습니다.",
+    "not-transcribed": "아직 변환되지 않았습니다"
   }
 }

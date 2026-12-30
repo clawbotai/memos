@@ -1,10 +1,13 @@
 import { FileAudioIcon, FileIcon, PlayIcon } from "lucide-react";
 import AudioAttachmentItem from "@/components/MemoMetadata/Attachment/AudioAttachmentItem";
 import VideoPoster from "@/components/VideoPoster";
+import { useInstance } from "@/contexts/InstanceContext";
 import type { AttachmentLibraryListItem } from "@/hooks/useAttachmentLibrary";
+import useCurrentUser from "@/hooks/useCurrentUser";
 import { cn } from "@/lib/utils";
 import type { User } from "@/types/proto/api/user_service_pb";
 import { getAttachmentThumbnailUrl, getAttachmentType, isMotionAttachment } from "@/utils/attachment";
+import { canManageAttachment } from "@/utils/user";
 import { AttachmentCreator, AttachmentMetadataLine, AttachmentOpenButton, AttachmentSourceChip } from "./AttachmentLibraryPrimitives";
 
 type AttachmentCreators = Map<string, User | undefined>;
@@ -76,15 +79,17 @@ export const AttachmentDocumentRows = ({ items, creators }: { items: AttachmentL
 };
 
 export const AttachmentAudioRows = ({ items, creators }: { items: AttachmentLibraryListItem[]; creators?: AttachmentCreators }) => {
+  const user = useCurrentUser();
+  const { profile } = useInstance();
   return (
     <div className="space-y-2.5">
       {items.map((item) => (
         <article key={item.attachment.name} className="rounded-[18px] border border-mu-line/60 bg-mu-canvas/90 p-2.5">
           <AudioAttachmentItem
-            filename={item.attachment.filename}
+            attachment={item.attachment}
             sourceUrl={item.sourceUrl}
-            mimeType={item.attachment.type}
-            size={Number(item.attachment.size)}
+            canManageAttachment={canManageAttachment(item.attachment, user)}
+            canTranscribe={Boolean(profile.aiFeatures?.transcription)}
           />
           <div className="mt-2.5 flex items-center justify-between gap-2 border-t border-mu-line/60 px-0.5 pt-2.5">
             <div className="min-w-0 flex flex-wrap items-center gap-1.5">

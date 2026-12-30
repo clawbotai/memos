@@ -657,6 +657,14 @@ func (s *ConnectServiceHandler) DeleteSpaceMember(ctx context.Context, req *conn
 
 // AttachmentService
 
+func (s *ConnectServiceHandler) TranscribeAttachment(ctx context.Context, req *connect.Request[apipb.TranscribeAttachmentRequest]) (*connect.Response[apipb.Attachment], error) {
+	resp, err := s.APIService.TranscribeAttachment(ctx, req.Msg)
+	if err != nil {
+		return nil, convertGRPCError(err)
+	}
+	return connect.NewResponse(resp), nil
+}
+
 func (s *ConnectServiceHandler) UploadAttachment(ctx context.Context, req *connect.Request[apipb.UploadAttachmentRequest]) (*connect.Response[apipb.UploadAttachmentResponse], error) {
 	resp, err := s.APIService.UploadAttachment(ctx, req.Msg)
 	if err != nil {

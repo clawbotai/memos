@@ -1478,8 +1478,20 @@
   },
   "audio-player": {
     "seek": "Atskaņošanas vieta: {{name}}",
-    "back": "Atpakaļ {{seconds}} sekundes",
-    "forward": "Uz priekšu {{seconds}} sekundes",
-    "speed": "Atskaņošanas ātrums {{rate}}x"
+    "speed": "Atskaņošanas ātrums {{rate}}x",
+    "play": "Atskaņot {{name}}",
+    "pause": "Pauzēt {{name}}",
+    "play-error": "Nevar atskaņot audio"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkribēt",
+    "retranscribe": "Transkribēt vēlreiz",
+    "transcribing": "Notiek transkribēšana…",
+    "transcribing-detail": "Notiek transkribēšana…",
+    "transcribe-failed": "Neizdevās",
+    "insert-to-memo": "Ievietot piezīmē",
+    "inserted-to-memo": "Ievietots piezīmē",
+    "empty-transcript": "Runa nav konstatēta",
+    "not-transcribed": "Vēl nav transkribēts"
   }
 }

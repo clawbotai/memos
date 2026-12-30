@@ -177,6 +177,58 @@ func (MotionMediaRole) EnumDescriptor() ([]byte, []int) {
 	return file_store_attachment_proto_rawDescGZIP(), []int{2}
 }
 
+type AttachmentTranscriptionStatus int32
+
+const (
+	AttachmentTranscriptionStatus_ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED AttachmentTranscriptionStatus = 0
+	AttachmentTranscriptionStatus_PENDING                                     AttachmentTranscriptionStatus = 1
+	AttachmentTranscriptionStatus_COMPLETED                                   AttachmentTranscriptionStatus = 2
+	AttachmentTranscriptionStatus_FAILED                                      AttachmentTranscriptionStatus = 3
+)
+
+// Enum value maps for AttachmentTranscriptionStatus.
+var (
+	AttachmentTranscriptionStatus_name = map[int32]string{
+		0: "ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED",
+		1: "PENDING",
+		2: "COMPLETED",
+		3: "FAILED",
+	}
+	AttachmentTranscriptionStatus_value = map[string]int32{
+		"ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED": 0,
+		"PENDING":   1,
+		"COMPLETED": 2,
+		"FAILED":    3,
+	}
+)
+
+func (x AttachmentTranscriptionStatus) Enum() *AttachmentTranscriptionStatus {
+	p := new(AttachmentTranscriptionStatus)
+	*p = x
+	return p
+}
+
+func (x AttachmentTranscriptionStatus) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AttachmentTranscriptionStatus) Descriptor() protoreflect.EnumDescriptor {
+	return file_store_attachment_proto_enumTypes[3].Descriptor()
+}
+
+func (AttachmentTranscriptionStatus) Type() protoreflect.EnumType {
+	return &file_store_attachment_proto_enumTypes[3]
+}
+
+func (x AttachmentTranscriptionStatus) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AttachmentTranscriptionStatus.Descriptor instead.
+func (AttachmentTranscriptionStatus) EnumDescriptor() ([]byte, []int) {
+	return file_store_attachment_proto_rawDescGZIP(), []int{3}
+}
+
 type MotionMedia struct {
 	state                   protoimpl.MessageState `protogen:"open.v1"`
 	Family                  MotionMediaFamily      `protobuf:"varint,1,opt,name=family,proto3,enum=memos.store.MotionMediaFamily" json:"family,omitempty"`
@@ -623,6 +675,82 @@ func (x *VideoMetadata) GetDurationSeconds() float64 {
 	return 0
 }
 
+type AttachmentTranscription struct {
+	state         protoimpl.MessageState        `protogen:"open.v1"`
+	Status        AttachmentTranscriptionStatus `protobuf:"varint,1,opt,name=status,proto3,enum=memos.store.AttachmentTranscriptionStatus" json:"status,omitempty"`
+	Text          string                        `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	Error         string                        `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
+	Model         string                        `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	UpdatedTs     int64                         `protobuf:"varint,5,opt,name=updated_ts,json=updatedTs,proto3" json:"updated_ts,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentTranscription) Reset() {
+	*x = AttachmentTranscription{}
+	mi := &file_store_attachment_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentTranscription) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentTranscription) ProtoMessage() {}
+
+func (x *AttachmentTranscription) ProtoReflect() protoreflect.Message {
+	mi := &file_store_attachment_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentTranscription.ProtoReflect.Descriptor instead.
+func (*AttachmentTranscription) Descriptor() ([]byte, []int) {
+	return file_store_attachment_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AttachmentTranscription) GetStatus() AttachmentTranscriptionStatus {
+	if x != nil {
+		return x.Status
+	}
+	return AttachmentTranscriptionStatus_ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED
+}
+
+func (x *AttachmentTranscription) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetUpdatedTs() int64 {
+	if x != nil {
+		return x.UpdatedTs
+	}
+	return 0
+}
+
 type AttachmentPayload struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// Types that are valid to be assigned to Payload:
@@ -631,13 +759,14 @@ type AttachmentPayload struct {
 	Payload       isAttachmentPayload_Payload `protobuf_oneof:"payload"`
 	MotionMedia   *MotionMedia                `protobuf:"bytes,2,opt,name=motion_media,json=motionMedia,proto3" json:"motion_media,omitempty"`
 	MediaMetadata *MediaMetadata              `protobuf:"bytes,3,opt,name=media_metadata,json=mediaMetadata,proto3" json:"media_metadata,omitempty"`
+	Transcription *AttachmentTranscription    `protobuf:"bytes,4,opt,name=transcription,proto3" json:"transcription,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AttachmentPayload) Reset() {
 	*x = AttachmentPayload{}
-	mi := &file_store_attachment_proto_msgTypes[6]
+	mi := &file_store_attachment_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -649,7 +778,7 @@ func (x *AttachmentPayload) String() string {
 func (*AttachmentPayload) ProtoMessage() {}
 
 func (x *AttachmentPayload) ProtoReflect() protoreflect.Message {
-	mi := &file_store_attachment_proto_msgTypes[6]
+	mi := &file_store_attachment_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -662,7 +791,7 @@ func (x *AttachmentPayload) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachmentPayload.ProtoReflect.Descriptor instead.
 func (*AttachmentPayload) Descriptor() ([]byte, []int) {
-	return file_store_attachment_proto_rawDescGZIP(), []int{6}
+	return file_store_attachment_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *AttachmentPayload) GetPayload() isAttachmentPayload_Payload {
@@ -695,6 +824,13 @@ func (x *AttachmentPayload) GetMediaMetadata() *MediaMetadata {
 	return nil
 }
 
+func (x *AttachmentPayload) GetTranscription() *AttachmentTranscription {
+	if x != nil {
+		return x.Transcription
+	}
+	return nil
+}
+
 type isAttachmentPayload_Payload interface {
 	isAttachmentPayload_Payload()
 }
@@ -720,7 +856,7 @@ type AttachmentPayload_S3Object struct {
 
 func (x *AttachmentPayload_S3Object) Reset() {
 	*x = AttachmentPayload_S3Object{}
-	mi := &file_store_attachment_proto_msgTypes[7]
+	mi := &file_store_attachment_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -732,7 +868,7 @@ func (x *AttachmentPayload_S3Object) String() string {
 func (*AttachmentPayload_S3Object) ProtoMessage() {}
 
 func (x *AttachmentPayload_S3Object) ProtoReflect() protoreflect.Message {
-	mi := &file_store_attachment_proto_msgTypes[7]
+	mi := &file_store_attachment_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -745,7 +881,7 @@ func (x *AttachmentPayload_S3Object) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AttachmentPayload_S3Object.ProtoReflect.Descriptor instead.
 func (*AttachmentPayload_S3Object) Descriptor() ([]byte, []int) {
-	return file_store_attachment_proto_rawDescGZIP(), []int{6, 0}
+	return file_store_attachment_proto_rawDescGZIP(), []int{7, 0}
 }
 
 func (x *AttachmentPayload_S3Object) GetS3Config() *StorageS3Config {
@@ -822,11 +958,19 @@ const file_store_attachment_proto_rawDesc = "" +
 	"\x10_altitude_meters\"T\n" +
 	"\rVideoMetadata\x12.\n" +
 	"\x10duration_seconds\x18\x01 \x01(\x01H\x00R\x0fdurationSeconds\x88\x01\x01B\x13\n" +
-	"\x11_duration_seconds\"\xde\x02\n" +
+	"\x11_duration_seconds\"\xbc\x01\n" +
+	"\x17AttachmentTranscription\x12B\n" +
+	"\x06status\x18\x01 \x01(\x0e2*.memos.store.AttachmentTranscriptionStatusR\x06status\x12\x12\n" +
+	"\x04text\x18\x02 \x01(\tR\x04text\x12\x14\n" +
+	"\x05error\x18\x03 \x01(\tR\x05error\x12\x14\n" +
+	"\x05model\x18\x04 \x01(\tR\x05model\x12\x1d\n" +
+	"\n" +
+	"updated_ts\x18\x05 \x01(\x03R\tupdatedTs\"\xaa\x03\n" +
 	"\x11AttachmentPayload\x12F\n" +
 	"\ts3_object\x18\x01 \x01(\v2'.memos.store.AttachmentPayload.S3ObjectH\x00R\bs3Object\x12;\n" +
 	"\fmotion_media\x18\x02 \x01(\v2\x18.memos.store.MotionMediaR\vmotionMedia\x12A\n" +
-	"\x0emedia_metadata\x18\x03 \x01(\v2\x1a.memos.store.MediaMetadataR\rmediaMetadata\x1av\n" +
+	"\x0emedia_metadata\x18\x03 \x01(\v2\x1a.memos.store.MediaMetadataR\rmediaMetadata\x12J\n" +
+	"\rtranscription\x18\x04 \x01(\v2$.memos.store.AttachmentTranscriptionR\rtranscription\x1av\n" +
 	"\bS3Object\x129\n" +
 	"\ts3_config\x18\x01 \x01(\v2\x1c.memos.store.StorageS3ConfigR\bs3Config\x12\x10\n" +
 	"\x03key\x18\x02 \x01(\tR\x03key\x12\x1d\n" +
@@ -846,7 +990,13 @@ const file_store_attachment_proto_rawDesc = "" +
 	"\x1dMOTION_MEDIA_ROLE_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05STILL\x10\x01\x12\t\n" +
 	"\x05VIDEO\x10\x02\x12\r\n" +
-	"\tCONTAINER\x10\x03B\x9a\x01\n" +
+	"\tCONTAINER\x10\x03*x\n" +
+	"\x1dAttachmentTranscriptionStatus\x12/\n" +
+	"+ATTACHMENT_TRANSCRIPTION_STATUS_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aPENDING\x10\x01\x12\r\n" +
+	"\tCOMPLETED\x10\x02\x12\n" +
+	"\n" +
+	"\x06FAILED\x10\x03B\x9a\x01\n" +
 	"\x0fcom.memos.storeB\x0fAttachmentProtoP\x01Z)github.com/usememos/memos/proto/gen/store\xa2\x02\x03MSX\xaa\x02\vMemos.Store\xca\x02\vMemos\\Store\xe2\x02\x17Memos\\Store\\GPBMetadata\xea\x02\fMemos::Storeb\x06proto3"
 
 var (
@@ -861,38 +1011,42 @@ func file_store_attachment_proto_rawDescGZIP() []byte {
 	return file_store_attachment_proto_rawDescData
 }
 
-var file_store_attachment_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_store_attachment_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_store_attachment_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_store_attachment_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_store_attachment_proto_goTypes = []any{
 	(AttachmentStorageType)(0),         // 0: memos.store.AttachmentStorageType
 	(MotionMediaFamily)(0),             // 1: memos.store.MotionMediaFamily
 	(MotionMediaRole)(0),               // 2: memos.store.MotionMediaRole
-	(*MotionMedia)(nil),                // 3: memos.store.MotionMedia
-	(*MediaMetadata)(nil),              // 4: memos.store.MediaMetadata
-	(*PhotoMetadata)(nil),              // 5: memos.store.PhotoMetadata
-	(*MediaCaptureTime)(nil),           // 6: memos.store.MediaCaptureTime
-	(*MediaLocation)(nil),              // 7: memos.store.MediaLocation
-	(*VideoMetadata)(nil),              // 8: memos.store.VideoMetadata
-	(*AttachmentPayload)(nil),          // 9: memos.store.AttachmentPayload
-	(*AttachmentPayload_S3Object)(nil), // 10: memos.store.AttachmentPayload.S3Object
-	(*StorageS3Config)(nil),            // 11: memos.store.StorageS3Config
+	(AttachmentTranscriptionStatus)(0), // 3: memos.store.AttachmentTranscriptionStatus
+	(*MotionMedia)(nil),                // 4: memos.store.MotionMedia
+	(*MediaMetadata)(nil),              // 5: memos.store.MediaMetadata
+	(*PhotoMetadata)(nil),              // 6: memos.store.PhotoMetadata
+	(*MediaCaptureTime)(nil),           // 7: memos.store.MediaCaptureTime
+	(*MediaLocation)(nil),              // 8: memos.store.MediaLocation
+	(*VideoMetadata)(nil),              // 9: memos.store.VideoMetadata
+	(*AttachmentTranscription)(nil),    // 10: memos.store.AttachmentTranscription
+	(*AttachmentPayload)(nil),          // 11: memos.store.AttachmentPayload
+	(*AttachmentPayload_S3Object)(nil), // 12: memos.store.AttachmentPayload.S3Object
+	(*StorageS3Config)(nil),            // 13: memos.store.StorageS3Config
 }
 var file_store_attachment_proto_depIdxs = []int32{
 	1,  // 0: memos.store.MotionMedia.family:type_name -> memos.store.MotionMediaFamily
 	2,  // 1: memos.store.MotionMedia.role:type_name -> memos.store.MotionMediaRole
-	5,  // 2: memos.store.MediaMetadata.photo:type_name -> memos.store.PhotoMetadata
-	8,  // 3: memos.store.MediaMetadata.video:type_name -> memos.store.VideoMetadata
-	6,  // 4: memos.store.PhotoMetadata.capture_time:type_name -> memos.store.MediaCaptureTime
-	7,  // 5: memos.store.PhotoMetadata.location:type_name -> memos.store.MediaLocation
-	10, // 6: memos.store.AttachmentPayload.s3_object:type_name -> memos.store.AttachmentPayload.S3Object
-	3,  // 7: memos.store.AttachmentPayload.motion_media:type_name -> memos.store.MotionMedia
-	4,  // 8: memos.store.AttachmentPayload.media_metadata:type_name -> memos.store.MediaMetadata
-	11, // 9: memos.store.AttachmentPayload.S3Object.s3_config:type_name -> memos.store.StorageS3Config
-	10, // [10:10] is the sub-list for method output_type
-	10, // [10:10] is the sub-list for method input_type
-	10, // [10:10] is the sub-list for extension type_name
-	10, // [10:10] is the sub-list for extension extendee
-	0,  // [0:10] is the sub-list for field type_name
+	6,  // 2: memos.store.MediaMetadata.photo:type_name -> memos.store.PhotoMetadata
+	9,  // 3: memos.store.MediaMetadata.video:type_name -> memos.store.VideoMetadata
+	7,  // 4: memos.store.PhotoMetadata.capture_time:type_name -> memos.store.MediaCaptureTime
+	8,  // 5: memos.store.PhotoMetadata.location:type_name -> memos.store.MediaLocation
+	3,  // 6: memos.store.AttachmentTranscription.status:type_name -> memos.store.AttachmentTranscriptionStatus
+	12, // 7: memos.store.AttachmentPayload.s3_object:type_name -> memos.store.AttachmentPayload.S3Object
+	4,  // 8: memos.store.AttachmentPayload.motion_media:type_name -> memos.store.MotionMedia
+	5,  // 9: memos.store.AttachmentPayload.media_metadata:type_name -> memos.store.MediaMetadata
+	10, // 10: memos.store.AttachmentPayload.transcription:type_name -> memos.store.AttachmentTranscription
+	13, // 11: memos.store.AttachmentPayload.S3Object.s3_config:type_name -> memos.store.StorageS3Config
+	12, // [12:12] is the sub-list for method output_type
+	12, // [12:12] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_store_attachment_proto_init() }
@@ -909,7 +1063,7 @@ func file_store_attachment_proto_init() {
 	file_store_attachment_proto_msgTypes[3].OneofWrappers = []any{}
 	file_store_attachment_proto_msgTypes[4].OneofWrappers = []any{}
 	file_store_attachment_proto_msgTypes[5].OneofWrappers = []any{}
-	file_store_attachment_proto_msgTypes[6].OneofWrappers = []any{
+	file_store_attachment_proto_msgTypes[7].OneofWrappers = []any{
 		(*AttachmentPayload_S3Object_)(nil),
 	}
 	type x struct{}
@@ -917,8 +1071,8 @@ func file_store_attachment_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_store_attachment_proto_rawDesc), len(file_store_attachment_proto_rawDesc)),
-			NumEnums:      3,
-			NumMessages:   8,
+			NumEnums:      4,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

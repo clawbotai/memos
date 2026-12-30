@@ -33,6 +33,15 @@ func convertAttachmentFromStore(attachment *store.Attachment) *apipb.Attachment 
 		MotionMedia:   convertMotionMediaFromStore(getAttachmentMotionMedia(attachment)),
 		MediaMetadata: convertMediaMetadataFromStore(attachment.Payload.GetMediaMetadata()),
 	}
+	if tr := attachment.Payload.GetTranscription(); tr != nil {
+		attachmentMessage.Transcription = &apipb.AttachmentTranscription{
+			Status:     apipb.AttachmentTranscription_Status(tr.Status),
+			Text:       tr.Text,
+			Error:      tr.Error,
+			Model:      tr.Model,
+			UpdateTime: timestamppb.New(time.Unix(tr.UpdatedTs, 0)),
+		}
+	}
 	if attachment.CreatorUsername != nil {
 		attachmentMessage.Creator = BuildUserName(*attachment.CreatorUsername)
 	}

@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file api/attachment_service.proto.
  */
 export const file_api_attachment_service: GenFile = /*@__PURE__*/
-  fileDesc("ChxhcGkvYXR0YWNobWVudF9zZXJ2aWNlLnByb3RvEgltZW1vcy5hcGkiyQMKCkF0dGFjaG1lbnQSEQoEbmFtZRgBIAEoCUID4EEIEicKB2NyZWF0b3IYAiABKAlCFuBBA/pBEAoObWVtb3MuYXBpL1VzZXISFQoIZmlsZW5hbWUYAyABKAlCA+BBAhIRCgR0eXBlGAQgASgJQgPgQQISFAoHY29udGVudBgFIAEoDEID4EEEEhoKDWV4dGVybmFsX2xpbmsYBiABKAlCA+BBARIxCgxtb3Rpb25fbWVkaWEYByABKAsyFi5tZW1vcy5hcGkuTW90aW9uTWVkaWFCA+BBARI4Cg5tZWRpYV9tZXRhZGF0YRgIIAEoCzIYLm1lbW9zLmFwaS5NZWRpYU1ldGFkYXRhQgbgQQHgQQUSFgoEbWVtbxgJIAEoCUID4EEBSACIAQESEQoEc2l6ZRgKIAEoA0ID4EEDEjQKC2NyZWF0ZV90aW1lGAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDOkzqQUkKFG1lbW9zLmFwaS9BdHRhY2htZW50EhhhdHRhY2htZW50cy97YXR0YWNobWVudH0qC2F0dGFjaG1lbnRzMgphdHRhY2htZW50QgcKBV9tZW1vInUKFkxpc3RBdHRhY2htZW50c1JlcXVlc3QSFgoJcGFnZV9zaXplGAEgASgFQgPgQQESFwoKcGFnZV90b2tlbhgCIAEoCUID4EEBEhMKBmZpbHRlchgDIAEoCUID4EEBEhUKCG9yZGVyX2J5GAQgASgJQgPgQQEiXgoXTGlzdEF0dGFjaG1lbnRzUmVzcG9uc2USKgoLYXR0YWNobWVudHMYASADKAsyFS5tZW1vcy5hcGkuQXR0YWNobWVudBIXCg9uZXh0X3BhZ2VfdG9rZW4YAiABKAkiQgoUR2V0QXR0YWNobWVudFJlcXVlc3QSKgoEbmFtZRgBIAEoCUIc4EEC+kEWChRtZW1vcy5hcGkvQXR0YWNobWVudCJlChdDcmVhdGVBdHRhY2htZW50UmVxdWVzdBIuCgphdHRhY2htZW50GAEgASgLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnRCA+BBAhIaCg1hdHRhY2htZW50X2lkGAIgASgJQgPgQQEifwoXVXBkYXRlQXR0YWNobWVudFJlcXVlc3QSLgoKYXR0YWNobWVudBgBIAEoCzIVLm1lbW9zLmFwaS5BdHRhY2htZW50QgPgQQISNAoLdXBkYXRlX21hc2sYAiABKAsyGi5nb29nbGUucHJvdG9idWYuRmllbGRNYXNrQgPgQQIiRQoXRGVsZXRlQXR0YWNobWVudFJlcXVlc3QSKgoEbmFtZRgBIAEoCUIc4EEC+kEWChRtZW1vcy5hcGkvQXR0YWNobWVudCIzCh1CYXRjaERlbGV0ZUF0dGFjaG1lbnRzUmVxdWVzdBISCgVuYW1lcxgBIAMoCUID4EECIrIBChdVcGxvYWRBdHRhY2htZW50UmVxdWVzdBIvCgRzcGVjGAEgASgLMh8ubWVtb3MuYXBpLlVwbG9hZEF0dGFjaG1lbnRTcGVjSAASEwoJdXBsb2FkX2lkGAIgASgJSAASGQoMd3JpdGVfb2Zmc2V0GAMgASgDQgPgQQISEQoEZGF0YRgEIAEoDEID4EEBEhkKDGZpbmlzaF93cml0ZRgFIAEoCEID4EEBQggKBnVwbG9hZCKIAQoYVXBsb2FkQXR0YWNobWVudFJlc3BvbnNlEhEKCXVwbG9hZF9pZBgBIAEoCRIWCg5jb21taXR0ZWRfc2l6ZRgCIAEoAxIWCg5tYXhfY2h1bmtfc2l6ZRgDIAEoBRIpCgphdHRhY2htZW50GAQgASgLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnQitQEKFFVwbG9hZEF0dGFjaG1lbnRTcGVjEi4KCmF0dGFjaG1lbnQYASABKAsyFS5tZW1vcy5hcGkuQXR0YWNobWVudEID4EECEhoKDWF0dGFjaG1lbnRfaWQYAiABKAlCA+BBARIXCgp0b3RhbF9zaXplGAMgASgDQgPgQQESOAoScmVwbGFjZV9hdHRhY2htZW50GAQgASgJQhzgQQH6QRYKFG1lbW9zLmFwaS9BdHRhY2htZW50IrYBCgtNb3Rpb25NZWRpYRIsCgZmYW1pbHkYASABKA4yHC5tZW1vcy5hcGkuTW90aW9uTWVkaWFGYW1pbHkSKAoEcm9sZRgCIAEoDjIaLm1lbW9zLmFwaS5Nb3Rpb25NZWRpYVJvbGUSEAoIZ3JvdXBfaWQYAyABKAkSIQoZcHJlc2VudGF0aW9uX3RpbWVzdGFtcF91cxgEIAEoAxIaChJoYXNfZW1iZWRkZWRfdmlkZW8YBSABKAgirgEKDU1lZGlhTWV0YWRhdGESEgoFd2lkdGgYASABKAVIAYgBARITCgZoZWlnaHQYAiABKAVIAogBARIpCgVwaG90bxgDIAEoCzIYLm1lbW9zLmFwaS5QaG90b01ldGFkYXRhSAASKQoFdmlkZW8YBCABKAsyGC5tZW1vcy5hcGkuVmlkZW9NZXRhZGF0YUgAQgkKB2RldGFpbHNCCAoGX3dpZHRoQgkKB19oZWlnaHQinQMKDVBob3RvTWV0YWRhdGESMQoMY2FwdHVyZV90aW1lGAEgASgLMhsubWVtb3MuYXBpLk1lZGlhQ2FwdHVyZVRpbWUSKgoIbG9jYXRpb24YAiABKAsyGC5tZW1vcy5hcGkuTWVkaWFMb2NhdGlvbhIkChdzb3VyY2VfZXhpZl9vcmllbnRhdGlvbhgDIAEoBUgAiAEBEhMKC2NhbWVyYV9tYWtlGAQgASgJEhQKDGNhbWVyYV9tb2RlbBgFIAEoCRISCgpsZW5zX21vZGVsGAYgASgJEhUKCGZfbnVtYmVyGAcgASgBSAGIAQESIgoVZXhwb3N1cmVfdGltZV9zZWNvbmRzGAggASgBSAKIAQESEAoDaXNvGAkgASgFSAOIAQESHAoPZm9jYWxfbGVuZ3RoX21tGAogASgBSASIAQFCGgoYX3NvdXJjZV9leGlmX29yaWVudGF0aW9uQgsKCV9mX251bWJlckIYChZfZXhwb3N1cmVfdGltZV9zZWNvbmRzQgYKBF9pc29CEgoQX2ZvY2FsX2xlbmd0aF9tbSJTChBNZWRpYUNhcHR1cmVUaW1lEhcKD2xvY2FsX2RhdGVfdGltZRgBIAEoCRIXCgp1dGNfb2Zmc2V0GAIgASgJSACIAQFCDQoLX3V0Y19vZmZzZXQiiwEKDU1lZGlhTG9jYXRpb24SFQoIbGF0aXR1ZGUYASABKAFIAIgBARIWCglsb25naXR1ZGUYAiABKAFIAYgBARIcCg9hbHRpdHVkZV9tZXRlcnMYAyABKAFIAogBAUILCglfbGF0aXR1ZGVCDAoKX2xvbmdpdHVkZUISChBfYWx0aXR1ZGVfbWV0ZXJzIkMKDVZpZGVvTWV0YWRhdGESHQoQZHVyYXRpb25fc2Vjb25kcxgBIAEoAUgAiAEBQhMKEV9kdXJhdGlvbl9zZWNvbmRzKmgKEU1vdGlvbk1lZGlhRmFtaWx5EiMKH01PVElPTl9NRURJQV9GQU1JTFlfVU5TUEVDSUZJRUQQABIUChBBUFBMRV9MSVZFX1BIT1RPEAESGAoUQU5EUk9JRF9NT1RJT05fUEhPVE8QAipZCg9Nb3Rpb25NZWRpYVJvbGUSIQodTU9USU9OX01FRElBX1JPTEVfVU5TUEVDSUZJRUQQABIJCgVTVElMTBABEgkKBVZJREVPEAISDQoJQ09OVEFJTkVSEAMyoQcKEUF0dGFjaG1lbnRTZXJ2aWNlEnIKD0xpc3RBdHRhY2htZW50cxIhLm1lbW9zLmFwaS5MaXN0QXR0YWNobWVudHNSZXF1ZXN0GiIubWVtb3MuYXBpLkxpc3RBdHRhY2htZW50c1Jlc3BvbnNlIhiC0+STAhISEC9hcGkvYXR0YWNobWVudHMScQoNR2V0QXR0YWNobWVudBIfLm1lbW9zLmFwaS5HZXRBdHRhY2htZW50UmVxdWVzdBoVLm1lbW9zLmFwaS5BdHRhY2htZW50IijaQQRuYW1lgtPkkwIbEhkvYXBpL3tuYW1lPWF0dGFjaG1lbnRzLyp9EoABChBDcmVhdGVBdHRhY2htZW50EiIubWVtb3MuYXBpLkNyZWF0ZUF0dGFjaG1lbnRSZXF1ZXN0GhUubWVtb3MuYXBpLkF0dGFjaG1lbnQiMdpBCmF0dGFjaG1lbnSC0+STAh46CmF0dGFjaG1lbnQiEC9hcGkvYXR0YWNobWVudHMSoAEKEFVwZGF0ZUF0dGFjaG1lbnQSIi5tZW1vcy5hcGkuVXBkYXRlQXR0YWNobWVudFJlcXVlc3QaFS5tZW1vcy5hcGkuQXR0YWNobWVudCJR2kEWYXR0YWNobWVudCx1cGRhdGVfbWFza4LT5JMCMjoKYXR0YWNobWVudDIkL2FwaS97YXR0YWNobWVudC5uYW1lPWF0dGFjaG1lbnRzLyp9EngKEERlbGV0ZUF0dGFjaG1lbnQSIi5tZW1vcy5hcGkuRGVsZXRlQXR0YWNobWVudFJlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiKNpBBG5hbWWC0+STAhsqGS9hcGkve25hbWU9YXR0YWNobWVudHMvKn0SgwEKFkJhdGNoRGVsZXRlQXR0YWNobWVudHMSKC5tZW1vcy5hcGkuQmF0Y2hEZWxldGVBdHRhY2htZW50c1JlcXVlc3QaFi5nb29nbGUucHJvdG9idWYuRW1wdHkiJ4LT5JMCIToBKiIcL2FwaS9hdHRhY2htZW50czpiYXRjaERlbGV0ZRJ/ChBVcGxvYWRBdHRhY2htZW50EiIubWVtb3MuYXBpLlVwbG9hZEF0dGFjaG1lbnRSZXF1ZXN0GiMubWVtb3MuYXBpLlVwbG9hZEF0dGFjaG1lbnRSZXNwb25zZSIigtPkkwIcOgEqIhcvYXBpL2F0dGFjaG1lbnRzOnVwbG9hZEKVAQoNY29tLm1lbW9zLmFwaUIWQXR0YWNobWVudFNlcnZpY2VQcm90b1ABWidnaXRodWIuY29tL3VzZW1lbW9zL21lbW9zL3Byb3RvL2dlbi9hcGmiAgNNQViqAglNZW1vcy5BcGnKAglNZW1vc1xBcGniAhVNZW1vc1xBcGlcR1BCTWV0YWRhdGHqAgpNZW1vczo6QXBpYgZwcm90bzM", [file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_api_resource, file_google_protobuf_empty, file_google_protobuf_field_mask, file_google_protobuf_timestamp]);
+  fileDesc("ChxhcGkvYXR0YWNobWVudF9zZXJ2aWNlLnByb3RvEgltZW1vcy5hcGkiiQQKCkF0dGFjaG1lbnQSEQoEbmFtZRgBIAEoCUID4EEIEicKB2NyZWF0b3IYAiABKAlCFuBBA/pBEAoObWVtb3MuYXBpL1VzZXISFQoIZmlsZW5hbWUYAyABKAlCA+BBAhIRCgR0eXBlGAQgASgJQgPgQQISFAoHY29udGVudBgFIAEoDEID4EEEEhoKDWV4dGVybmFsX2xpbmsYBiABKAlCA+BBARIxCgxtb3Rpb25fbWVkaWEYByABKAsyFi5tZW1vcy5hcGkuTW90aW9uTWVkaWFCA+BBARI4Cg5tZWRpYV9tZXRhZGF0YRgIIAEoCzIYLm1lbW9zLmFwaS5NZWRpYU1ldGFkYXRhQgbgQQHgQQUSFgoEbWVtbxgJIAEoCUID4EEBSACIAQESEQoEc2l6ZRgKIAEoA0ID4EEDEjQKC2NyZWF0ZV90aW1lGAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEID4EEDEj4KDXRyYW5zY3JpcHRpb24YDCABKAsyIi5tZW1vcy5hcGkuQXR0YWNobWVudFRyYW5zY3JpcHRpb25CA+BBAzpM6kFJChRtZW1vcy5hcGkvQXR0YWNobWVudBIYYXR0YWNobWVudHMve2F0dGFjaG1lbnR9KgthdHRhY2htZW50czIKYXR0YWNobWVudEIHCgVfbWVtbyKUAgoXQXR0YWNobWVudFRyYW5zY3JpcHRpb24SPgoGc3RhdHVzGAEgASgOMikubWVtb3MuYXBpLkF0dGFjaG1lbnRUcmFuc2NyaXB0aW9uLlN0YXR1c0ID4EEDEhEKBHRleHQYAiABKAlCA+BBAxISCgVlcnJvchgDIAEoCUID4EEDEhIKBW1vZGVsGAQgASgJQgPgQQMSNAoLdXBkYXRlX3RpbWUYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgPgQQMiSAoGU3RhdHVzEhYKElNUQVRVU19VTlNQRUNJRklFRBAAEgsKB1BFTkRJTkcQARINCglDT01QTEVURUQQAhIKCgZGQUlMRUQQAyJJChtUcmFuc2NyaWJlQXR0YWNobWVudFJlcXVlc3QSKgoEbmFtZRgBIAEoCUIc4EEC+kEWChRtZW1vcy5hcGkvQXR0YWNobWVudCJ1ChZMaXN0QXR0YWNobWVudHNSZXF1ZXN0EhYKCXBhZ2Vfc2l6ZRgBIAEoBUID4EEBEhcKCnBhZ2VfdG9rZW4YAiABKAlCA+BBARITCgZmaWx0ZXIYAyABKAlCA+BBARIVCghvcmRlcl9ieRgEIAEoCUID4EEBIl4KF0xpc3RBdHRhY2htZW50c1Jlc3BvbnNlEioKC2F0dGFjaG1lbnRzGAEgAygLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnQSFwoPbmV4dF9wYWdlX3Rva2VuGAIgASgJIkIKFEdldEF0dGFjaG1lbnRSZXF1ZXN0EioKBG5hbWUYASABKAlCHOBBAvpBFgoUbWVtb3MuYXBpL0F0dGFjaG1lbnQiZQoXQ3JlYXRlQXR0YWNobWVudFJlcXVlc3QSLgoKYXR0YWNobWVudBgBIAEoCzIVLm1lbW9zLmFwaS5BdHRhY2htZW50QgPgQQISGgoNYXR0YWNobWVudF9pZBgCIAEoCUID4EEBIn8KF1VwZGF0ZUF0dGFjaG1lbnRSZXF1ZXN0Ei4KCmF0dGFjaG1lbnQYASABKAsyFS5tZW1vcy5hcGkuQXR0YWNobWVudEID4EECEjQKC3VwZGF0ZV9tYXNrGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLkZpZWxkTWFza0ID4EECIkUKF0RlbGV0ZUF0dGFjaG1lbnRSZXF1ZXN0EioKBG5hbWUYASABKAlCHOBBAvpBFgoUbWVtb3MuYXBpL0F0dGFjaG1lbnQiMwodQmF0Y2hEZWxldGVBdHRhY2htZW50c1JlcXVlc3QSEgoFbmFtZXMYASADKAlCA+BBAiKyAQoXVXBsb2FkQXR0YWNobWVudFJlcXVlc3QSLwoEc3BlYxgBIAEoCzIfLm1lbW9zLmFwaS5VcGxvYWRBdHRhY2htZW50U3BlY0gAEhMKCXVwbG9hZF9pZBgCIAEoCUgAEhkKDHdyaXRlX29mZnNldBgDIAEoA0ID4EECEhEKBGRhdGEYBCABKAxCA+BBARIZCgxmaW5pc2hfd3JpdGUYBSABKAhCA+BBAUIICgZ1cGxvYWQiiAEKGFVwbG9hZEF0dGFjaG1lbnRSZXNwb25zZRIRCgl1cGxvYWRfaWQYASABKAkSFgoOY29tbWl0dGVkX3NpemUYAiABKAMSFgoObWF4X2NodW5rX3NpemUYAyABKAUSKQoKYXR0YWNobWVudBgEIAEoCzIVLm1lbW9zLmFwaS5BdHRhY2htZW50IrUBChRVcGxvYWRBdHRhY2htZW50U3BlYxIuCgphdHRhY2htZW50GAEgASgLMhUubWVtb3MuYXBpLkF0dGFjaG1lbnRCA+BBAhIaCg1hdHRhY2htZW50X2lkGAIgASgJQgPgQQESFwoKdG90YWxfc2l6ZRgDIAEoA0ID4EEBEjgKEnJlcGxhY2VfYXR0YWNobWVudBgEIAEoCUIc4EEB+kEWChRtZW1vcy5hcGkvQXR0YWNobWVudCK2AQoLTW90aW9uTWVkaWESLAoGZmFtaWx5GAEgASgOMhwubWVtb3MuYXBpLk1vdGlvbk1lZGlhRmFtaWx5EigKBHJvbGUYAiABKA4yGi5tZW1vcy5hcGkuTW90aW9uTWVkaWFSb2xlEhAKCGdyb3VwX2lkGAMgASgJEiEKGXByZXNlbnRhdGlvbl90aW1lc3RhbXBfdXMYBCABKAMSGgoSaGFzX2VtYmVkZGVkX3ZpZGVvGAUgASgIIq4BCg1NZWRpYU1ldGFkYXRhEhIKBXdpZHRoGAEgASgFSAGIAQESEwoGaGVpZ2h0GAIgASgFSAKIAQESKQoFcGhvdG8YAyABKAsyGC5tZW1vcy5hcGkuUGhvdG9NZXRhZGF0YUgAEikKBXZpZGVvGAQgASgLMhgubWVtb3MuYXBpLlZpZGVvTWV0YWRhdGFIAEIJCgdkZXRhaWxzQggKBl93aWR0aEIJCgdfaGVpZ2h0Ip0DCg1QaG90b01ldGFkYXRhEjEKDGNhcHR1cmVfdGltZRgBIAEoCzIbLm1lbW9zLmFwaS5NZWRpYUNhcHR1cmVUaW1lEioKCGxvY2F0aW9uGAIgASgLMhgubWVtb3MuYXBpLk1lZGlhTG9jYXRpb24SJAoXc291cmNlX2V4aWZfb3JpZW50YXRpb24YAyABKAVIAIgBARITCgtjYW1lcmFfbWFrZRgEIAEoCRIUCgxjYW1lcmFfbW9kZWwYBSABKAkSEgoKbGVuc19tb2RlbBgGIAEoCRIVCghmX251bWJlchgHIAEoAUgBiAEBEiIKFWV4cG9zdXJlX3RpbWVfc2Vjb25kcxgIIAEoAUgCiAEBEhAKA2lzbxgJIAEoBUgDiAEBEhwKD2ZvY2FsX2xlbmd0aF9tbRgKIAEoAUgEiAEBQhoKGF9zb3VyY2VfZXhpZl9vcmllbnRhdGlvbkILCglfZl9udW1iZXJCGAoWX2V4cG9zdXJlX3RpbWVfc2Vjb25kc0IGCgRfaXNvQhIKEF9mb2NhbF9sZW5ndGhfbW0iUwoQTWVkaWFDYXB0dXJlVGltZRIXCg9sb2NhbF9kYXRlX3RpbWUYASABKAkSFwoKdXRjX29mZnNldBgCIAEoCUgAiAEBQg0KC191dGNfb2Zmc2V0IosBCg1NZWRpYUxvY2F0aW9uEhUKCGxhdGl0dWRlGAEgASgBSACIAQESFgoJbG9uZ2l0dWRlGAIgASgBSAGIAQESHAoPYWx0aXR1ZGVfbWV0ZXJzGAMgASgBSAKIAQFCCwoJX2xhdGl0dWRlQgwKCl9sb25naXR1ZGVCEgoQX2FsdGl0dWRlX21ldGVycyJDCg1WaWRlb01ldGFkYXRhEh0KEGR1cmF0aW9uX3NlY29uZHMYASABKAFIAIgBAUITChFfZHVyYXRpb25fc2Vjb25kcypoChFNb3Rpb25NZWRpYUZhbWlseRIjCh9NT1RJT05fTUVESUFfRkFNSUxZX1VOU1BFQ0lGSUVEEAASFAoQQVBQTEVfTElWRV9QSE9UTxABEhgKFEFORFJPSURfTU9USU9OX1BIT1RPEAIqWQoPTW90aW9uTWVkaWFSb2xlEiEKHU1PVElPTl9NRURJQV9ST0xFX1VOU1BFQ0lGSUVEEAASCQoFU1RJTEwQARIJCgVWSURFTxACEg0KCUNPTlRBSU5FUhADMrEIChFBdHRhY2htZW50U2VydmljZRJyCg9MaXN0QXR0YWNobWVudHMSIS5tZW1vcy5hcGkuTGlzdEF0dGFjaG1lbnRzUmVxdWVzdBoiLm1lbW9zLmFwaS5MaXN0QXR0YWNobWVudHNSZXNwb25zZSIYgtPkkwISEhAvYXBpL2F0dGFjaG1lbnRzEnEKDUdldEF0dGFjaG1lbnQSHy5tZW1vcy5hcGkuR2V0QXR0YWNobWVudFJlcXVlc3QaFS5tZW1vcy5hcGkuQXR0YWNobWVudCIo2kEEbmFtZYLT5JMCGxIZL2FwaS97bmFtZT1hdHRhY2htZW50cy8qfRKNAQoUVHJhbnNjcmliZUF0dGFjaG1lbnQSJi5tZW1vcy5hcGkuVHJhbnNjcmliZUF0dGFjaG1lbnRSZXF1ZXN0GhUubWVtb3MuYXBpLkF0dGFjaG1lbnQiNtpBBG5hbWWC0+STAik6ASoiJC9hcGkve25hbWU9YXR0YWNobWVudHMvKn06dHJhbnNjcmliZRKAAQoQQ3JlYXRlQXR0YWNobWVudBIiLm1lbW9zLmFwaS5DcmVhdGVBdHRhY2htZW50UmVxdWVzdBoVLm1lbW9zLmFwaS5BdHRhY2htZW50IjHaQQphdHRhY2htZW50gtPkkwIeOgphdHRhY2htZW50IhAvYXBpL2F0dGFjaG1lbnRzEqABChBVcGRhdGVBdHRhY2htZW50EiIubWVtb3MuYXBpLlVwZGF0ZUF0dGFjaG1lbnRSZXF1ZXN0GhUubWVtb3MuYXBpLkF0dGFjaG1lbnQiUdpBFmF0dGFjaG1lbnQsdXBkYXRlX21hc2uC0+STAjI6CmF0dGFjaG1lbnQyJC9hcGkve2F0dGFjaG1lbnQubmFtZT1hdHRhY2htZW50cy8qfRJ4ChBEZWxldGVBdHRhY2htZW50EiIubWVtb3MuYXBpLkRlbGV0ZUF0dGFjaG1lbnRSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IijaQQRuYW1lgtPkkwIbKhkvYXBpL3tuYW1lPWF0dGFjaG1lbnRzLyp9EoMBChZCYXRjaERlbGV0ZUF0dGFjaG1lbnRzEigubWVtb3MuYXBpLkJhdGNoRGVsZXRlQXR0YWNobWVudHNSZXF1ZXN0GhYuZ29vZ2xlLnByb3RvYnVmLkVtcHR5IieC0+STAiE6ASoiHC9hcGkvYXR0YWNobWVudHM6YmF0Y2hEZWxldGUSfwoQVXBsb2FkQXR0YWNobWVudBIiLm1lbW9zLmFwaS5VcGxvYWRBdHRhY2htZW50UmVxdWVzdBojLm1lbW9zLmFwaS5VcGxvYWRBdHRhY2htZW50UmVzcG9uc2UiIoLT5JMCHDoBKiIXL2FwaS9hdHRhY2htZW50czp1cGxvYWRClQEKDWNvbS5tZW1vcy5hcGlCFkF0dGFjaG1lbnRTZXJ2aWNlUHJvdG9QAVonZ2l0aHViLmNvbS91c2VtZW1vcy9tZW1vcy9wcm90by9nZW4vYXBpogIDTUFYqgIJTWVtb3MuQXBpygIJTWVtb3NcQXBp4gIVTWVtb3NcQXBpXEdQQk1ldGFkYXRh6gIKTWVtb3M6OkFwaWIGcHJvdG8z", [file_google_api_annotations, file_google_api_client, file_google_api_field_behavior, file_google_api_resource, file_google_protobuf_empty, file_google_protobuf_field_mask, file_google_protobuf_timestamp]);
 
 /**
  * Attachment is a file uploaded by a user, optionally linked to a memo.
@@ -105,6 +105,13 @@ export type Attachment = Message<"memos.api.Attachment"> & {
    * @generated from field: google.protobuf.Timestamp create_time = 11;
    */
   createTime?: Timestamp | undefined;
+
+  /**
+   * Output only. Speech recognition result for this audio attachment.
+   *
+   * @generated from field: memos.api.AttachmentTranscription transcription = 12;
+   */
+  transcription?: AttachmentTranscription | undefined;
 };
 
 /**
@@ -113,6 +120,97 @@ export type Attachment = Message<"memos.api.Attachment"> & {
  */
 export const AttachmentSchema: GenMessage<Attachment> = /*@__PURE__*/
   messageDesc(file_api_attachment_service, 0);
+
+/**
+ * AttachmentTranscription retains the last successful text during a retry or after a failure.
+ *
+ * @generated from message memos.api.AttachmentTranscription
+ */
+export type AttachmentTranscription = Message<"memos.api.AttachmentTranscription"> & {
+  /**
+   * @generated from field: memos.api.AttachmentTranscription.Status status = 1;
+   */
+  status: AttachmentTranscription_Status;
+
+  /**
+   * @generated from field: string text = 2;
+   */
+  text: string;
+
+  /**
+   * @generated from field: string error = 3;
+   */
+  error: string;
+
+  /**
+   * @generated from field: string model = 4;
+   */
+  model: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp update_time = 5;
+   */
+  updateTime?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message memos.api.AttachmentTranscription.
+ * Use `create(AttachmentTranscriptionSchema)` to create a new message.
+ */
+export const AttachmentTranscriptionSchema: GenMessage<AttachmentTranscription> = /*@__PURE__*/
+  messageDesc(file_api_attachment_service, 1);
+
+/**
+ * @generated from enum memos.api.AttachmentTranscription.Status
+ */
+export enum AttachmentTranscription_Status {
+  /**
+   * @generated from enum value: STATUS_UNSPECIFIED = 0;
+   */
+  STATUS_UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * @generated from enum value: COMPLETED = 2;
+   */
+  COMPLETED = 2,
+
+  /**
+   * @generated from enum value: FAILED = 3;
+   */
+  FAILED = 3,
+}
+
+/**
+ * Describes the enum memos.api.AttachmentTranscription.Status.
+ */
+export const AttachmentTranscription_StatusSchema: GenEnum<AttachmentTranscription_Status> = /*@__PURE__*/
+  enumDesc(file_api_attachment_service, 1, 0);
+
+/**
+ * Request message for AttachmentService.TranscribeAttachment.
+ *
+ * @generated from message memos.api.TranscribeAttachmentRequest
+ */
+export type TranscribeAttachmentRequest = Message<"memos.api.TranscribeAttachmentRequest"> & {
+  /**
+   * Required. Format: attachments/{attachment}
+   *
+   * @generated from field: string name = 1;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message memos.api.TranscribeAttachmentRequest.
+ * Use `create(TranscribeAttachmentRequestSchema)` to create a new message.
+ */
+export const TranscribeAttachmentRequestSchema: GenMessage<TranscribeAttachmentRequest> = /*@__PURE__*/
+  messageDesc(file_api_attachment_service, 2);
 
 /**
  * Request message for AttachmentService.ListAttachments.
@@ -163,7 +261,7 @@ export type ListAttachmentsRequest = Message<"memos.api.ListAttachmentsRequest">
  * Use `create(ListAttachmentsRequestSchema)` to create a new message.
  */
 export const ListAttachmentsRequestSchema: GenMessage<ListAttachmentsRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 1);
+  messageDesc(file_api_attachment_service, 3);
 
 /**
  * Response message for AttachmentService.ListAttachments.
@@ -191,7 +289,7 @@ export type ListAttachmentsResponse = Message<"memos.api.ListAttachmentsResponse
  * Use `create(ListAttachmentsResponseSchema)` to create a new message.
  */
 export const ListAttachmentsResponseSchema: GenMessage<ListAttachmentsResponse> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 2);
+  messageDesc(file_api_attachment_service, 4);
 
 /**
  * Request message for AttachmentService.GetAttachment.
@@ -213,7 +311,7 @@ export type GetAttachmentRequest = Message<"memos.api.GetAttachmentRequest"> & {
  * Use `create(GetAttachmentRequestSchema)` to create a new message.
  */
 export const GetAttachmentRequestSchema: GenMessage<GetAttachmentRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 3);
+  messageDesc(file_api_attachment_service, 5);
 
 /**
  * Request message for AttachmentService.CreateAttachment.
@@ -242,7 +340,7 @@ export type CreateAttachmentRequest = Message<"memos.api.CreateAttachmentRequest
  * Use `create(CreateAttachmentRequestSchema)` to create a new message.
  */
 export const CreateAttachmentRequestSchema: GenMessage<CreateAttachmentRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 4);
+  messageDesc(file_api_attachment_service, 6);
 
 /**
  * Request message for AttachmentService.UpdateAttachment.
@@ -270,7 +368,7 @@ export type UpdateAttachmentRequest = Message<"memos.api.UpdateAttachmentRequest
  * Use `create(UpdateAttachmentRequestSchema)` to create a new message.
  */
 export const UpdateAttachmentRequestSchema: GenMessage<UpdateAttachmentRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 5);
+  messageDesc(file_api_attachment_service, 7);
 
 /**
  * Request message for AttachmentService.DeleteAttachment.
@@ -292,7 +390,7 @@ export type DeleteAttachmentRequest = Message<"memos.api.DeleteAttachmentRequest
  * Use `create(DeleteAttachmentRequestSchema)` to create a new message.
  */
 export const DeleteAttachmentRequestSchema: GenMessage<DeleteAttachmentRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 6);
+  messageDesc(file_api_attachment_service, 8);
 
 /**
  * Request message for AttachmentService.BatchDeleteAttachments.
@@ -314,7 +412,7 @@ export type BatchDeleteAttachmentsRequest = Message<"memos.api.BatchDeleteAttach
  * Use `create(BatchDeleteAttachmentsRequestSchema)` to create a new message.
  */
 export const BatchDeleteAttachmentsRequestSchema: GenMessage<BatchDeleteAttachmentsRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 7);
+  messageDesc(file_api_attachment_service, 9);
 
 /**
  * Request message for AttachmentService.UploadAttachment.
@@ -375,7 +473,7 @@ export type UploadAttachmentRequest = Message<"memos.api.UploadAttachmentRequest
  * Use `create(UploadAttachmentRequestSchema)` to create a new message.
  */
 export const UploadAttachmentRequestSchema: GenMessage<UploadAttachmentRequest> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 8);
+  messageDesc(file_api_attachment_service, 10);
 
 /**
  * Response message for AttachmentService.UploadAttachment.
@@ -417,7 +515,7 @@ export type UploadAttachmentResponse = Message<"memos.api.UploadAttachmentRespon
  * Use `create(UploadAttachmentResponseSchema)` to create a new message.
  */
 export const UploadAttachmentResponseSchema: GenMessage<UploadAttachmentResponse> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 9);
+  messageDesc(file_api_attachment_service, 11);
 
 /**
  * UploadAttachmentSpec describes the attachment that a new upload creates, or whose content it replaces.
@@ -464,7 +562,7 @@ export type UploadAttachmentSpec = Message<"memos.api.UploadAttachmentSpec"> & {
  * Use `create(UploadAttachmentSpecSchema)` to create a new message.
  */
 export const UploadAttachmentSpecSchema: GenMessage<UploadAttachmentSpec> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 10);
+  messageDesc(file_api_attachment_service, 12);
 
 /**
  * MotionMedia links the parts of a motion photo.
@@ -514,7 +612,7 @@ export type MotionMedia = Message<"memos.api.MotionMedia"> & {
  * Use `create(MotionMediaSchema)` to create a new message.
  */
 export const MotionMediaSchema: GenMessage<MotionMedia> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 11);
+  messageDesc(file_api_attachment_service, 13);
 
 /**
  * MediaMetadata contains normalized metadata explicitly supplied by a client.
@@ -566,7 +664,7 @@ export type MediaMetadata = Message<"memos.api.MediaMetadata"> & {
  * Use `create(MediaMetadataSchema)` to create a new message.
  */
 export const MediaMetadataSchema: GenMessage<MediaMetadata> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 12);
+  messageDesc(file_api_attachment_service, 14);
 
 /**
  * PhotoMetadata is metadata recorded by the source of a photo.
@@ -652,7 +750,7 @@ export type PhotoMetadata = Message<"memos.api.PhotoMetadata"> & {
  * Use `create(PhotoMetadataSchema)` to create a new message.
  */
 export const PhotoMetadataSchema: GenMessage<PhotoMetadata> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 13);
+  messageDesc(file_api_attachment_service, 15);
 
 /**
  * MediaCaptureTime is the local time at which media was captured.
@@ -680,7 +778,7 @@ export type MediaCaptureTime = Message<"memos.api.MediaCaptureTime"> & {
  * Use `create(MediaCaptureTimeSchema)` to create a new message.
  */
 export const MediaCaptureTimeSchema: GenMessage<MediaCaptureTime> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 14);
+  messageDesc(file_api_attachment_service, 16);
 
 /**
  * MediaLocation is the geographic location at which media was captured.
@@ -715,7 +813,7 @@ export type MediaLocation = Message<"memos.api.MediaLocation"> & {
  * Use `create(MediaLocationSchema)` to create a new message.
  */
 export const MediaLocationSchema: GenMessage<MediaLocation> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 15);
+  messageDesc(file_api_attachment_service, 17);
 
 /**
  * VideoMetadata is metadata recorded by the source of a video.
@@ -736,7 +834,7 @@ export type VideoMetadata = Message<"memos.api.VideoMetadata"> & {
  * Use `create(VideoMetadataSchema)` to create a new message.
  */
 export const VideoMetadataSchema: GenMessage<VideoMetadata> = /*@__PURE__*/
-  messageDesc(file_api_attachment_service, 16);
+  messageDesc(file_api_attachment_service, 18);
 
 /**
  * MotionMediaFamily is the format of a motion photo.
@@ -834,6 +932,16 @@ export const AttachmentService: GenService<{
   getAttachment: {
     methodKind: "unary";
     input: typeof GetAttachmentRequestSchema;
+    output: typeof AttachmentSchema;
+  },
+  /**
+   * TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+   *
+   * @generated from rpc memos.api.AttachmentService.TranscribeAttachment
+   */
+  transcribeAttachment: {
+    methodKind: "unary";
+    input: typeof TranscribeAttachmentRequestSchema;
     output: typeof AttachmentSchema;
   },
   /**

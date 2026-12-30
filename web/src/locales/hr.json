@@ -1478,8 +1478,20 @@
   },
   "audio-player": {
     "seek": "Premotavanje: {{name}}",
-    "back": "Natrag {{seconds}} sekundi",
-    "forward": "Naprijed {{seconds}} sekundi",
-    "speed": "Brzina reprodukcije {{rate}}x"
+    "speed": "Brzina reprodukcije {{rate}}x",
+    "play": "Reproduciraj {{name}}",
+    "pause": "Pauziraj {{name}}",
+    "play-error": "Zvuk se ne može reproducirati"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkribirati",
+    "retranscribe": "Ponovno transkribiraj",
+    "transcribing": "Prijepis…",
+    "transcribing-detail": "Prijepis…",
+    "transcribe-failed": "Neuspjelo",
+    "insert-to-memo": "Umetni u bilješku",
+    "inserted-to-memo": "Umetnuto u bilješku",
+    "empty-transcript": "Govor nije otkriven",
+    "not-transcribed": "Još nema prijepisa"
   }
 }

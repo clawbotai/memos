@@ -257,6 +257,11 @@ func (s *APIService) processAndStoreContent(ctx context.Context, create *store.A
 }
 
 func (s *APIService) persistAttachment(ctx context.Context, create *store.Attachment, instanceStorageSetting *storepb.InstanceStorageSetting) (*apipb.Attachment, error) {
+	s.prepareAutomaticTranscription(ctx, create)
+	if create.Payload.GetTranscription() != nil {
+		release := s.attachmentReplaces.lock(create.UID)
+		defer release()
+	}
 	attachment, err := s.Store.CreateAttachment(ctx, create)
 	if err != nil {
 		createErr := mapMemoWriteError(err, "failed to create attachment")
@@ -275,6 +280,7 @@ func (s *APIService) persistAttachment(ctx context.Context, create *store.Attach
 		}
 		return nil, createErr
 	}
+	s.enqueueAttachmentTranscription(attachment.ID, attachment.UID, attachment.Payload.GetTranscription())
 	if create.MemoID != nil {
 		s.SSEHub.publishMemoChanged()
 	}

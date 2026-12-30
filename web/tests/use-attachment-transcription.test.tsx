@@ -15,6 +15,18 @@ afterEach(() => {
 });
 
 describe("attachment transcription lifecycle", () => {
+  it("transcribes the local file into the draft without downloading or uploading an attachment", async () => {
+    const file = new File(["audio"], "local.wav", { type: "audio/wav" });
+    const local = vi.spyOn(transcriptionService, "transcribeFile").mockResolvedValue(" local speech ");
+    const remote = vi.spyOn(transcriptionService, "transcribeAttachment");
+    const onText = vi.fn();
+    const { result } = renderHook(() => useAttachmentTranscription(onText));
+    await act(() => result.current.transcribeAttachment({ file, previewUrl: "blob:audio" }));
+    expect(local).toHaveBeenCalledWith(file, expect.any(AbortSignal));
+    expect(remote).not.toHaveBeenCalled();
+    expect(onText).toHaveBeenCalledExactlyOnceWith("local speech");
+  });
+
   it("inserts trimmed text once, keeping the attachment unchanged and rejecting concurrent requests", async () => {
     const pending = Promise.withResolvers<string>();
     const transcribe = vi.spyOn(transcriptionService, "transcribeAttachment").mockReturnValue(pending.promise);

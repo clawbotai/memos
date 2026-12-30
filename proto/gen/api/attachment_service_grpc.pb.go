@@ -22,6 +22,7 @@ const _ = grpc.SupportPackageIsVersion9
 const (
 	AttachmentService_ListAttachments_FullMethodName        = "/memos.api.AttachmentService/ListAttachments"
 	AttachmentService_GetAttachment_FullMethodName          = "/memos.api.AttachmentService/GetAttachment"
+	AttachmentService_TranscribeAttachment_FullMethodName   = "/memos.api.AttachmentService/TranscribeAttachment"
 	AttachmentService_CreateAttachment_FullMethodName       = "/memos.api.AttachmentService/CreateAttachment"
 	AttachmentService_UpdateAttachment_FullMethodName       = "/memos.api.AttachmentService/UpdateAttachment"
 	AttachmentService_DeleteAttachment_FullMethodName       = "/memos.api.AttachmentService/DeleteAttachment"
@@ -40,6 +41,8 @@ type AttachmentServiceClient interface {
 	// GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;
 	// a linked attachment follows the read access of its memo.
 	GetAttachment(ctx context.Context, in *GetAttachmentRequest, opts ...grpc.CallOption) (*Attachment, error)
+	// TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+	TranscribeAttachment(ctx context.Context, in *TranscribeAttachmentRequest, opts ...grpc.CallOption) (*Attachment, error)
 	// CreateAttachment creates an attachment from inline content.
 	CreateAttachment(ctx context.Context, in *CreateAttachmentRequest, opts ...grpc.CallOption) (*Attachment, error)
 	// UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an
@@ -78,6 +81,16 @@ func (c *attachmentServiceClient) GetAttachment(ctx context.Context, in *GetAtta
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(Attachment)
 	err := c.cc.Invoke(ctx, AttachmentService_GetAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *attachmentServiceClient) TranscribeAttachment(ctx context.Context, in *TranscribeAttachmentRequest, opts ...grpc.CallOption) (*Attachment, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Attachment)
+	err := c.cc.Invoke(ctx, AttachmentService_TranscribeAttachment_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -145,6 +158,8 @@ type AttachmentServiceServer interface {
 	// GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;
 	// a linked attachment follows the read access of its memo.
 	GetAttachment(context.Context, *GetAttachmentRequest) (*Attachment, error)
+	// TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+	TranscribeAttachment(context.Context, *TranscribeAttachmentRequest) (*Attachment, error)
 	// CreateAttachment creates an attachment from inline content.
 	CreateAttachment(context.Context, *CreateAttachmentRequest) (*Attachment, error)
 	// UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an
@@ -174,6 +189,9 @@ func (UnimplementedAttachmentServiceServer) ListAttachments(context.Context, *Li
 }
 func (UnimplementedAttachmentServiceServer) GetAttachment(context.Context, *GetAttachmentRequest) (*Attachment, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAttachment not implemented")
+}
+func (UnimplementedAttachmentServiceServer) TranscribeAttachment(context.Context, *TranscribeAttachmentRequest) (*Attachment, error) {
+	return nil, status.Error(codes.Unimplemented, "method TranscribeAttachment not implemented")
 }
 func (UnimplementedAttachmentServiceServer) CreateAttachment(context.Context, *CreateAttachmentRequest) (*Attachment, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateAttachment not implemented")
@@ -243,6 +261,24 @@ func _AttachmentService_GetAttachment_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AttachmentServiceServer).GetAttachment(ctx, req.(*GetAttachmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AttachmentService_TranscribeAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TranscribeAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AttachmentServiceServer).TranscribeAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AttachmentService_TranscribeAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AttachmentServiceServer).TranscribeAttachment(ctx, req.(*TranscribeAttachmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -351,6 +387,10 @@ var AttachmentService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAttachment",
 			Handler:    _AttachmentService_GetAttachment_Handler,
+		},
+		{
+			MethodName: "TranscribeAttachment",
+			Handler:    _AttachmentService_TranscribeAttachment_Handler,
 		},
 		{
 			MethodName: "CreateAttachment",

@@ -10,6 +10,7 @@ export const EditorMetadata: FC<EditorMetadataProps> = ({
   uploadingLocalFileURLs,
   onInsertAttachments,
   onInsertLocalFiles,
+  onTranscribeLocalAudio,
   onTranscribeAttachment,
   transcribingAttachment,
   transcriptionDisabled,
@@ -60,6 +61,7 @@ export const EditorMetadata: FC<EditorMetadataProps> = ({
         onInsertLocalFiles={onInsertLocalFiles}
         placementActionsDisabled={placementActionsDisabled}
         uploadingLocalFileURLs={uploadingLocalFileURLs}
+        onTranscribeLocalAudio={onTranscribeLocalAudio}
         onTranscribeAttachment={onTranscribeAttachment}
         transcribingAttachment={transcribingAttachment}
         transcriptionDisabled={transcriptionDisabled}

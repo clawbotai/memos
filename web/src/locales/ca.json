@@ -1477,8 +1477,20 @@
   },
   "audio-player": {
     "seek": "Desplaça't per {{name}}",
-    "back": "Enrere {{seconds}} segons",
-    "forward": "Endavant {{seconds}} segons",
-    "speed": "Velocitat de reproducció {{rate}}x"
+    "speed": "Velocitat de reproducció {{rate}}x",
+    "play": "Reprodueix {{name}}",
+    "pause": "Posa en pausa {{name}}",
+    "play-error": "No es pot reproduir l'àudio"
+  },
+  "audio-transcription": {
+    "transcribe": "Transcriure",
+    "retranscribe": "Torna a transcriure",
+    "transcribing": "Transcripció…",
+    "transcribing-detail": "Transcripció…",
+    "transcribe-failed": "Error",
+    "insert-to-memo": "Insereix a la nota",
+    "inserted-to-memo": "S'ha inserit a la nota",
+    "empty-transcript": "No s'ha detectat cap parla",
+    "not-transcribed": "Encara no s'ha transcrit"
   }
 }

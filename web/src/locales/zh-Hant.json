@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "調整 {{name}} 的播放位置",
-    "back": "倒退 {{seconds}} 秒",
-    "forward": "快轉 {{seconds}} 秒",
-    "speed": "播放速度 {{rate}}x"
+    "speed": "播放速度 {{rate}}x",
+    "play": "播放 {{name}}",
+    "pause": "暫停 {{name}}",
+    "play-error": "無法播放音訊"
+  },
+  "audio-transcription": {
+    "transcribe": "辨識文字",
+    "retranscribe": "重新辨識",
+    "transcribing": "辨識中…",
+    "transcribing-detail": "正在辨識語音內容…",
+    "transcribe-failed": "辨識失敗",
+    "insert-to-memo": "插入正文",
+    "inserted-to-memo": "已插入正文",
+    "empty-transcript": "未偵測到語音內容",
+    "not-transcribed": "尚未辨識語音"
   }
 }

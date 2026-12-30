@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "调整 {{name}} 的播放进度",
-    "back": "后退 {{seconds}} 秒",
-    "forward": "前进 {{seconds}} 秒",
-    "speed": "播放速度 {{rate}}x"
+    "speed": "播放速度 {{rate}}x",
+    "play": "播放 {{name}}",
+    "pause": "暂停 {{name}}",
+    "play-error": "无法播放音频"
+  },
+  "audio-transcription": {
+    "transcribe": "识别文字",
+    "retranscribe": "重新识别",
+    "transcribing": "识别中…",
+    "transcribing-detail": "正在识别语音内容…",
+    "transcribe-failed": "识别失败",
+    "insert-to-memo": "插入正文",
+    "inserted-to-memo": "已插入正文",
+    "empty-transcript": "未检测到语音内容",
+    "not-transcribed": "尚未识别语音"
   }
 }

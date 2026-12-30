@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}}-এর প্লেব্যাক অবস্থান",
-    "back": "{{seconds}} সেকেন্ড পিছিয়ে যান",
-    "forward": "{{seconds}} সেকেন্ড এগিয়ে যান",
-    "speed": "প্লেব্যাক স্পিড {{rate}}x"
+    "speed": "প্লেব্যাক স্পিড {{rate}}x",
+    "play": "চালান {{name}}",
+    "pause": "বিরতি দিন {{name}}",
+    "play-error": "অডিও চালানো যায়নি"
+  },
+  "audio-transcription": {
+    "transcribe": "ট্রান্সক্রাইব করুন",
+    "retranscribe": "আবার ট্রান্সক্রাইব করুন",
+    "transcribing": "ট্রান্সক্রাইব হচ্ছে…",
+    "transcribing-detail": "ট্রান্সক্রাইব হচ্ছে…",
+    "transcribe-failed": "ব্যর্থ",
+    "insert-to-memo": "নোটে যোগ করুন",
+    "inserted-to-memo": "নোটে যোগ করা হয়েছে",
+    "empty-transcript": "কোনো কথা শনাক্ত হয়নি",
+    "not-transcribed": "এখনও ট্রান্সক্রাইব করা হয়নি"
   }
 }

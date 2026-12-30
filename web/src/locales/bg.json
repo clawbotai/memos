@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Превъртане на {{name}}",
-    "back": "Назад с {{seconds}} секунди",
-    "forward": "Напред с {{seconds}} секунди",
-    "speed": "Скорост на възпроизвеждане {{rate}}x"
+    "speed": "Скорост на възпроизвеждане {{rate}}x",
+    "play": "Пусни {{name}}",
+    "pause": "Пауза {{name}}",
+    "play-error": "Аудиото не може да се възпроизведе"
+  },
+  "audio-transcription": {
+    "transcribe": "Транскрибиране",
+    "retranscribe": "Транскрибирай отново",
+    "transcribing": "Транскрибира се…",
+    "transcribing-detail": "Транскрибира се…",
+    "transcribe-failed": "Грешка",
+    "insert-to-memo": "Добави в бележката",
+    "inserted-to-memo": "Добавено в бележката",
+    "empty-transcript": "Не е открита реч",
+    "not-transcribed": "Все още няма транскрипция"
   }
 }

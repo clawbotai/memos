@@ -174,6 +174,7 @@ func (s *APIService) finishAttachmentReplace(ctx context.Context, upload *attach
 			)
 		}
 	}
+	s.prepareAutomaticTranscription(ctx, content)
 	payload := content.Payload
 	if payload == nil {
 		// The previous payload described the previous object; none of it carries over.
@@ -198,6 +199,7 @@ func (s *APIService) finishAttachmentReplace(ctx context.Context, upload *attach
 		return nil, mapMemoWriteError(err, "failed to replace attachment content")
 	}
 	upload.state.replaceCommitted = true
+	s.enqueueAttachmentTranscription(replaced.ID, replaced.UID, payload.Transcription)
 
 	updated, err := s.Store.GetAttachment(ctx, &store.FindAttachment{UID: &replaced.UID})
 	if err != nil {

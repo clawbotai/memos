@@ -14,6 +14,17 @@ beforeAll(() => {
 });
 
 describe("attachment transcription action", () => {
+  it("offers transcription for local recordings before saving and keeps the busy file attached", () => {
+    const file = { file: new File(["audio"], "local.wav", { type: "audio/wav" }), previewUrl: "blob:local" };
+    const props = { attachments: [], localFiles: [file], onTranscribeLocalAudio: vi.fn(), onLocalFilesChange: vi.fn() };
+    const { rerender } = render(<AttachmentListEditor {...props} />);
+    fireEvent.click(screen.getByRole("button", { name: "Transcribe" }));
+    expect(props.onTranscribeLocalAudio).toHaveBeenCalledExactlyOnceWith(file);
+    rerender(<AttachmentListEditor {...props} transcribingAttachment={file.previewUrl} />);
+    expect(screen.getByRole("button", { name: "Transcribing..." })).toHaveAttribute("aria-busy", "true");
+    expect(screen.queryByRole("button", { name: "Remove attachment" })).toBeNull();
+  });
+
   it("only offers transcription for persisted audio when the provider is configured", () => {
     const props = {
       attachments: [audio, create(AttachmentSchema, { name: "attachments/document", filename: "document.pdf", type: "application/pdf" })],

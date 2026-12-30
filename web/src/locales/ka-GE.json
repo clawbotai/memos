@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}}-ის გადახვევა",
-    "back": "{{seconds}} წამით უკან",
-    "forward": "{{seconds}} წამით წინ",
-    "speed": "დაკვრის სიჩქარე {{rate}}x"
+    "speed": "დაკვრის სიჩქარე {{rate}}x",
+    "play": "დაკვრა {{name}}",
+    "pause": "შეჩერება {{name}}",
+    "play-error": "აუდიო ვერ ჩაირთო"
+  },
+  "audio-transcription": {
+    "transcribe": "ტრანსკრიფცია",
+    "retranscribe": "ხელახლა გაშიფვრა",
+    "transcribing": "მიმდინარეობს ტრანსკრიფცია…",
+    "transcribing-detail": "მიმდინარეობს ტრანსკრიფცია…",
+    "transcribe-failed": "შეცდომა",
+    "insert-to-memo": "ჩანაწერში ჩასმა",
+    "inserted-to-memo": "ჩასმულია ჩანაწერში",
+    "empty-transcript": "მეტყველება არ არის აღმოჩენილი",
+    "not-transcribed": "ჯერ არ არის გაშიფრული"
   }
 }

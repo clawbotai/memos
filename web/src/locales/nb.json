@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Spol i {{name}}",
-    "back": "{{seconds}} sekunder tilbake",
-    "forward": "{{seconds}} sekunder frem",
-    "speed": "Avspillingshastighet {{rate}}x"
+    "speed": "Avspillingshastighet {{rate}}x",
+    "play": "Spill av {{name}}",
+    "pause": "Sett på pause {{name}}",
+    "play-error": "Kan ikke spille av lyd"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkribere",
+    "retranscribe": "Transkriber på nytt",
+    "transcribing": "Transkriberer…",
+    "transcribing-detail": "Transkriberer…",
+    "transcribe-failed": "Mislyktes",
+    "insert-to-memo": "Sett inn i notat",
+    "inserted-to-memo": "Satt inn i notat",
+    "empty-transcript": "Ingen tale oppdaget",
+    "not-transcribed": "Ikke transkribert ennå"
   }
 }

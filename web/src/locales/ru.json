@@ -1480,8 +1480,20 @@
   },
   "audio-player": {
     "seek": "Перемотка {{name}}",
-    "back": "Назад на {{seconds}} секунд",
-    "forward": "Вперёд на {{seconds}} секунд",
-    "speed": "Скорость воспроизведения {{rate}}x"
+    "speed": "Скорость воспроизведения {{rate}}x",
+    "play": "Воспроизвести {{name}}",
+    "pause": "Приостановить {{name}}",
+    "play-error": "Не удалось воспроизвести аудио"
+  },
+  "audio-transcription": {
+    "transcribe": "Расшифровать",
+    "retranscribe": "Расшифровать повторно",
+    "transcribing": "Расшифровка…",
+    "transcribing-detail": "Расшифровка…",
+    "transcribe-failed": "Ошибка",
+    "insert-to-memo": "Вставить в заметку",
+    "inserted-to-memo": "Добавлено в заметку",
+    "empty-transcript": "Речь не обнаружена",
+    "not-transcribed": "Расшифровки пока нет"
   }
 }

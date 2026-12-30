@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Keri faili {{name}}",
-    "back": "{{seconds}} sekundit tagasi",
-    "forward": "{{seconds}} sekundit edasi",
-    "speed": "Taasesituse kiirus {{rate}}x"
+    "speed": "Taasesituse kiirus {{rate}}x",
+    "play": "Esita {{name}}",
+    "pause": "Peata {{name}}",
+    "play-error": "Heli ei saa esitada"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkribeerimine",
+    "retranscribe": "Transkribeeri uuesti",
+    "transcribing": "Transkribeerimine…",
+    "transcribing-detail": "Transkribeerimine…",
+    "transcribe-failed": "Ebaõnnestus",
+    "insert-to-memo": "Lisa märkmesse",
+    "inserted-to-memo": "Lisatud märkmesse",
+    "empty-transcript": "Kõnet ei tuvastatud",
+    "not-transcribed": "Veel transkribeerimata"
   }
 }

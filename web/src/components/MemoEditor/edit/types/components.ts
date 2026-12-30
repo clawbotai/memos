@@ -100,6 +100,7 @@ export interface EditorToolbarProps {
 }
 
 export interface EditorMetadataProps {
+  onTranscribeLocalAudio?: (file: LocalFile) => void;
   onTranscribeAttachment?: (attachment: Attachment) => void;
   transcribingAttachment?: string;
   transcriptionDisabled?: boolean;

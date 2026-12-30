@@ -22,6 +22,7 @@ vi.mock("@/utils/i18n", () => ({
   useTranslate: () => (key: string) => key,
 }));
 
+vi.mock("@/contexts/InstanceContext", () => ({ useInstance: () => ({ profile: {} }) }));
 vi.mock("@/hooks/useCurrentUser", () => ({ default: () => undefined }));
 
 vi.mock("@/contexts/MentionResolutionContext", () => ({

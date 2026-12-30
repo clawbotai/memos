@@ -73,6 +73,7 @@ interface ReorderAttributes {
 }
 
 interface AttachmentListEditorProps {
+  onTranscribeLocalAudio?: (file: LocalFile) => void;
   onTranscribeAttachment?: (attachment: Attachment) => void;
   transcribingAttachment?: string;
   transcriptionDisabled?: boolean;
@@ -393,6 +394,7 @@ const AttachmentListEditor: FC<AttachmentListEditorProps> = ({
   onInsertLocalFiles,
   placementActionsDisabled = false,
   uploadingLocalFileURLs = new Set(),
+  onTranscribeLocalAudio,
   onTranscribeAttachment,
   transcribingAttachment,
   transcriptionDisabled = false,
@@ -490,14 +492,14 @@ const AttachmentListEditor: FC<AttachmentListEditorProps> = ({
     const isTranscribing = item.id === transcribingAttachment;
     const isPendingReplacement = itemLocalFiles.some((localFile) => localFile.replaces);
 
-    // External links are fetched cross-origin by the browser, which most hosts refuse.
-    const transcribableAttachment =
-      !item.isLocal && item.category === "audio" && !itemAttachments[0]?.externalLink ? itemAttachments[0] : undefined;
+    const transcribe = item.isLocal
+      ? onTranscribeLocalAudio && (() => onTranscribeLocalAudio(itemLocalFiles[0]))
+      : !itemAttachments[0]?.externalLink && onTranscribeAttachment && (() => onTranscribeAttachment(itemAttachments[0]));
     const transcription =
-      transcribableAttachment && onTranscribeAttachment
+      item.category === "audio" && transcribe
         ? {
             label: t(isTranscribing ? "editor.audio-recorder.transcribing" : "editor.audio-recorder.transcribe"),
-            onClick: () => onTranscribeAttachment(transcribableAttachment),
+            onClick: transcribe,
             disabled: transcriptionDisabled || Boolean(transcribingAttachment),
             busy: isTranscribing,
           }

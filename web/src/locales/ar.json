@@ -1484,8 +1484,20 @@
   },
   "audio-player": {
     "seek": "التنقل في {{name}}",
-    "back": "الرجوع {{seconds}} ثوانٍ",
-    "forward": "التقدم {{seconds}} ثوانٍ",
-    "speed": "سرعة التشغيل {{rate}}x"
+    "speed": "سرعة التشغيل {{rate}}x",
+    "play": "تشغيل {{name}}",
+    "pause": "إيقاف مؤقت {{name}}",
+    "play-error": "تعذّر تشغيل الصوت"
+  },
+  "audio-transcription": {
+    "transcribe": "تحويل الصوت إلى نص",
+    "retranscribe": "إعادة التفريغ",
+    "transcribing": "جارٍ تحويل الصوت إلى نص…",
+    "transcribing-detail": "جارٍ تحويل الصوت إلى نص…",
+    "transcribe-failed": "فشل التفريغ",
+    "insert-to-memo": "إدراج في المذكرة",
+    "inserted-to-memo": "تم الإدراج في المذكرة",
+    "empty-transcript": "لم يتم رصد أي كلام",
+    "not-transcribed": "لم يُفرّغ الصوت بعد"
   }
 }

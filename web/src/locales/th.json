@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "เลื่อนตำแหน่งใน {{name}}",
-    "back": "ย้อนกลับ {{seconds}} วินาที",
-    "forward": "ข้ามไป {{seconds}} วินาที",
-    "speed": "ความเร็วในการเล่น {{rate}}x"
+    "speed": "ความเร็วในการเล่น {{rate}}x",
+    "play": "เล่น {{name}}",
+    "pause": "หยุดชั่วคราว {{name}}",
+    "play-error": "ไม่สามารถเล่นเสียงได้"
+  },
+  "audio-transcription": {
+    "transcribe": "ถอดเสียง",
+    "retranscribe": "ถอดเสียงอีกครั้ง",
+    "transcribing": "กำลังถอดเสียง…",
+    "transcribing-detail": "กำลังถอดเสียง…",
+    "transcribe-failed": "ล้มเหลว",
+    "insert-to-memo": "แทรกในบันทึก",
+    "inserted-to-memo": "แทรกในบันทึกแล้ว",
+    "empty-transcript": "ไม่พบเสียงพูด",
+    "not-transcribed": "ยังไม่ได้ถอดเสียง"
   }
 }

@@ -4,8 +4,9 @@ import { showErrorToast, toast } from "@/lib/toast";
 import type { Attachment } from "@/types/proto/api/attachment_service_pb";
 import { useTranslate } from "@/utils/i18n";
 import { transcriptionService } from "../services";
+import type { LocalFile } from "../types/attachment";
 
-/** Transcribes an existing attachment into the draft without changing the original audio. */
+/** Transcribes a saved attachment or local file into the draft without changing the original audio. */
 export const useAttachmentTranscription = (onText: (text: string) => void) => {
   const t = useTranslate();
   const [transcribingAttachment, setTranscribingAttachment] = useState<string>();
@@ -14,13 +15,18 @@ export const useAttachmentTranscription = (onText: (text: string) => void) => {
   useEffect(() => () => request.current?.abort(), []);
 
   const transcribeAttachment = useCallback(
-    async (attachment: Attachment) => {
+    async (attachment: Attachment | LocalFile) => {
       if (request.current) return;
       const controller = new AbortController();
       request.current = controller;
-      setTranscribingAttachment(attachment.name);
+      const local = "file" in attachment;
+      setTranscribingAttachment(local ? attachment.previewUrl : attachment.name);
       try {
-        const text = (await transcriptionService.transcribeAttachment(attachment, controller.signal)).trim();
+        const text = (
+          await (local
+            ? transcriptionService.transcribeFile(attachment.file, controller.signal)
+            : transcriptionService.transcribeAttachment(attachment, controller.signal))
+        ).trim();
         if (controller.signal.aborted) return;
         if (!text) {
           showErrorToast(t("editor.audio-recorder.transcribe-empty"));

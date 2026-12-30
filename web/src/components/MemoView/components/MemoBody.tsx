@@ -6,11 +6,12 @@ import { MemoEditor } from "@/components/MemoEditor/MemoEditor";
 import { AttachmentGallery, MemoMetadataRows } from "@/components/MemoMetadata";
 import { separateAttachments } from "@/components/MemoMetadata/Attachment/attachmentHelpers";
 import { isReferenceRelation } from "@/components/MemoMetadata/Relation/relationHelpers";
+import { useInstance } from "@/contexts/InstanceContext";
 import useCurrentUser from "@/hooks/useCurrentUser";
 import { cn } from "@/lib/utils";
 import { useTranslate } from "@/utils/i18n";
 import { filterInlineManagedAttachments } from "@/utils/managed-attachment";
-import { canManageMemo } from "@/utils/user";
+import { canManageAttachment, canManageMemo } from "@/utils/user";
 import { MemoReactionListView } from "../../MemoReactionListView";
 import { useMemoHandlers } from "../hooks";
 import { useMemoViewContext } from "../MemoViewContext";
@@ -49,6 +50,8 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
   const referencedMemos = memo.relations.filter(isReferenceRelation);
   const hasText = memo.content.trim() !== "";
   const currentUser = useCurrentUser();
+  const { profile } = useInstance();
+  const canEdit = !readonly && canManageMemo(memo, currentUser);
   // Memoized so AttachmentListView's own useMemo chain keeps its cache across body renders.
   const attachmentOnlyItems = useMemo(
     () => filterInlineManagedAttachments(memo.content, memo.attachments),
@@ -99,16 +102,15 @@ const MemoBody: React.FC<MemoBodyProps> = ({ compact, showCreator }) => {
                 onDoubleClick={handleMemoContentDoubleClick}
               />
             )}
-            <AttachmentGallery
-              visual={visual}
-              onImagePreview={openPreview}
-              drawings={{ memo, canEdit: !readonly && canManageMemo(memo, currentUser) }}
-            />
+            <AttachmentGallery visual={visual} onImagePreview={openPreview} drawings={{ memo, canEdit }} />
             <MemoMetadataRows
               audio={audio}
               docs={docs}
               relations={referencedMemos}
-              currentMemoName={memo.name}
+              memo={memo}
+              canManageMemo={canEdit}
+              canManageAttachment={(attachment) => !readonly && canManageAttachment(attachment, currentUser)}
+              canTranscribe={Boolean(profile.aiFeatures?.transcription)}
               parentPage={parentPage}
               location={memo.location}
             />

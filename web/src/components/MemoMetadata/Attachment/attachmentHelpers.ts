@@ -43,9 +43,8 @@ export const getAttachmentMetadata = (attachment: Attachment): AttachmentMetadat
   fileSizeLabel: attachment.size ? formatFileSize(Number(attachment.size)) : undefined,
 });
 
-// Audio elements render with preload="none" and no src so the feed fetches nothing;
-// the source is bound on first play. getAttribute is compared (not .src, which
-// reflects an absolute URL) so an already-bound source is not re-assigned.
+// The editor binds the source on first play. Read cards already have a source
+// for metadata, so compare the original attribute to avoid resetting playback.
 export const toggleAudioPlayback = async (audio: HTMLAudioElement, sourceUrl: string, onPlayFailure: () => void): Promise<void> => {
   if (!audio.paused) {
     audio.pause();

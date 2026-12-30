@@ -40,6 +40,9 @@ const (
 	// AttachmentServiceGetAttachmentProcedure is the fully-qualified name of the AttachmentService's
 	// GetAttachment RPC.
 	AttachmentServiceGetAttachmentProcedure = "/memos.api.AttachmentService/GetAttachment"
+	// AttachmentServiceTranscribeAttachmentProcedure is the fully-qualified name of the
+	// AttachmentService's TranscribeAttachment RPC.
+	AttachmentServiceTranscribeAttachmentProcedure = "/memos.api.AttachmentService/TranscribeAttachment"
 	// AttachmentServiceCreateAttachmentProcedure is the fully-qualified name of the AttachmentService's
 	// CreateAttachment RPC.
 	AttachmentServiceCreateAttachmentProcedure = "/memos.api.AttachmentService/CreateAttachment"
@@ -64,6 +67,8 @@ type AttachmentServiceClient interface {
 	// GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;
 	// a linked attachment follows the read access of its memo.
 	GetAttachment(context.Context, *connect.Request[api.GetAttachmentRequest]) (*connect.Response[api.Attachment], error)
+	// TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+	TranscribeAttachment(context.Context, *connect.Request[api.TranscribeAttachmentRequest]) (*connect.Response[api.Attachment], error)
 	// CreateAttachment creates an attachment from inline content.
 	CreateAttachment(context.Context, *connect.Request[api.CreateAttachmentRequest]) (*connect.Response[api.Attachment], error)
 	// UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an
@@ -103,6 +108,12 @@ func NewAttachmentServiceClient(httpClient connect.HTTPClient, baseURL string, o
 			connect.WithSchema(attachmentServiceMethods.ByName("GetAttachment")),
 			connect.WithClientOptions(opts...),
 		),
+		transcribeAttachment: connect.NewClient[api.TranscribeAttachmentRequest, api.Attachment](
+			httpClient,
+			baseURL+AttachmentServiceTranscribeAttachmentProcedure,
+			connect.WithSchema(attachmentServiceMethods.ByName("TranscribeAttachment")),
+			connect.WithClientOptions(opts...),
+		),
 		createAttachment: connect.NewClient[api.CreateAttachmentRequest, api.Attachment](
 			httpClient,
 			baseURL+AttachmentServiceCreateAttachmentProcedure,
@@ -140,6 +151,7 @@ func NewAttachmentServiceClient(httpClient connect.HTTPClient, baseURL string, o
 type attachmentServiceClient struct {
 	listAttachments        *connect.Client[api.ListAttachmentsRequest, api.ListAttachmentsResponse]
 	getAttachment          *connect.Client[api.GetAttachmentRequest, api.Attachment]
+	transcribeAttachment   *connect.Client[api.TranscribeAttachmentRequest, api.Attachment]
 	createAttachment       *connect.Client[api.CreateAttachmentRequest, api.Attachment]
 	updateAttachment       *connect.Client[api.UpdateAttachmentRequest, api.Attachment]
 	deleteAttachment       *connect.Client[api.DeleteAttachmentRequest, emptypb.Empty]
@@ -155,6 +167,11 @@ func (c *attachmentServiceClient) ListAttachments(ctx context.Context, req *conn
 // GetAttachment calls memos.api.AttachmentService.GetAttachment.
 func (c *attachmentServiceClient) GetAttachment(ctx context.Context, req *connect.Request[api.GetAttachmentRequest]) (*connect.Response[api.Attachment], error) {
 	return c.getAttachment.CallUnary(ctx, req)
+}
+
+// TranscribeAttachment calls memos.api.AttachmentService.TranscribeAttachment.
+func (c *attachmentServiceClient) TranscribeAttachment(ctx context.Context, req *connect.Request[api.TranscribeAttachmentRequest]) (*connect.Response[api.Attachment], error) {
+	return c.transcribeAttachment.CallUnary(ctx, req)
 }
 
 // CreateAttachment calls memos.api.AttachmentService.CreateAttachment.
@@ -189,6 +206,8 @@ type AttachmentServiceHandler interface {
 	// GetAttachment gets an attachment by name. An unlinked attachment is visible only to its uploader and admins;
 	// a linked attachment follows the read access of its memo.
 	GetAttachment(context.Context, *connect.Request[api.GetAttachmentRequest]) (*connect.Response[api.Attachment], error)
+	// TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+	TranscribeAttachment(context.Context, *connect.Request[api.TranscribeAttachmentRequest]) (*connect.Response[api.Attachment], error)
 	// CreateAttachment creates an attachment from inline content.
 	CreateAttachment(context.Context, *connect.Request[api.CreateAttachmentRequest]) (*connect.Response[api.Attachment], error)
 	// UpdateAttachment updates an attachment. Only `filename` can be updated. The caller must be the uploader or an
@@ -222,6 +241,12 @@ func NewAttachmentServiceHandler(svc AttachmentServiceHandler, opts ...connect.H
 		AttachmentServiceGetAttachmentProcedure,
 		svc.GetAttachment,
 		connect.WithSchema(attachmentServiceMethods.ByName("GetAttachment")),
+		connect.WithHandlerOptions(opts...),
+	)
+	attachmentServiceTranscribeAttachmentHandler := connect.NewUnaryHandler(
+		AttachmentServiceTranscribeAttachmentProcedure,
+		svc.TranscribeAttachment,
+		connect.WithSchema(attachmentServiceMethods.ByName("TranscribeAttachment")),
 		connect.WithHandlerOptions(opts...),
 	)
 	attachmentServiceCreateAttachmentHandler := connect.NewUnaryHandler(
@@ -260,6 +285,8 @@ func NewAttachmentServiceHandler(svc AttachmentServiceHandler, opts ...connect.H
 			attachmentServiceListAttachmentsHandler.ServeHTTP(w, r)
 		case AttachmentServiceGetAttachmentProcedure:
 			attachmentServiceGetAttachmentHandler.ServeHTTP(w, r)
+		case AttachmentServiceTranscribeAttachmentProcedure:
+			attachmentServiceTranscribeAttachmentHandler.ServeHTTP(w, r)
 		case AttachmentServiceCreateAttachmentProcedure:
 			attachmentServiceCreateAttachmentHandler.ServeHTTP(w, r)
 		case AttachmentServiceUpdateAttachmentProcedure:
@@ -285,6 +312,10 @@ func (UnimplementedAttachmentServiceHandler) ListAttachments(context.Context, *c
 
 func (UnimplementedAttachmentServiceHandler) GetAttachment(context.Context, *connect.Request[api.GetAttachmentRequest]) (*connect.Response[api.Attachment], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AttachmentService.GetAttachment is not implemented"))
+}
+
+func (UnimplementedAttachmentServiceHandler) TranscribeAttachment(context.Context, *connect.Request[api.TranscribeAttachmentRequest]) (*connect.Response[api.Attachment], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("memos.api.AttachmentService.TranscribeAttachment is not implemented"))
 }
 
 func (UnimplementedAttachmentServiceHandler) CreateAttachment(context.Context, *connect.Request[api.CreateAttachmentRequest]) (*connect.Response[api.Attachment], error) {

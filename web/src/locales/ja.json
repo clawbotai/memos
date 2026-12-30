@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}} の再生位置",
-    "back": "{{seconds}} 秒戻る",
-    "forward": "{{seconds}} 秒進む",
-    "speed": "再生速度 {{rate}}x"
+    "speed": "再生速度 {{rate}}x",
+    "play": "再生 {{name}}",
+    "pause": "一時停止 {{name}}",
+    "play-error": "音声を再生できません"
+  },
+  "audio-transcription": {
+    "transcribe": "文字起こし",
+    "retranscribe": "再度文字起こし",
+    "transcribing": "転記中…",
+    "transcribing-detail": "転記中…",
+    "transcribe-failed": "認識失敗",
+    "insert-to-memo": "本文に挿入",
+    "inserted-to-memo": "本文に挿入しました",
+    "empty-transcript": "音声が検出されませんでした",
+    "not-transcribed": "まだ文字起こしされていません"
   }
 }

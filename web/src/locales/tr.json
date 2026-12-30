@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "{{name}} içinde sar",
-    "back": "{{seconds}} saniye geri sar",
-    "forward": "{{seconds}} saniye ileri sar",
-    "speed": "Oynatma hızı {{rate}}x"
+    "speed": "Oynatma hızı {{rate}}x",
+    "play": "Oynat {{name}}",
+    "pause": "Duraklat {{name}}",
+    "play-error": "Ses oynatılamıyor"
+  },
+  "audio-transcription": {
+    "transcribe": "Yazıya dök",
+    "retranscribe": "Yeniden yazıya dök",
+    "transcribing": "Yazıya dökülüyor…",
+    "transcribing-detail": "Yazıya dökülüyor…",
+    "transcribe-failed": "Başarısız",
+    "insert-to-memo": "Nota ekle",
+    "inserted-to-memo": "Nota eklendi",
+    "empty-transcript": "Konuşma algılanmadı",
+    "not-transcribed": "Henüz yazıya dökülmedi"
   }
 }

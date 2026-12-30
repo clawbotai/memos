@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "جابه‌جایی در {{name}}",
-    "back": "{{seconds}} ثانیه عقب",
-    "forward": "{{seconds}} ثانیه جلو",
-    "speed": "سرعت پخش {{rate}}x"
+    "speed": "سرعت پخش {{rate}}x",
+    "play": "پخش {{name}}",
+    "pause": "مکث {{name}}",
+    "play-error": "پخش صدا ممکن نیست"
+  },
+  "audio-transcription": {
+    "transcribe": "رونویسی",
+    "retranscribe": "رونویسی دوباره",
+    "transcribing": "در حال رونویسی…",
+    "transcribing-detail": "در حال رونویسی…",
+    "transcribe-failed": "ناموفق",
+    "insert-to-memo": "درج در یادداشت",
+    "inserted-to-memo": "در یادداشت درج شد",
+    "empty-transcript": "هیچ گفتاری شناسایی نشد",
+    "not-transcribed": "هنوز رونویسی نشده است"
   }
 }

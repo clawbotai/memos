@@ -1,31 +1,51 @@
-import { Button, buttonClasses, Dialog, Tooltip } from "@usememos/ui";
-import { DownloadIcon, Maximize2Icon, PauseIcon, PlayIcon, RotateCcwIcon, RotateCwIcon } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { Button, buttonClasses, Spinner } from "@usememos/ui";
+import copy from "copy-to-clipboard";
+import { ChevronDownIcon, ChevronUpIcon, PauseIcon, PlayIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import { formatFileSize, getFileTypeLabel } from "@/utils/format";
+import { useAudioTranscription } from "@/hooks/useAudioTranscription";
+import { memoDetailQueryOptions, useUpdateMemo } from "@/hooks/useMemoQueries";
+import { useNearViewport } from "@/hooks/useNearViewport";
+import { handleError } from "@/lib/error";
+import { showErrorToast, toast } from "@/lib/toast";
+import { type Attachment, AttachmentTranscription_Status as Status } from "@/types/proto/api/attachment_service_pb";
+import type { Memo } from "@/types/proto/api/memo_service_pb";
 import { useTranslate } from "@/utils/i18n";
-import {
-  METADATA_ROW_BOX_CLASSES,
-  METADATA_ROW_CONTENT_TEXT_CLASSES,
-  METADATA_ROW_HINT_CLASSES,
-  METADATA_ROW_ICON_CLASSES,
-  METADATA_ROW_LABEL_CLASSES,
-  METADATA_ROW_SLOT_BUTTON_CLASSES,
-  MetadataRowDetail,
-} from "../MetadataSection";
 import { formatAudioTime, toggleAudioPlayback } from "./attachmentHelpers";
 
-const AUDIO_PLAYBACK_RATES = [0.5, 0.75, 1, 1.5, 2] as const;
-const UNKNOWN_DURATION_LABEL = "--:--";
-const SKIP_SECONDS = 10;
-const OPEN_PLAYER_CLASSES = cn(METADATA_ROW_LABEL_CLASSES, "cursor-pointer");
-const DOWNLOAD_CLASSES = buttonClasses({ variant: "ghost", iconOnly: true });
+const AUDIO_PLAYBACK_RATES = [1, 1.25, 1.5, 2, 0.75];
+const SUPPORTED_AUDIO_TYPES = new Set([
+  "audio/aac",
+  "audio/aiff",
+  "audio/flac",
+  "audio/mpeg",
+  "audio/mp3",
+  "audio/mp4",
+  "audio/mpga",
+  "audio/ogg",
+  "audio/wav",
+  "audio/x-wav",
+  "audio/x-flac",
+  "audio/x-m4a",
+  "audio/webm",
+]);
+const clock = (seconds: number) => formatAudioTime(seconds).padStart(5, "0");
 
-const getDurationLabel = (duration: number): string => (duration > 0 ? formatAudioTime(duration) : UNKNOWN_DURATION_LABEL);
-
-const getNextPlaybackRate = (currentRate: (typeof AUDIO_PLAYBACK_RATES)[number]): (typeof AUDIO_PLAYBACK_RATES)[number] => {
-  const currentRateIndex = AUDIO_PLAYBACK_RATES.findIndex((rate) => rate === currentRate);
-  return AUDIO_PLAYBACK_RATES[(currentRateIndex + 1) % AUDIO_PLAYBACK_RATES.length];
+// Serialize "insert into memo" updates per memo so clicking insert on two audio cards
+// in the same memo appends sequentially without clobbering each other's text.
+const memoInsertQueues = new Map<string, Promise<void>>();
+const enqueueMemoInsert = (memoName: string, task: () => Promise<void>): Promise<void> => {
+  const prev = memoInsertQueues.get(memoName) ?? Promise.resolve();
+  const next = prev.then(task);
+  const settled = next
+    .catch(() => undefined)
+    .finally(() => {
+      if (memoInsertQueues.get(memoName) === settled) {
+        memoInsertQueues.delete(memoName);
+      }
+    });
+  memoInsertQueues.set(memoName, settled);
+  return next;
 };
 
 interface AudioProgressBarProps {
@@ -39,8 +59,8 @@ const AudioProgressBar = ({ filename, currentTime, duration, onSeek }: AudioProg
   const t = useTranslate();
   const progressPercent = duration > 0 ? (currentTime / duration) * 100 : 0;
   return (
-    <div className="relative flex h-4 w-full items-center">
-      <div className="absolute inset-x-0 h-1 rounded-full bg-mu-well" />
+    <div className="relative flex h-4 min-w-6 flex-1 items-center">
+      <div className="absolute inset-x-0 h-1 rounded-full bg-mu-line" />
       <div className="absolute start-0 h-1 rounded-full bg-mu-primary/60" style={{ width: `${Math.min(progressPercent, 100)}%` }} />
       <input
         type="range"
@@ -50,7 +70,7 @@ const AudioProgressBar = ({ filename, currentTime, duration, onSeek }: AudioProg
         value={Math.min(currentTime, duration || 0)}
         onChange={(e) => onSeek(Number(e.target.value))}
         aria-label={t("audio-player.seek", { name: filename })}
-        className="relative z-10 h-4 w-full cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-default
+        className="relative z-10 h-4 w-full min-w-0 cursor-pointer appearance-none border border-transparent bg-transparent mu-focus disabled:cursor-default
           [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-runnable-track]:rounded-full
           [&::-webkit-slider-runnable-track]:bg-transparent
           [&::-webkit-slider-thumb]:mt-[-4px] [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none
@@ -66,108 +86,108 @@ const AudioProgressBar = ({ filename, currentTime, duration, onSeek }: AudioProg
 };
 
 interface AudioAttachmentItemProps {
-  filename: string;
+  attachment: Attachment;
   sourceUrl: string;
-  mimeType: string;
-  size?: number;
+  memo?: Memo;
+  canManageMemo?: boolean;
+  canManageAttachment?: boolean;
+  canTranscribe?: boolean;
 }
 
-/**
- * An audio attachment is a metadata row like a document. The play control in the leading
- * slot starts and pauses playback in place; the name opens a small player with the
- * scrubber, skip, speed and download. The audio element lives here, not in the dialog, so
- * playback carries on when the dialog closes and the row's glyph always reflects it.
- */
-const AudioAttachmentItem = ({ filename, sourceUrl, mimeType, size }: AudioAttachmentItemProps) => {
+const AudioAttachmentItem = ({
+  attachment,
+  sourceUrl,
+  memo,
+  canManageMemo,
+  canManageAttachment,
+  canTranscribe,
+}: AudioAttachmentItemProps) => {
   const t = useTranslate();
+  const { filename, size, type, externalLink } = attachment;
+  const { transcription, pending: recognizing, transcribe } = useAudioTranscription(attachment);
+  const pending = recognizing || transcribe.isPending;
+  const [isInserting, setIsInserting] = useState(false);
+  const queryClient = useQueryClient();
+  const updateMemo = useUpdateMemo(memo?.name);
+  const { ref: cardRef, isNearViewport } = useNearViewport<HTMLDivElement>();
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [expanded, setExpanded] = useState(false);
+  const [hasInteracted, setHasInteracted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [duration, setDuration] = useState(0);
-  const [playbackRate, setPlaybackRate] = useState<(typeof AUDIO_PLAYBACK_RATES)[number]>(1);
-  const [playerOpen, setPlayerOpen] = useState(false);
-  // Only the open player reads the playhead, so the row does not re-render on every timeupdate while it plays.
   const [currentTime, setCurrentTime] = useState(0);
-  const fileTypeLabel = getFileTypeLabel(mimeType);
-  const fileSizeLabel = size ? formatFileSize(size) : undefined;
-  const PlaybackIcon = isPlaying ? PauseIcon : PlayIcon;
-  const playbackLabel = isPlaying ? `Pause ${filename}` : `Play ${filename}`;
+  const [duration, setDuration] = useState(0);
+  const [playbackRate, setPlaybackRate] = useState(1);
+  const status = transcription?.status ?? Status.STATUS_UNSPECIFIED;
+  const text = transcription?.text.trim() ?? "";
+  const completed = status === Status.COMPLETED;
+  const failed = status === Status.FAILED;
+  const eligible =
+    canTranscribe &&
+    (canManageAttachment || canManageMemo) &&
+    !externalLink &&
+    size > 0n &&
+    size <= 25n * 1024n * 1024n &&
+    SUPPORTED_AUDIO_TYPES.has(type.split(";")[0].trim().toLowerCase());
+  const startOnExpand = !expanded && !pending && status === Status.STATUS_UNSPECIFIED && eligible;
 
   useEffect(() => {
-    if (!audioRef.current) {
-      return;
-    }
-
-    audioRef.current.playbackRate = playbackRate;
+    if (audioRef.current) audioRef.current.playbackRate = playbackRate;
   }, [playbackRate]);
 
-  const togglePlayback = async () => {
-    const audio = audioRef.current;
-
-    if (!audio) {
-      return;
+  const togglePlayback = () => {
+    setHasInteracted(true);
+    if (audioRef.current) {
+      void toggleAudioPlayback(audioRef.current, sourceUrl, () => {
+        setIsPlaying(false);
+        showErrorToast(t("audio-player.play-error"));
+      });
     }
-
-    await toggleAudioPlayback(audio, sourceUrl, () => setIsPlaying(false));
   };
 
-  const handleSeek = (nextTime: number) => {
-    const audio = audioRef.current;
-
-    if (!audio || Number.isNaN(nextTime)) {
-      return;
+  const insert = async () => {
+    if (!memo || isInserting) return;
+    setIsInserting(true);
+    try {
+      await enqueueMemoInsert(memo.name, async () => {
+        // A long-running transcription or sibling audio card may outlive the memo version in the feed.
+        const latest = await queryClient.fetchQuery({ ...memoDetailQueryOptions(memo.name), staleTime: 0 });
+        if (!latest) {
+          showErrorToast(t("memo.parent-unavailable"));
+          return;
+        }
+        const original = latest.content.trimEnd();
+        await updateMemo.mutateAsync({
+          update: { name: memo.name, content: original ? `${original}\n\n${text}` : text },
+          updateMask: ["content"],
+        });
+        toast.add({ type: "success", title: t("audio-transcription.inserted-to-memo") });
+      });
+    } catch (error) {
+      handleError(error, showErrorToast);
+    } finally {
+      setIsInserting(false);
     }
-
-    audio.currentTime = nextTime;
-    setCurrentTime(nextTime);
   };
 
-  const skip = (seconds: number) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    const limit = duration > 0 ? duration : Number.POSITIVE_INFINITY;
-    handleSeek(Math.min(Math.max(audio.currentTime + seconds, 0), limit));
+  const copyText = async () => {
+    if (await copy(text)) toast.add({ type: "success", title: t("message.copied") });
+    else showErrorToast(t("common.error-occurred"));
   };
 
-  const handlePlayerOpenChange = (open: boolean) => {
-    if (open) setCurrentTime(audioRef.current?.currentTime ?? 0);
-    setPlayerOpen(open);
-  };
+  const Chevron = expanded ? ChevronUpIcon : ChevronDownIcon;
+  const action = failed ? t("common.retry") : completed ? t("audio-transcription.retranscribe") : t("audio-transcription.transcribe");
 
-  const handlePlaybackRateChange = () => {
-    setPlaybackRate((currentRate) => getNextPlaybackRate(currentRate));
-  };
-
-  const handleDuration = (value: number) => {
-    setDuration(Number.isFinite(value) ? value : 0);
-  };
+  const shouldPreloadMetadata = !externalLink && (isNearViewport || hasInteracted || expanded);
 
   return (
-    <>
-      <div className={METADATA_ROW_BOX_CLASSES}>
-        <button
-          type="button"
-          className={METADATA_ROW_SLOT_BUTTON_CLASSES}
-          onClick={togglePlayback}
-          aria-pressed={isPlaying}
-          aria-label={playbackLabel}
-        >
-          <PlaybackIcon className={METADATA_ROW_ICON_CLASSES} />
-        </button>
-        {/* The name opens the player; an open glyph takes the detail rail's place once the row is engaged. */}
-        <button type="button" className={OPEN_PLAYER_CLASSES} onClick={() => handlePlayerOpenChange(true)} title={filename}>
-          <span className={METADATA_ROW_CONTENT_TEXT_CLASSES}>{filename}</span>
-          <MetadataRowDetail parts={[duration > 0 ? getDurationLabel(duration) : undefined, fileTypeLabel, fileSizeLabel]} yields />
-          <Maximize2Icon aria-hidden="true" className={METADATA_ROW_HINT_CLASSES} />
-        </button>
-      </div>
-
+    <div ref={cardRef} className="w-full min-w-0 rounded-xl border border-mu-line/60 bg-mu-well/50 px-3 py-2.5 text-mu-text-secondary">
       <audio
         ref={audioRef}
-        preload="none"
+        src={shouldPreloadMetadata ? sourceUrl : undefined}
+        preload={shouldPreloadMetadata ? "metadata" : "none"}
         className="hidden"
-        onLoadedMetadata={(e) => handleDuration(e.currentTarget.duration)}
-        onDurationChange={(e) => handleDuration(e.currentTarget.duration)}
-        onTimeUpdate={playerOpen ? (e) => setCurrentTime(e.currentTarget.currentTime) : undefined}
+        onDurationChange={({ currentTarget }) => setDuration(Number.isFinite(currentTarget.duration) ? currentTarget.duration : 0)}
+        onTimeUpdate={({ currentTarget }) => setCurrentTime(currentTarget.currentTime)}
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => {
@@ -175,75 +195,111 @@ const AudioAttachmentItem = ({ filename, sourceUrl, mimeType, size }: AudioAttac
           setCurrentTime(0);
         }}
       />
-
-      <Dialog.Root open={playerOpen} onOpenChange={handlePlayerOpenChange}>
-        <Dialog.Popup closeLabel={t("common.close")}>
-          <Dialog.Title>{filename}</Dialog.Title>
-          <Dialog.Description>{[fileTypeLabel, fileSizeLabel].filter(Boolean).join(" · ")}</Dialog.Description>
-
-          <div className="flex flex-col gap-1">
-            <AudioProgressBar filename={filename} currentTime={currentTime} duration={duration} onSeek={handleSeek} />
-            <div className="flex items-center justify-between mu-caption tabular-nums text-mu-text-secondary/60">
-              <span>{formatAudioTime(currentTime)}</span>
-              <span>{getDurationLabel(duration)}</span>
+      <div className="flex min-w-0 items-center gap-2">
+        <Button
+          variant="ghost"
+          size="sm"
+          icon={isPlaying ? <PauseIcon /> : <PlayIcon />}
+          aria-label={t(isPlaying ? "audio-player.pause" : "audio-player.play", { name: filename })}
+          onClick={togglePlayback}
+        />
+        <AudioProgressBar
+          filename={filename}
+          currentTime={currentTime}
+          duration={duration}
+          onSeek={(value) => {
+            if (audioRef.current) audioRef.current.currentTime = value;
+            setCurrentTime(value);
+          }}
+        />
+        <span className="mu-caption shrink-0 whitespace-nowrap tabular-nums" dir="ltr">
+          {isPlaying && `${clock(currentTime)} / `}
+          {duration > 0 ? clock(duration) : "--:--"}
+        </span>
+        <Button
+          variant="ghost"
+          size="xs"
+          className={failed ? "max-w-[40%] text-mu-warning" : "max-w-[40%]"}
+          icon={pending ? <Spinner size="xs" aria-hidden /> : undefined}
+          iconEnd={!pending && !startOnExpand ? <Chevron /> : undefined}
+          aria-expanded={expanded}
+          onClick={() => {
+            setExpanded(!expanded);
+            if (startOnExpand) transcribe.mutate();
+          }}
+        >
+          <span className="truncate">
+            {pending
+              ? t("audio-transcription.transcribing")
+              : startOnExpand
+                ? action
+                : expanded
+                  ? t("common.collapse")
+                  : failed
+                    ? t("audio-transcription.transcribe-failed")
+                    : t("common.expand")}
+          </span>
+        </Button>
+      </div>
+      {expanded && (
+        <div className="mt-2 flex flex-col gap-2 mu-body">
+          {pending ? (
+            <div className="flex items-center gap-1" role="status">
+              <Spinner size="xs" aria-hidden />
+              {t("audio-transcription.transcribing-detail")}
             </div>
-          </div>
-
-          {/* One 32px rail: download at the start, transport in the middle, speed at the end. */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-            <div className="flex justify-start">
-              <a href={sourceUrl} download className={DOWNLOAD_CLASSES} aria-label={t("common.download-name", { name: filename })}>
-                <DownloadIcon className="mu-icon" />
-              </a>
-            </div>
-            <div className="flex items-center gap-1">
-              <Tooltip.Root>
-                <Tooltip.Trigger
-                  render={
-                    <Button
-                      variant="ghost"
-                      onClick={() => skip(-SKIP_SECONDS)}
-                      aria-label={t("audio-player.back", { seconds: SKIP_SECONDS })}
-                      icon={<RotateCcwIcon />}
-                    />
-                  }
-                />
-                <Tooltip.Popup>{t("audio-player.back", { seconds: SKIP_SECONDS })}</Tooltip.Popup>
-              </Tooltip.Root>
-              <Tooltip.Root>
-                <Tooltip.Trigger
-                  render={<Button variant="primary" onClick={togglePlayback} aria-label={playbackLabel} icon={<PlaybackIcon />} />}
-                />
-                <Tooltip.Popup>{playbackLabel}</Tooltip.Popup>
-              </Tooltip.Root>
-              <Tooltip.Root>
-                <Tooltip.Trigger
-                  render={
-                    <Button
-                      variant="ghost"
-                      onClick={() => skip(SKIP_SECONDS)}
-                      aria-label={t("audio-player.forward", { seconds: SKIP_SECONDS })}
-                      icon={<RotateCwIcon />}
-                    />
-                  }
-                />
-                <Tooltip.Popup>{t("audio-player.forward", { seconds: SKIP_SECONDS })}</Tooltip.Popup>
-              </Tooltip.Root>
-            </div>
-            <div className="flex justify-end">
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={handlePlaybackRateChange}
-                aria-label={t("audio-player.speed", { rate: playbackRate })}
-              >
-                {playbackRate}x
+          ) : (
+            <>
+              {failed && (
+                <p className="wrap-anywhere text-mu-warning">
+                  {t("audio-transcription.transcribe-failed")} {transcription?.error}
+                </p>
+              )}
+              {text && <p className="select-text whitespace-pre-wrap wrap-anywhere">{text}</p>}
+              {completed && !text && <p>{t("audio-transcription.empty-transcript")}</p>}
+              {status === Status.STATUS_UNSPECIFIED && (
+                <p className="truncate">
+                  {filename} · {t("audio-transcription.not-transcribed")}
+                </p>
+              )}
+            </>
+          )}
+          <div className="flex flex-wrap items-center gap-1">
+            {eligible && (
+              <Button variant="ghost" size="xs" disabled={pending} onClick={() => transcribe.mutate()}>
+                {action}
               </Button>
-            </div>
+            )}
+            {!pending && text && memo && canManageMemo && (
+              <Button variant="ghost" size="xs" disabled={isInserting} onClick={insert}>
+                {t("audio-transcription.insert-to-memo")}
+              </Button>
+            )}
+            {!pending && text && (
+              <Button variant="ghost" size="xs" onClick={copyText}>
+                {t("common.copy")}
+              </Button>
+            )}
+            {sourceUrl && (
+              <a href={sourceUrl} download={filename} title={filename} className={buttonClasses({ variant: "ghost", size: "xs" })}>
+                {t("common.download")}
+              </a>
+            )}
+            <Button
+              variant="ghost"
+              size="xs"
+              className="ms-auto"
+              aria-label={t("audio-player.speed", { rate: playbackRate })}
+              onClick={() =>
+                setPlaybackRate((rate) => AUDIO_PLAYBACK_RATES[(AUDIO_PLAYBACK_RATES.indexOf(rate) + 1) % AUDIO_PLAYBACK_RATES.length])
+              }
+            >
+              {playbackRate}x
+            </Button>
           </div>
-        </Dialog.Popup>
-      </Dialog.Root>
-    </>
+        </div>
+      )}
+    </div>
   );
 };
 

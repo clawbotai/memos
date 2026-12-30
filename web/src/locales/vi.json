@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Tua {{name}}",
-    "back": "Lùi {{seconds}} giây",
-    "forward": "Tiến {{seconds}} giây",
-    "speed": "Tốc độ phát {{rate}}x"
+    "speed": "Tốc độ phát {{rate}}x",
+    "play": "Phát {{name}}",
+    "pause": "Tạm dừng {{name}}",
+    "play-error": "Không thể phát âm thanh"
+  },
+  "audio-transcription": {
+    "transcribe": "Chép lời",
+    "retranscribe": "Chép lời lại",
+    "transcribing": "Đang phiên âm…",
+    "transcribing-detail": "Đang phiên âm…",
+    "transcribe-failed": "Thất bại",
+    "insert-to-memo": "Chèn vào ghi chú",
+    "inserted-to-memo": "Đã chèn vào ghi chú",
+    "empty-transcript": "Không phát hiện thấy giọng nói",
+    "not-transcribed": "Chưa có bản chép lời"
   }
 }

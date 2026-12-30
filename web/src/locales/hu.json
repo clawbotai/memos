@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Tekerés: {{name}}",
-    "back": "{{seconds}} másodperc vissza",
-    "forward": "{{seconds}} másodperc előre",
-    "speed": "Lejátszási sebesség: {{rate}}x"
+    "speed": "Lejátszási sebesség: {{rate}}x",
+    "play": "Lejátszás {{name}}",
+    "pause": "Szünet {{name}}",
+    "play-error": "A hang nem játszható le"
+  },
+  "audio-transcription": {
+    "transcribe": "Átírás",
+    "retranscribe": "Újraátírás",
+    "transcribing": "Átírás…",
+    "transcribing-detail": "Átírás…",
+    "transcribe-failed": "Sikertelen",
+    "insert-to-memo": "Beszúrás a jegyzetbe",
+    "inserted-to-memo": "Beszúrva a jegyzetbe",
+    "empty-transcript": "Nem észlelt beszédet",
+    "not-transcribed": "Még nincs átirat"
   }
 }

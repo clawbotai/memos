@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Μετάβαση στο {{name}}",
-    "back": "Πίσω {{seconds}} δευτερόλεπτα",
-    "forward": "Μπροστά {{seconds}} δευτερόλεπτα",
-    "speed": "Ταχύτητα αναπαραγωγής {{rate}}x"
+    "speed": "Ταχύτητα αναπαραγωγής {{rate}}x",
+    "play": "Αναπαραγωγή {{name}}",
+    "pause": "Παύση {{name}}",
+    "play-error": "Αδυναμία αναπαραγωγής ήχου"
+  },
+  "audio-transcription": {
+    "transcribe": "Μεταγραφή",
+    "retranscribe": "Νέα μεταγραφή",
+    "transcribing": "Μεταγραφή…",
+    "transcribing-detail": "Μεταγραφή…",
+    "transcribe-failed": "Αποτυχία",
+    "insert-to-memo": "Εισαγωγή στη σημείωση",
+    "inserted-to-memo": "Προστέθηκε στη σημείωση",
+    "empty-transcript": "Δεν εντοπίστηκε ομιλία",
+    "not-transcribed": "Δεν έχει γίνει μεταγραφή"
   }
 }

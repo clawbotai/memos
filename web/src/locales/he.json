@@ -1478,8 +1478,20 @@
   },
   "audio-player": {
     "seek": "מיקום השמעה ב-{{name}}",
-    "back": "{{seconds}} שניות אחורה",
-    "forward": "{{seconds}} שניות קדימה",
-    "speed": "מהירות השמעה {{rate}}x"
+    "speed": "מהירות השמעה {{rate}}x",
+    "play": "ניגון {{name}}",
+    "pause": "השהיה {{name}}",
+    "play-error": "לא ניתן לנגן את השמע"
+  },
+  "audio-transcription": {
+    "transcribe": "תמלול",
+    "retranscribe": "תמלול מחדש",
+    "transcribing": "מתמלל…",
+    "transcribing-detail": "מתמלל…",
+    "transcribe-failed": "התמלול נכשל",
+    "insert-to-memo": "הוספה לפתק",
+    "inserted-to-memo": "נוסף לפתק",
+    "empty-transcript": "לא זוהה דיבור",
+    "not-transcribed": "טרם תומלל"
   }
 }

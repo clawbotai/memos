@@ -133,6 +133,58 @@ func (MotionMediaRole) EnumDescriptor() ([]byte, []int) {
 	return file_api_attachment_service_proto_rawDescGZIP(), []int{1}
 }
 
+type AttachmentTranscription_Status int32
+
+const (
+	AttachmentTranscription_STATUS_UNSPECIFIED AttachmentTranscription_Status = 0
+	AttachmentTranscription_PENDING            AttachmentTranscription_Status = 1
+	AttachmentTranscription_COMPLETED          AttachmentTranscription_Status = 2
+	AttachmentTranscription_FAILED             AttachmentTranscription_Status = 3
+)
+
+// Enum value maps for AttachmentTranscription_Status.
+var (
+	AttachmentTranscription_Status_name = map[int32]string{
+		0: "STATUS_UNSPECIFIED",
+		1: "PENDING",
+		2: "COMPLETED",
+		3: "FAILED",
+	}
+	AttachmentTranscription_Status_value = map[string]int32{
+		"STATUS_UNSPECIFIED": 0,
+		"PENDING":            1,
+		"COMPLETED":          2,
+		"FAILED":             3,
+	}
+)
+
+func (x AttachmentTranscription_Status) Enum() *AttachmentTranscription_Status {
+	p := new(AttachmentTranscription_Status)
+	*p = x
+	return p
+}
+
+func (x AttachmentTranscription_Status) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (AttachmentTranscription_Status) Descriptor() protoreflect.EnumDescriptor {
+	return file_api_attachment_service_proto_enumTypes[2].Descriptor()
+}
+
+func (AttachmentTranscription_Status) Type() protoreflect.EnumType {
+	return &file_api_attachment_service_proto_enumTypes[2]
+}
+
+func (x AttachmentTranscription_Status) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use AttachmentTranscription_Status.Descriptor instead.
+func (AttachmentTranscription_Status) EnumDescriptor() ([]byte, []int) {
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{1, 0}
+}
+
 // Attachment is a file uploaded by a user, optionally linked to a memo.
 type Attachment struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -162,7 +214,9 @@ type Attachment struct {
 	// Output only. The size of the stored content in bytes.
 	Size int64 `protobuf:"varint,10,opt,name=size,proto3" json:"size,omitempty"`
 	// Output only. The creation time.
-	CreateTime    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// Output only. Speech recognition result for this audio attachment.
+	Transcription *AttachmentTranscription `protobuf:"bytes,12,opt,name=transcription,proto3" json:"transcription,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -274,6 +328,136 @@ func (x *Attachment) GetCreateTime() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Attachment) GetTranscription() *AttachmentTranscription {
+	if x != nil {
+		return x.Transcription
+	}
+	return nil
+}
+
+// AttachmentTranscription retains the last successful text during a retry or after a failure.
+type AttachmentTranscription struct {
+	state         protoimpl.MessageState         `protogen:"open.v1"`
+	Status        AttachmentTranscription_Status `protobuf:"varint,1,opt,name=status,proto3,enum=memos.api.AttachmentTranscription_Status" json:"status,omitempty"`
+	Text          string                         `protobuf:"bytes,2,opt,name=text,proto3" json:"text,omitempty"`
+	Error         string                         `protobuf:"bytes,3,opt,name=error,proto3" json:"error,omitempty"`
+	Model         string                         `protobuf:"bytes,4,opt,name=model,proto3" json:"model,omitempty"`
+	UpdateTime    *timestamppb.Timestamp         `protobuf:"bytes,5,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttachmentTranscription) Reset() {
+	*x = AttachmentTranscription{}
+	mi := &file_api_attachment_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttachmentTranscription) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttachmentTranscription) ProtoMessage() {}
+
+func (x *AttachmentTranscription) ProtoReflect() protoreflect.Message {
+	mi := &file_api_attachment_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttachmentTranscription.ProtoReflect.Descriptor instead.
+func (*AttachmentTranscription) Descriptor() ([]byte, []int) {
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *AttachmentTranscription) GetStatus() AttachmentTranscription_Status {
+	if x != nil {
+		return x.Status
+	}
+	return AttachmentTranscription_STATUS_UNSPECIFIED
+}
+
+func (x *AttachmentTranscription) GetText() string {
+	if x != nil {
+		return x.Text
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetError() string {
+	if x != nil {
+		return x.Error
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetModel() string {
+	if x != nil {
+		return x.Model
+	}
+	return ""
+}
+
+func (x *AttachmentTranscription) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+// Request message for AttachmentService.TranscribeAttachment.
+type TranscribeAttachmentRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. Format: attachments/{attachment}
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TranscribeAttachmentRequest) Reset() {
+	*x = TranscribeAttachmentRequest{}
+	mi := &file_api_attachment_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TranscribeAttachmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TranscribeAttachmentRequest) ProtoMessage() {}
+
+func (x *TranscribeAttachmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_api_attachment_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TranscribeAttachmentRequest.ProtoReflect.Descriptor instead.
+func (*TranscribeAttachmentRequest) Descriptor() ([]byte, []int) {
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *TranscribeAttachmentRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 // Request message for AttachmentService.ListAttachments.
 type ListAttachmentsRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -300,7 +484,7 @@ type ListAttachmentsRequest struct {
 
 func (x *ListAttachmentsRequest) Reset() {
 	*x = ListAttachmentsRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[1]
+	mi := &file_api_attachment_service_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -312,7 +496,7 @@ func (x *ListAttachmentsRequest) String() string {
 func (*ListAttachmentsRequest) ProtoMessage() {}
 
 func (x *ListAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[1]
+	mi := &file_api_attachment_service_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -325,7 +509,7 @@ func (x *ListAttachmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{1}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *ListAttachmentsRequest) GetPageSize() int32 {
@@ -369,7 +553,7 @@ type ListAttachmentsResponse struct {
 
 func (x *ListAttachmentsResponse) Reset() {
 	*x = ListAttachmentsResponse{}
-	mi := &file_api_attachment_service_proto_msgTypes[2]
+	mi := &file_api_attachment_service_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -381,7 +565,7 @@ func (x *ListAttachmentsResponse) String() string {
 func (*ListAttachmentsResponse) ProtoMessage() {}
 
 func (x *ListAttachmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[2]
+	mi := &file_api_attachment_service_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -394,7 +578,7 @@ func (x *ListAttachmentsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListAttachmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListAttachmentsResponse) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{2}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *ListAttachmentsResponse) GetAttachments() []*Attachment {
@@ -423,7 +607,7 @@ type GetAttachmentRequest struct {
 
 func (x *GetAttachmentRequest) Reset() {
 	*x = GetAttachmentRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[3]
+	mi := &file_api_attachment_service_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -435,7 +619,7 @@ func (x *GetAttachmentRequest) String() string {
 func (*GetAttachmentRequest) ProtoMessage() {}
 
 func (x *GetAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[3]
+	mi := &file_api_attachment_service_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -448,7 +632,7 @@ func (x *GetAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*GetAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{3}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *GetAttachmentRequest) GetName() string {
@@ -472,7 +656,7 @@ type CreateAttachmentRequest struct {
 
 func (x *CreateAttachmentRequest) Reset() {
 	*x = CreateAttachmentRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[4]
+	mi := &file_api_attachment_service_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -484,7 +668,7 @@ func (x *CreateAttachmentRequest) String() string {
 func (*CreateAttachmentRequest) ProtoMessage() {}
 
 func (x *CreateAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[4]
+	mi := &file_api_attachment_service_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -497,7 +681,7 @@ func (x *CreateAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*CreateAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{4}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *CreateAttachmentRequest) GetAttachment() *Attachment {
@@ -527,7 +711,7 @@ type UpdateAttachmentRequest struct {
 
 func (x *UpdateAttachmentRequest) Reset() {
 	*x = UpdateAttachmentRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[5]
+	mi := &file_api_attachment_service_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -539,7 +723,7 @@ func (x *UpdateAttachmentRequest) String() string {
 func (*UpdateAttachmentRequest) ProtoMessage() {}
 
 func (x *UpdateAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[5]
+	mi := &file_api_attachment_service_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -552,7 +736,7 @@ func (x *UpdateAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{5}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *UpdateAttachmentRequest) GetAttachment() *Attachment {
@@ -581,7 +765,7 @@ type DeleteAttachmentRequest struct {
 
 func (x *DeleteAttachmentRequest) Reset() {
 	*x = DeleteAttachmentRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[6]
+	mi := &file_api_attachment_service_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -593,7 +777,7 @@ func (x *DeleteAttachmentRequest) String() string {
 func (*DeleteAttachmentRequest) ProtoMessage() {}
 
 func (x *DeleteAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[6]
+	mi := &file_api_attachment_service_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -606,7 +790,7 @@ func (x *DeleteAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{6}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *DeleteAttachmentRequest) GetName() string {
@@ -628,7 +812,7 @@ type BatchDeleteAttachmentsRequest struct {
 
 func (x *BatchDeleteAttachmentsRequest) Reset() {
 	*x = BatchDeleteAttachmentsRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[7]
+	mi := &file_api_attachment_service_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -640,7 +824,7 @@ func (x *BatchDeleteAttachmentsRequest) String() string {
 func (*BatchDeleteAttachmentsRequest) ProtoMessage() {}
 
 func (x *BatchDeleteAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[7]
+	mi := &file_api_attachment_service_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -653,7 +837,7 @@ func (x *BatchDeleteAttachmentsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchDeleteAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*BatchDeleteAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{7}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *BatchDeleteAttachmentsRequest) GetNames() []string {
@@ -688,7 +872,7 @@ type UploadAttachmentRequest struct {
 
 func (x *UploadAttachmentRequest) Reset() {
 	*x = UploadAttachmentRequest{}
-	mi := &file_api_attachment_service_proto_msgTypes[8]
+	mi := &file_api_attachment_service_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -700,7 +884,7 @@ func (x *UploadAttachmentRequest) String() string {
 func (*UploadAttachmentRequest) ProtoMessage() {}
 
 func (x *UploadAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[8]
+	mi := &file_api_attachment_service_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -713,7 +897,7 @@ func (x *UploadAttachmentRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*UploadAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{8}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UploadAttachmentRequest) GetUpload() isUploadAttachmentRequest_Upload {
@@ -797,7 +981,7 @@ type UploadAttachmentResponse struct {
 
 func (x *UploadAttachmentResponse) Reset() {
 	*x = UploadAttachmentResponse{}
-	mi := &file_api_attachment_service_proto_msgTypes[9]
+	mi := &file_api_attachment_service_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -809,7 +993,7 @@ func (x *UploadAttachmentResponse) String() string {
 func (*UploadAttachmentResponse) ProtoMessage() {}
 
 func (x *UploadAttachmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[9]
+	mi := &file_api_attachment_service_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -822,7 +1006,7 @@ func (x *UploadAttachmentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadAttachmentResponse.ProtoReflect.Descriptor instead.
 func (*UploadAttachmentResponse) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{9}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UploadAttachmentResponse) GetUploadId() string {
@@ -875,7 +1059,7 @@ type UploadAttachmentSpec struct {
 
 func (x *UploadAttachmentSpec) Reset() {
 	*x = UploadAttachmentSpec{}
-	mi := &file_api_attachment_service_proto_msgTypes[10]
+	mi := &file_api_attachment_service_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -887,7 +1071,7 @@ func (x *UploadAttachmentSpec) String() string {
 func (*UploadAttachmentSpec) ProtoMessage() {}
 
 func (x *UploadAttachmentSpec) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[10]
+	mi := &file_api_attachment_service_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -900,7 +1084,7 @@ func (x *UploadAttachmentSpec) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UploadAttachmentSpec.ProtoReflect.Descriptor instead.
 func (*UploadAttachmentSpec) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{10}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UploadAttachmentSpec) GetAttachment() *Attachment {
@@ -951,7 +1135,7 @@ type MotionMedia struct {
 
 func (x *MotionMedia) Reset() {
 	*x = MotionMedia{}
-	mi := &file_api_attachment_service_proto_msgTypes[11]
+	mi := &file_api_attachment_service_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -963,7 +1147,7 @@ func (x *MotionMedia) String() string {
 func (*MotionMedia) ProtoMessage() {}
 
 func (x *MotionMedia) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[11]
+	mi := &file_api_attachment_service_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -976,7 +1160,7 @@ func (x *MotionMedia) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MotionMedia.ProtoReflect.Descriptor instead.
 func (*MotionMedia) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{11}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *MotionMedia) GetFamily() MotionMediaFamily {
@@ -1035,7 +1219,7 @@ type MediaMetadata struct {
 
 func (x *MediaMetadata) Reset() {
 	*x = MediaMetadata{}
-	mi := &file_api_attachment_service_proto_msgTypes[12]
+	mi := &file_api_attachment_service_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1047,7 +1231,7 @@ func (x *MediaMetadata) String() string {
 func (*MediaMetadata) ProtoMessage() {}
 
 func (x *MediaMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[12]
+	mi := &file_api_attachment_service_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1060,7 +1244,7 @@ func (x *MediaMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaMetadata.ProtoReflect.Descriptor instead.
 func (*MediaMetadata) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{12}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *MediaMetadata) GetWidth() int32 {
@@ -1151,7 +1335,7 @@ type PhotoMetadata struct {
 
 func (x *PhotoMetadata) Reset() {
 	*x = PhotoMetadata{}
-	mi := &file_api_attachment_service_proto_msgTypes[13]
+	mi := &file_api_attachment_service_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1163,7 +1347,7 @@ func (x *PhotoMetadata) String() string {
 func (*PhotoMetadata) ProtoMessage() {}
 
 func (x *PhotoMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[13]
+	mi := &file_api_attachment_service_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1176,7 +1360,7 @@ func (x *PhotoMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PhotoMetadata.ProtoReflect.Descriptor instead.
 func (*PhotoMetadata) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{13}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PhotoMetadata) GetCaptureTime() *MediaCaptureTime {
@@ -1262,7 +1446,7 @@ type MediaCaptureTime struct {
 
 func (x *MediaCaptureTime) Reset() {
 	*x = MediaCaptureTime{}
-	mi := &file_api_attachment_service_proto_msgTypes[14]
+	mi := &file_api_attachment_service_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1274,7 +1458,7 @@ func (x *MediaCaptureTime) String() string {
 func (*MediaCaptureTime) ProtoMessage() {}
 
 func (x *MediaCaptureTime) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[14]
+	mi := &file_api_attachment_service_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1287,7 +1471,7 @@ func (x *MediaCaptureTime) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaCaptureTime.ProtoReflect.Descriptor instead.
 func (*MediaCaptureTime) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{14}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *MediaCaptureTime) GetLocalDateTime() string {
@@ -1319,7 +1503,7 @@ type MediaLocation struct {
 
 func (x *MediaLocation) Reset() {
 	*x = MediaLocation{}
-	mi := &file_api_attachment_service_proto_msgTypes[15]
+	mi := &file_api_attachment_service_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1331,7 +1515,7 @@ func (x *MediaLocation) String() string {
 func (*MediaLocation) ProtoMessage() {}
 
 func (x *MediaLocation) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[15]
+	mi := &file_api_attachment_service_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1344,7 +1528,7 @@ func (x *MediaLocation) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MediaLocation.ProtoReflect.Descriptor instead.
 func (*MediaLocation) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{15}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MediaLocation) GetLatitude() float64 {
@@ -1379,7 +1563,7 @@ type VideoMetadata struct {
 
 func (x *VideoMetadata) Reset() {
 	*x = VideoMetadata{}
-	mi := &file_api_attachment_service_proto_msgTypes[16]
+	mi := &file_api_attachment_service_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1391,7 +1575,7 @@ func (x *VideoMetadata) String() string {
 func (*VideoMetadata) ProtoMessage() {}
 
 func (x *VideoMetadata) ProtoReflect() protoreflect.Message {
-	mi := &file_api_attachment_service_proto_msgTypes[16]
+	mi := &file_api_attachment_service_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1404,7 +1588,7 @@ func (x *VideoMetadata) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use VideoMetadata.ProtoReflect.Descriptor instead.
 func (*VideoMetadata) Descriptor() ([]byte, []int) {
-	return file_api_attachment_service_proto_rawDescGZIP(), []int{16}
+	return file_api_attachment_service_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *VideoMetadata) GetDurationSeconds() float64 {
@@ -1418,7 +1602,7 @@ var File_api_attachment_service_proto protoreflect.FileDescriptor
 
 const file_api_attachment_service_proto_rawDesc = "" +
 	"\n" +
-	"\x1capi/attachment_service.proto\x12\tmemos.api\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb3\x04\n" +
+	"\x1capi/attachment_service.proto\x12\tmemos.api\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x82\x05\n" +
 	"\n" +
 	"Attachment\x12\x17\n" +
 	"\x04name\x18\x01 \x01(\tB\x03\xe0A\bR\x04name\x120\n" +
@@ -1434,10 +1618,27 @@ const file_api_attachment_service_proto_rawDesc = "" +
 	"\x04size\x18\n" +
 	" \x01(\x03B\x03\xe0A\x03R\x04size\x12@\n" +
 	"\vcreate_time\x18\v \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
-	"createTime:L\xeaAI\n" +
+	"createTime\x12M\n" +
+	"\rtranscription\x18\f \x01(\v2\".memos.api.AttachmentTranscriptionB\x03\xe0A\x03R\rtranscription:L\xeaAI\n" +
 	"\x14memos.api/Attachment\x12\x18attachments/{attachment}*\vattachments2\n" +
 	"attachmentB\a\n" +
-	"\x05_memo\"\x9b\x01\n" +
+	"\x05_memo\"\xbc\x02\n" +
+	"\x17AttachmentTranscription\x12F\n" +
+	"\x06status\x18\x01 \x01(\x0e2).memos.api.AttachmentTranscription.StatusB\x03\xe0A\x03R\x06status\x12\x17\n" +
+	"\x04text\x18\x02 \x01(\tB\x03\xe0A\x03R\x04text\x12\x19\n" +
+	"\x05error\x18\x03 \x01(\tB\x03\xe0A\x03R\x05error\x12\x19\n" +
+	"\x05model\x18\x04 \x01(\tB\x03\xe0A\x03R\x05model\x12@\n" +
+	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x03\xe0A\x03R\n" +
+	"updateTime\"H\n" +
+	"\x06Status\x12\x16\n" +
+	"\x12STATUS_UNSPECIFIED\x10\x00\x12\v\n" +
+	"\aPENDING\x10\x01\x12\r\n" +
+	"\tCOMPLETED\x10\x02\x12\n" +
+	"\n" +
+	"\x06FAILED\x10\x03\"O\n" +
+	"\x1bTranscribeAttachmentRequest\x120\n" +
+	"\x04name\x18\x01 \x01(\tB\x1c\xe0A\x02\xfaA\x16\n" +
+	"\x14memos.api/AttachmentR\x04name\"\x9b\x01\n" +
 	"\x16ListAttachmentsRequest\x12 \n" +
 	"\tpage_size\x18\x01 \x01(\x05B\x03\xe0A\x01R\bpageSize\x12\"\n" +
 	"\n" +
@@ -1546,10 +1747,11 @@ const file_api_attachment_service_proto_rawDesc = "" +
 	"\x1dMOTION_MEDIA_ROLE_UNSPECIFIED\x10\x00\x12\t\n" +
 	"\x05STILL\x10\x01\x12\t\n" +
 	"\x05VIDEO\x10\x02\x12\r\n" +
-	"\tCONTAINER\x10\x032\xa1\a\n" +
+	"\tCONTAINER\x10\x032\xb1\b\n" +
 	"\x11AttachmentService\x12r\n" +
 	"\x0fListAttachments\x12!.memos.api.ListAttachmentsRequest\x1a\".memos.api.ListAttachmentsResponse\"\x18\x82\xd3\xe4\x93\x02\x12\x12\x10/api/attachments\x12q\n" +
-	"\rGetAttachment\x12\x1f.memos.api.GetAttachmentRequest\x1a\x15.memos.api.Attachment\"(\xdaA\x04name\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/{name=attachments/*}\x12\x80\x01\n" +
+	"\rGetAttachment\x12\x1f.memos.api.GetAttachmentRequest\x1a\x15.memos.api.Attachment\"(\xdaA\x04name\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/{name=attachments/*}\x12\x8d\x01\n" +
+	"\x14TranscribeAttachment\x12&.memos.api.TranscribeAttachmentRequest\x1a\x15.memos.api.Attachment\"6\xdaA\x04name\x82\xd3\xe4\x93\x02):\x01*\"$/api/{name=attachments/*}:transcribe\x12\x80\x01\n" +
 	"\x10CreateAttachment\x12\".memos.api.CreateAttachmentRequest\x1a\x15.memos.api.Attachment\"1\xdaA\n" +
 	"attachment\x82\xd3\xe4\x93\x02\x1e:\n" +
 	"attachment\"\x10/api/attachments\x12\xa0\x01\n" +
@@ -1573,68 +1775,76 @@ func file_api_attachment_service_proto_rawDescGZIP() []byte {
 	return file_api_attachment_service_proto_rawDescData
 }
 
-var file_api_attachment_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_api_attachment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
+var file_api_attachment_service_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_api_attachment_service_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
 var file_api_attachment_service_proto_goTypes = []any{
 	(MotionMediaFamily)(0),                // 0: memos.api.MotionMediaFamily
 	(MotionMediaRole)(0),                  // 1: memos.api.MotionMediaRole
-	(*Attachment)(nil),                    // 2: memos.api.Attachment
-	(*ListAttachmentsRequest)(nil),        // 3: memos.api.ListAttachmentsRequest
-	(*ListAttachmentsResponse)(nil),       // 4: memos.api.ListAttachmentsResponse
-	(*GetAttachmentRequest)(nil),          // 5: memos.api.GetAttachmentRequest
-	(*CreateAttachmentRequest)(nil),       // 6: memos.api.CreateAttachmentRequest
-	(*UpdateAttachmentRequest)(nil),       // 7: memos.api.UpdateAttachmentRequest
-	(*DeleteAttachmentRequest)(nil),       // 8: memos.api.DeleteAttachmentRequest
-	(*BatchDeleteAttachmentsRequest)(nil), // 9: memos.api.BatchDeleteAttachmentsRequest
-	(*UploadAttachmentRequest)(nil),       // 10: memos.api.UploadAttachmentRequest
-	(*UploadAttachmentResponse)(nil),      // 11: memos.api.UploadAttachmentResponse
-	(*UploadAttachmentSpec)(nil),          // 12: memos.api.UploadAttachmentSpec
-	(*MotionMedia)(nil),                   // 13: memos.api.MotionMedia
-	(*MediaMetadata)(nil),                 // 14: memos.api.MediaMetadata
-	(*PhotoMetadata)(nil),                 // 15: memos.api.PhotoMetadata
-	(*MediaCaptureTime)(nil),              // 16: memos.api.MediaCaptureTime
-	(*MediaLocation)(nil),                 // 17: memos.api.MediaLocation
-	(*VideoMetadata)(nil),                 // 18: memos.api.VideoMetadata
-	(*timestamppb.Timestamp)(nil),         // 19: google.protobuf.Timestamp
-	(*fieldmaskpb.FieldMask)(nil),         // 20: google.protobuf.FieldMask
-	(*emptypb.Empty)(nil),                 // 21: google.protobuf.Empty
+	(AttachmentTranscription_Status)(0),   // 2: memos.api.AttachmentTranscription.Status
+	(*Attachment)(nil),                    // 3: memos.api.Attachment
+	(*AttachmentTranscription)(nil),       // 4: memos.api.AttachmentTranscription
+	(*TranscribeAttachmentRequest)(nil),   // 5: memos.api.TranscribeAttachmentRequest
+	(*ListAttachmentsRequest)(nil),        // 6: memos.api.ListAttachmentsRequest
+	(*ListAttachmentsResponse)(nil),       // 7: memos.api.ListAttachmentsResponse
+	(*GetAttachmentRequest)(nil),          // 8: memos.api.GetAttachmentRequest
+	(*CreateAttachmentRequest)(nil),       // 9: memos.api.CreateAttachmentRequest
+	(*UpdateAttachmentRequest)(nil),       // 10: memos.api.UpdateAttachmentRequest
+	(*DeleteAttachmentRequest)(nil),       // 11: memos.api.DeleteAttachmentRequest
+	(*BatchDeleteAttachmentsRequest)(nil), // 12: memos.api.BatchDeleteAttachmentsRequest
+	(*UploadAttachmentRequest)(nil),       // 13: memos.api.UploadAttachmentRequest
+	(*UploadAttachmentResponse)(nil),      // 14: memos.api.UploadAttachmentResponse
+	(*UploadAttachmentSpec)(nil),          // 15: memos.api.UploadAttachmentSpec
+	(*MotionMedia)(nil),                   // 16: memos.api.MotionMedia
+	(*MediaMetadata)(nil),                 // 17: memos.api.MediaMetadata
+	(*PhotoMetadata)(nil),                 // 18: memos.api.PhotoMetadata
+	(*MediaCaptureTime)(nil),              // 19: memos.api.MediaCaptureTime
+	(*MediaLocation)(nil),                 // 20: memos.api.MediaLocation
+	(*VideoMetadata)(nil),                 // 21: memos.api.VideoMetadata
+	(*timestamppb.Timestamp)(nil),         // 22: google.protobuf.Timestamp
+	(*fieldmaskpb.FieldMask)(nil),         // 23: google.protobuf.FieldMask
+	(*emptypb.Empty)(nil),                 // 24: google.protobuf.Empty
 }
 var file_api_attachment_service_proto_depIdxs = []int32{
-	13, // 0: memos.api.Attachment.motion_media:type_name -> memos.api.MotionMedia
-	14, // 1: memos.api.Attachment.media_metadata:type_name -> memos.api.MediaMetadata
-	19, // 2: memos.api.Attachment.create_time:type_name -> google.protobuf.Timestamp
-	2,  // 3: memos.api.ListAttachmentsResponse.attachments:type_name -> memos.api.Attachment
-	2,  // 4: memos.api.CreateAttachmentRequest.attachment:type_name -> memos.api.Attachment
-	2,  // 5: memos.api.UpdateAttachmentRequest.attachment:type_name -> memos.api.Attachment
-	20, // 6: memos.api.UpdateAttachmentRequest.update_mask:type_name -> google.protobuf.FieldMask
-	12, // 7: memos.api.UploadAttachmentRequest.spec:type_name -> memos.api.UploadAttachmentSpec
-	2,  // 8: memos.api.UploadAttachmentResponse.attachment:type_name -> memos.api.Attachment
-	2,  // 9: memos.api.UploadAttachmentSpec.attachment:type_name -> memos.api.Attachment
-	0,  // 10: memos.api.MotionMedia.family:type_name -> memos.api.MotionMediaFamily
-	1,  // 11: memos.api.MotionMedia.role:type_name -> memos.api.MotionMediaRole
-	15, // 12: memos.api.MediaMetadata.photo:type_name -> memos.api.PhotoMetadata
-	18, // 13: memos.api.MediaMetadata.video:type_name -> memos.api.VideoMetadata
-	16, // 14: memos.api.PhotoMetadata.capture_time:type_name -> memos.api.MediaCaptureTime
-	17, // 15: memos.api.PhotoMetadata.location:type_name -> memos.api.MediaLocation
-	3,  // 16: memos.api.AttachmentService.ListAttachments:input_type -> memos.api.ListAttachmentsRequest
-	5,  // 17: memos.api.AttachmentService.GetAttachment:input_type -> memos.api.GetAttachmentRequest
-	6,  // 18: memos.api.AttachmentService.CreateAttachment:input_type -> memos.api.CreateAttachmentRequest
-	7,  // 19: memos.api.AttachmentService.UpdateAttachment:input_type -> memos.api.UpdateAttachmentRequest
-	8,  // 20: memos.api.AttachmentService.DeleteAttachment:input_type -> memos.api.DeleteAttachmentRequest
-	9,  // 21: memos.api.AttachmentService.BatchDeleteAttachments:input_type -> memos.api.BatchDeleteAttachmentsRequest
-	10, // 22: memos.api.AttachmentService.UploadAttachment:input_type -> memos.api.UploadAttachmentRequest
-	4,  // 23: memos.api.AttachmentService.ListAttachments:output_type -> memos.api.ListAttachmentsResponse
-	2,  // 24: memos.api.AttachmentService.GetAttachment:output_type -> memos.api.Attachment
-	2,  // 25: memos.api.AttachmentService.CreateAttachment:output_type -> memos.api.Attachment
-	2,  // 26: memos.api.AttachmentService.UpdateAttachment:output_type -> memos.api.Attachment
-	21, // 27: memos.api.AttachmentService.DeleteAttachment:output_type -> google.protobuf.Empty
-	21, // 28: memos.api.AttachmentService.BatchDeleteAttachments:output_type -> google.protobuf.Empty
-	11, // 29: memos.api.AttachmentService.UploadAttachment:output_type -> memos.api.UploadAttachmentResponse
-	23, // [23:30] is the sub-list for method output_type
-	16, // [16:23] is the sub-list for method input_type
-	16, // [16:16] is the sub-list for extension type_name
-	16, // [16:16] is the sub-list for extension extendee
-	0,  // [0:16] is the sub-list for field type_name
+	16, // 0: memos.api.Attachment.motion_media:type_name -> memos.api.MotionMedia
+	17, // 1: memos.api.Attachment.media_metadata:type_name -> memos.api.MediaMetadata
+	22, // 2: memos.api.Attachment.create_time:type_name -> google.protobuf.Timestamp
+	4,  // 3: memos.api.Attachment.transcription:type_name -> memos.api.AttachmentTranscription
+	2,  // 4: memos.api.AttachmentTranscription.status:type_name -> memos.api.AttachmentTranscription.Status
+	22, // 5: memos.api.AttachmentTranscription.update_time:type_name -> google.protobuf.Timestamp
+	3,  // 6: memos.api.ListAttachmentsResponse.attachments:type_name -> memos.api.Attachment
+	3,  // 7: memos.api.CreateAttachmentRequest.attachment:type_name -> memos.api.Attachment
+	3,  // 8: memos.api.UpdateAttachmentRequest.attachment:type_name -> memos.api.Attachment
+	23, // 9: memos.api.UpdateAttachmentRequest.update_mask:type_name -> google.protobuf.FieldMask
+	15, // 10: memos.api.UploadAttachmentRequest.spec:type_name -> memos.api.UploadAttachmentSpec
+	3,  // 11: memos.api.UploadAttachmentResponse.attachment:type_name -> memos.api.Attachment
+	3,  // 12: memos.api.UploadAttachmentSpec.attachment:type_name -> memos.api.Attachment
+	0,  // 13: memos.api.MotionMedia.family:type_name -> memos.api.MotionMediaFamily
+	1,  // 14: memos.api.MotionMedia.role:type_name -> memos.api.MotionMediaRole
+	18, // 15: memos.api.MediaMetadata.photo:type_name -> memos.api.PhotoMetadata
+	21, // 16: memos.api.MediaMetadata.video:type_name -> memos.api.VideoMetadata
+	19, // 17: memos.api.PhotoMetadata.capture_time:type_name -> memos.api.MediaCaptureTime
+	20, // 18: memos.api.PhotoMetadata.location:type_name -> memos.api.MediaLocation
+	6,  // 19: memos.api.AttachmentService.ListAttachments:input_type -> memos.api.ListAttachmentsRequest
+	8,  // 20: memos.api.AttachmentService.GetAttachment:input_type -> memos.api.GetAttachmentRequest
+	5,  // 21: memos.api.AttachmentService.TranscribeAttachment:input_type -> memos.api.TranscribeAttachmentRequest
+	9,  // 22: memos.api.AttachmentService.CreateAttachment:input_type -> memos.api.CreateAttachmentRequest
+	10, // 23: memos.api.AttachmentService.UpdateAttachment:input_type -> memos.api.UpdateAttachmentRequest
+	11, // 24: memos.api.AttachmentService.DeleteAttachment:input_type -> memos.api.DeleteAttachmentRequest
+	12, // 25: memos.api.AttachmentService.BatchDeleteAttachments:input_type -> memos.api.BatchDeleteAttachmentsRequest
+	13, // 26: memos.api.AttachmentService.UploadAttachment:input_type -> memos.api.UploadAttachmentRequest
+	7,  // 27: memos.api.AttachmentService.ListAttachments:output_type -> memos.api.ListAttachmentsResponse
+	3,  // 28: memos.api.AttachmentService.GetAttachment:output_type -> memos.api.Attachment
+	3,  // 29: memos.api.AttachmentService.TranscribeAttachment:output_type -> memos.api.Attachment
+	3,  // 30: memos.api.AttachmentService.CreateAttachment:output_type -> memos.api.Attachment
+	3,  // 31: memos.api.AttachmentService.UpdateAttachment:output_type -> memos.api.Attachment
+	24, // 32: memos.api.AttachmentService.DeleteAttachment:output_type -> google.protobuf.Empty
+	24, // 33: memos.api.AttachmentService.BatchDeleteAttachments:output_type -> google.protobuf.Empty
+	14, // 34: memos.api.AttachmentService.UploadAttachment:output_type -> memos.api.UploadAttachmentResponse
+	27, // [27:35] is the sub-list for method output_type
+	19, // [19:27] is the sub-list for method input_type
+	19, // [19:19] is the sub-list for extension type_name
+	19, // [19:19] is the sub-list for extension extendee
+	0,  // [0:19] is the sub-list for field type_name
 }
 
 func init() { file_api_attachment_service_proto_init() }
@@ -1643,25 +1853,25 @@ func file_api_attachment_service_proto_init() {
 		return
 	}
 	file_api_attachment_service_proto_msgTypes[0].OneofWrappers = []any{}
-	file_api_attachment_service_proto_msgTypes[8].OneofWrappers = []any{
+	file_api_attachment_service_proto_msgTypes[10].OneofWrappers = []any{
 		(*UploadAttachmentRequest_Spec)(nil),
 		(*UploadAttachmentRequest_UploadId)(nil),
 	}
-	file_api_attachment_service_proto_msgTypes[12].OneofWrappers = []any{
+	file_api_attachment_service_proto_msgTypes[14].OneofWrappers = []any{
 		(*MediaMetadata_Photo)(nil),
 		(*MediaMetadata_Video)(nil),
 	}
-	file_api_attachment_service_proto_msgTypes[13].OneofWrappers = []any{}
-	file_api_attachment_service_proto_msgTypes[14].OneofWrappers = []any{}
 	file_api_attachment_service_proto_msgTypes[15].OneofWrappers = []any{}
 	file_api_attachment_service_proto_msgTypes[16].OneofWrappers = []any{}
+	file_api_attachment_service_proto_msgTypes[17].OneofWrappers = []any{}
+	file_api_attachment_service_proto_msgTypes[18].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_api_attachment_service_proto_rawDesc), len(file_api_attachment_service_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   17,
+			NumEnums:      3,
+			NumMessages:   19,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

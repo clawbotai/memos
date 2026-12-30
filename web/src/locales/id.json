@@ -1476,8 +1476,20 @@
   },
   "audio-player": {
     "seek": "Geser posisi {{name}}",
-    "back": "Mundur {{seconds}} detik",
-    "forward": "Maju {{seconds}} detik",
-    "speed": "Kecepatan putar {{rate}}x"
+    "speed": "Kecepatan putar {{rate}}x",
+    "play": "Putar {{name}}",
+    "pause": "Jeda {{name}}",
+    "play-error": "Audio tidak dapat diputar"
+  },
+  "audio-transcription": {
+    "transcribe": "Transkripsi",
+    "retranscribe": "Transkripsikan ulang",
+    "transcribing": "Sedang mentranskripsikan…",
+    "transcribing-detail": "Sedang mentranskripsikan…",
+    "transcribe-failed": "Gagal",
+    "insert-to-memo": "Sisipkan ke catatan",
+    "inserted-to-memo": "Disisipkan ke catatan",
+    "empty-transcript": "Tidak ada suara yang terdeteksi",
+    "not-transcribed": "Belum ditranskripsikan"
   }
 }

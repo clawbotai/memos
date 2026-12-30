@@ -1480,8 +1480,20 @@
   },
   "audio-player": {
     "seek": "Перемотування {{name}}",
-    "back": "Назад на {{seconds}} секунд",
-    "forward": "Вперед на {{seconds}} секунд",
-    "speed": "Швидкість відтворення {{rate}}x"
+    "speed": "Швидкість відтворення {{rate}}x",
+    "play": "Відтворити {{name}}",
+    "pause": "Призупинити {{name}}",
+    "play-error": "Не вдалося відтворити аудіо"
+  },
+  "audio-transcription": {
+    "transcribe": "Транскрибувати",
+    "retranscribe": "Транскрибувати знову",
+    "transcribing": "Транскрибування…",
+    "transcribing-detail": "Транскрибування…",
+    "transcribe-failed": "Помилка",
+    "insert-to-memo": "Вставити в нотатку",
+    "inserted-to-memo": "Додано до нотатки",
+    "empty-transcript": "Мовлення не виявлено",
+    "not-transcribed": "Ще немає транскрипції"
   }
 }

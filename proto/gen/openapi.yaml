@@ -281,6 +281,38 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/Status'
+    /api/attachments/{attachment}:transcribe:
+        post:
+            tags:
+                - AttachmentService
+            description: TranscribeAttachment starts recognition of stored audio for its uploader, memo manager or admin.
+            operationId: AttachmentService_TranscribeAttachment
+            parameters:
+                - name: attachment
+                  in: path
+                  description: The attachment id.
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TranscribeAttachmentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Attachment'
+                default:
+                    description: Default error response
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Status'
     /api/attachments:batchDelete:
         post:
             tags:
@@ -3348,7 +3380,38 @@ components:
                     type: string
                     description: Output only. The creation time.
                     format: date-time
+                transcription:
+                    readOnly: true
+                    allOf:
+                        - $ref: '#/components/schemas/AttachmentTranscription'
+                    description: Output only. Speech recognition result for this audio attachment.
             description: Attachment is a file uploaded by a user, optionally linked to a memo.
+        AttachmentTranscription:
+            type: object
+            properties:
+                status:
+                    readOnly: true
+                    enum:
+                        - STATUS_UNSPECIFIED
+                        - PENDING
+                        - COMPLETED
+                        - FAILED
+                    type: string
+                    format: enum
+                text:
+                    readOnly: true
+                    type: string
+                error:
+                    readOnly: true
+                    type: string
+                model:
+                    readOnly: true
+                    type: string
+                updateTime:
+                    readOnly: true
+                    type: string
+                    format: date-time
+            description: AttachmentTranscription retains the last successful text during a retry or after a failure.
         BatchDeleteAttachmentsRequest:
             required:
                 - names
@@ -5482,6 +5545,15 @@ components:
                     type: string
                     description: Optional. The recipient email address. If omitted, the current user's email address is used.
             description: Request message for InstanceService.TestInstanceEmailSetting.
+        TranscribeAttachmentRequest:
+            required:
+                - name
+            type: object
+            properties:
+                name:
+                    type: string
+                    description: 'Required. Format: attachments/{attachment}'
+            description: Request message for AttachmentService.TranscribeAttachment.
         TranscribeRequest:
             required:
                 - audio

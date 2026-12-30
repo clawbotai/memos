@@ -395,16 +395,25 @@ const DocumentRow = ({ attachment }: { attachment: Attachment }) => {
   );
 };
 
+export interface AttachmentRowsProps {
+  audio: Attachment[];
+  docs: Attachment[];
+  memo?: Memo;
+  canManageMemo?: boolean;
+  canManageAttachment?: (attachment: Attachment) => boolean;
+  canTranscribe?: boolean;
+}
+
 /** Audio and file attachments as metadata rows, for a host that owns the row list. */
-export const AttachmentRows = ({ audio, docs }: { audio: Attachment[]; docs: Attachment[] }) => (
+export const AttachmentRows = ({ audio, docs, canManageAttachment, ...context }: AttachmentRowsProps) => (
   <>
     {audio.map((attachment) => (
       <AudioAttachmentItem
         key={attachment.name}
-        filename={attachment.filename}
+        {...context}
+        canManageAttachment={canManageAttachment?.(attachment)}
+        attachment={attachment}
         sourceUrl={getAttachmentUrl(attachment)}
-        mimeType={attachment.type}
-        size={Number(attachment.size)}
       />
     ))}
     {docs.map((attachment) => (

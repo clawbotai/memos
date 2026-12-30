@@ -1478,8 +1478,20 @@
   },
   "audio-player": {
     "seek": "Derulați {{name}}",
-    "back": "Înapoi {{seconds}} secunde",
-    "forward": "Înainte {{seconds}} secunde",
-    "speed": "Viteză de redare {{rate}}x"
+    "speed": "Viteză de redare {{rate}}x",
+    "play": "Redă {{name}}",
+    "pause": "Pauză {{name}}",
+    "play-error": "Fișierul audio nu poate fi redat"
+  },
+  "audio-transcription": {
+    "transcribe": "Transcrie",
+    "retranscribe": "Transcrie din nou",
+    "transcribing": "Se transcrie…",
+    "transcribing-detail": "Se transcrie…",
+    "transcribe-failed": "Eroare",
+    "insert-to-memo": "Inserează în notiță",
+    "inserted-to-memo": "Inserat în notiță",
+    "empty-transcript": "Nu a fost detectată nicio vorbire",
+    "not-transcribed": "Încă nu există o transcriere"
   }
 }

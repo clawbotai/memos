@@ -6,6 +6,7 @@ import (
 	"mime"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/pkg/errors"
 	"google.golang.org/grpc/codes"
@@ -83,18 +84,7 @@ func (s *APIService) Transcribe(ctx context.Context, request *apipb.TranscribeRe
 		return nil, status.Errorf(codes.InvalidArgument, "audio content type %q is not supported", contentType)
 	}
 
-	aiSetting, err := s.Store.GetInstanceAISetting(ctx)
-	if err != nil {
-		return nil, status.Errorf(codes.Internal, "failed to get AI setting: %v", err)
-	}
-	persisted := aiSetting.GetTranscription()
-
-	providerID := persisted.GetProviderId()
-	if providerID == "" || persisted.GetModel() == "" {
-		return nil, status.Errorf(codes.FailedPrecondition, "transcription is not configured")
-	}
-
-	provider, err := s.resolveAIProvider(aiSetting, providerID)
+	provider, persisted, err := s.transcriptionConfig(ctx)
 	if err != nil {
 		return nil, err
 	}
@@ -118,18 +108,38 @@ func (s *APIService) Transcribe(ctx context.Context, request *apipb.TranscribeRe
 	return &apipb.TranscribeResponse{Text: text}, nil
 }
 
-func (s *APIService) transcribeAudio(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string) (string, error) {
-	model := persisted.GetModel()
-	// An unknown type has an empty spec, which supports nothing.
+func (s *APIService) transcriptionConfig(ctx context.Context) (ai.ProviderConfig, *storepb.TranscriptionConfig, error) {
+	setting, err := s.Store.GetInstanceAISetting(ctx)
+	if err != nil {
+		return ai.ProviderConfig{}, nil, status.Errorf(codes.Internal, "failed to get AI setting: %v", err)
+	}
+	config := setting.GetTranscription()
+	if config.GetProviderId() == "" || config.GetModel() == "" {
+		return ai.ProviderConfig{}, nil, status.Errorf(codes.FailedPrecondition, "transcription is not configured")
+	}
+	provider, err := s.resolveAIProvider(setting, config.ProviderId)
+	if err != nil {
+		return ai.ProviderConfig{}, nil, err
+	}
 	spec, _ := ai.LookupSpec(provider.Type)
 	if !spec.Supports(ai.CapabilityTranscription) {
-		return "", status.Errorf(codes.FailedPrecondition, "provider type %q cannot transcribe", provider.Type)
+		return ai.ProviderConfig{}, nil, status.Errorf(codes.FailedPrecondition, "provider type %q cannot transcribe", provider.Type)
 	}
+	return provider, config, nil
+}
+
+func (s *APIService) transcribeAudio(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string) (string, error) {
+	return s.transcribeAudioWithTimeout(ctx, provider, persisted, content, filename, contentType, 0)
+}
+
+func (s *APIService) transcribeAudioWithTimeout(ctx context.Context, provider ai.ProviderConfig, persisted *storepb.TranscriptionConfig, content []byte, filename, contentType string, timeout time.Duration) (string, error) {
+	model := persisted.GetModel()
+	spec, _ := ai.LookupSpec(provider.Type)
 	switch spec.Protocol {
 	case ai.ProtocolOpenAI:
-		return s.transcribeViaSTT(ctx, provider, persisted, model, content, filename, contentType)
+		return s.transcribeViaSTT(ctx, provider, persisted, model, content, filename, contentType, timeout)
 	case ai.ProtocolGemini:
-		return s.transcribeViaAudioLLM(ctx, provider, persisted, model, content, contentType)
+		return s.transcribeViaAudioLLM(ctx, provider, persisted, model, content, contentType, timeout)
 	default:
 		return "", status.Errorf(codes.FailedPrecondition, "provider type %q cannot transcribe", provider.Type)
 	}
@@ -143,8 +153,13 @@ func (*APIService) transcribeViaSTT(
 	content []byte,
 	filename string,
 	contentType string,
+	timeout time.Duration,
 ) (string, error) {
-	transcriber, err := sttopenai.New(provider, stt.ApplyOptions(nil))
+	var opts []stt.TranscriberOption
+	if timeout > 0 {
+		opts = append(opts, stt.WithHTTPClient(ai.NewHTTPClient(timeout)))
+	}
+	transcriber, err := sttopenai.New(provider, stt.ApplyOptions(opts))
 	if err != nil {
 		return "", errors.Wrap(err, "failed to create STT transcriber")
 	}
@@ -170,8 +185,13 @@ func (*APIService) transcribeViaAudioLLM(
 	model string,
 	content []byte,
 	contentType string,
+	timeout time.Duration,
 ) (string, error) {
-	m, err := audiollmgemini.New(provider, audiollm.ApplyOptions(nil))
+	var opts []audiollm.ModelOption
+	if timeout > 0 {
+		opts = append(opts, audiollm.WithHTTPClient(ai.NewHTTPClient(timeout)))
+	}
+	m, err := audiollmgemini.New(provider, audiollm.ApplyOptions(opts))
 	if err != nil {
 		return "", errors.Wrap(err, "failed to create audio LLM")
 	}

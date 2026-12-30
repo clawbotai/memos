@@ -125,6 +125,10 @@ func NewServer(ctx context.Context, profile *profile.Profile, store *store.Store
 	}
 	mcpService.RegisterRoutes(mux)
 
+	if err := apiService.StartAttachmentTranscriptions(ctx); err != nil {
+		return nil, errors.Wrap(err, "recover attachment transcriptions")
+	}
+
 	return s, nil
 }
 
@@ -193,6 +197,7 @@ func (s *Server) Shutdown(ctx context.Context) {
 	s.closeLongLivedConnections()
 	s.shutdownHTTPServer(ctx)
 	s.apiService.CloseUploads()
+	s.apiService.CloseAttachmentTranscriptions()
 	s.stopBackgroundJobs()
 
 	// Close database connection.
